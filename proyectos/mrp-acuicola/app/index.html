@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema MRP Digital — Requerimiento de materiales</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+  <div class="barra-app">
+    <div class="contenedor">
+      <span class="marca">MRP Digital · <span id="nombre-empresa"></span></span>
+      <nav class="pestanas" id="pestanas">
+        <button data-vista="operario" class="activa">1. Operario</button>
+        <button data-vista="supervisor">2. Supervisor</button>
+        <button data-vista="almacen">3. Almacén</button>
+        <button data-vista="planificacion">4. Planificación (MRP)</button>
+        <button data-vista="kardex">Kardex</button>
+      </nav>
+      <a href="../index.html">Ver el caso</a>
+      <a href="../../../index.html#proyectos">Portafolio</a>
+    </div>
+  </div>
+
+  <main class="contenedor">
+    <section class="rejilla r4" id="indicadores" style="padding-top:18px"></section>
+
+    <!-- 1. Operario -->
+    <section id="vista-operario" class="vista">
+      <h2>Nuevo requerimiento de materiales</h2>
+      <p class="sub">El operario elige la actividad y cuántas líneas o corrales va a trabajar. El sistema calcula los materiales con la Lista de Materiales (BOM).</p>
+      <div class="panel">
+        <div class="formulario">
+          <label>Operario <input id="op-nombre" value="Operario de campo 1"></label>
+          <label>Lugar (línea o corral) <input id="op-lugar" value="Línea 12"></label>
+          <label>Actividad <select id="op-actividad"></select></label>
+          <label><span id="op-unidad-txt">Unidades</span> <input id="op-unidades" type="number" min="1" value="1"></label>
+        </div>
+        <div class="tabla-scroll" style="margin-top:12px"><table id="op-items"></table></div>
+        <div class="acciones"><button class="primario" id="op-enviar">Enviar requerimiento</button></div>
+      </div>
+      <h3>Requerimientos enviados</h3>
+      <div id="op-lista"></div>
+    </section>
+
+    <!-- 2. Supervisor -->
+    <section id="vista-supervisor" class="vista" hidden>
+      <h2>Aprobación de requerimientos</h2>
+      <p class="sub">El supervisor ve los pedidos al instante, con el stock disponible, y los aprueba o rechaza con un botón.</p>
+      <div id="sup-lista"></div>
+    </section>
+
+    <!-- 3. Almacén -->
+    <section id="vista-almacen" class="vista" hidden>
+      <h2>Despacho de materiales</h2>
+      <p class="sub">Almacén prepara lo aprobado. Al despachar, el Kardex se descuenta solo.</p>
+      <div id="alm-lista"></div>
+      <div class="rejilla r2">
+        <div class="panel">
+          <h3>Registrar ingreso (compra)</h3>
+          <div class="formulario">
+            <label>Material <select id="ing-material" class="sel-material"></select></label>
+            <label>Cantidad <input id="ing-cantidad" type="number" min="1" value="50"></label>
+            <label>Costo unitario (S/) <input id="ing-costo" type="number" min="0" step="0.01"></label>
+            <label>Documento <input id="ing-doc" placeholder="Factura o guía"></label>
+          </div>
+          <div class="acciones"><button class="primario" id="ing-guardar">Registrar ingreso</button></div>
+        </div>
+        <div class="panel">
+          <h3>Registrar retorno (material sobrante)</h3>
+          <div class="formulario">
+            <label>Material <select id="ret-material" class="sel-material"></select></label>
+            <label>Cantidad <input id="ret-cantidad" type="number" min="1" value="5"></label>
+            <label>Requerimiento de origen <input id="ret-doc" placeholder="REQ-0001"></label>
+          </div>
+          <div class="acciones"><button id="ret-guardar">Registrar retorno</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Planificación -->
+    <section id="vista-planificacion" class="vista" hidden>
+      <h2>Planificación de materiales (MRP)</h2>
+      <p class="sub">Cambia el programa maestro (líneas o corrales por semana). El MRP se recalcula con el stock real del Kardex y dice qué pedir y cuándo.</p>
+      <div class="panel">
+        <h3>Pedidos que hay que hacer esta semana</h3>
+        <div class="tabla-scroll"><table id="pla-pedir"></table></div>
+      </div>
+      <div class="panel">
+        <h3>Programa maestro de producción (MPS)</h3>
+        <div class="tabla-scroll"><table id="pla-mps"></table></div>
+      </div>
+      <div class="panel">
+        <div class="filtros"><h3 style="margin:0 auto 0 0">Detalle del MRP por material</h3><select id="pla-material" class="sel-material"></select></div>
+        <div class="tabla-scroll"><table id="pla-detalle"></table></div>
+      </div>
+    </section>
+
+    <!-- Kardex -->
+    <section id="vista-kardex" class="vista" hidden>
+      <h2>Kardex digital</h2>
+      <p class="sub">Cada ingreso, salida y retorno queda registrado con fecha, documento y responsable. Costo promedio ponderado.</p>
+      <div class="panel">
+        <h3>Stock actual</h3>
+        <div class="tabla-scroll"><table id="kx-stock"></table></div>
+      </div>
+      <div class="panel">
+        <div class="filtros"><h3 style="margin:0 auto 0 0">Movimientos</h3><select id="kx-material" class="sel-material"></select><button id="kx-csv">Descargar CSV</button></div>
+        <div class="tabla-scroll"><table id="kx-movs"></table></div>
+      </div>
+    </section>
+
+    <footer>
+      Prototipo del sistema propuesto en la tesis (reemplaza a AppSheet, sin licencias). Los datos se guardan solo en este navegador.
+      <button id="reiniciar" class="peligro" style="margin-left:8px">Reiniciar demo</button>
+    </footer>
+  </main>
+  <div class="mensaje" id="mensaje"></div>
+
+  <script src="../data/datos.js"></script>
+  <script src="mrp.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

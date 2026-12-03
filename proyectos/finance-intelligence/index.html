@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Intelligence — AgroNorte Chira S.A.C.</title>
+  <meta name="description" content="Caso financiero de una agroexportadora (empresa ficticia): rentabilidad, caja, presupuesto y escenarios 2026.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="volver"><a href="../../index.html#proyectos">← Volver al portafolio</a></p>
+      <p class="marca">Finance Intelligence · Proyecto 02</p>
+      <h1>¿Por qué vendió 12% más y casi no ganó dinero?</h1>
+      <p class="subtitulo">Análisis financiero de <strong>AgroNorte Chira S.A.C.</strong>, exportadora de mango y limón de Sullana (Piura): rentabilidad, caja, presupuesto y proyecciones para 2026.</p>
+      <p class="aviso">Empresa ficticia · 24 meses de datos simulados (2024-2025) con reglas de negocio realistas</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section aria-labelledby="t-resumen">
+      <h2 id="t-resumen" class="oculto">Resumen 2025</h2>
+      <div class="tarjetas" id="tarjetas"></div>
+    </section>
+
+    <!-- Ventas -->
+    <section class="panel" aria-labelledby="t-ventas">
+      <div class="panel-cabecera">
+        <div>
+          <h2 id="t-ventas">Ventas por mes y producto</h2>
+          <p class="nota">Soles. La campaña de mango (noviembre a marzo) concentra las ventas; el limón vende todo el año. En 2025 la línea punteada es el presupuesto.</p>
+        </div>
+        <div class="filtro" role="group" aria-label="Periodo" id="filtro-ventas">
+          <button type="button" data-anio="0" aria-pressed="true">Todo</button>
+          <button type="button" data-anio="2024" aria-pressed="false">2024</button>
+          <button type="button" data-anio="2025" aria-pressed="false">2025</button>
+        </div>
+      </div>
+      <div class="grafico" id="g-ventas"></div>
+    </section>
+
+    <!-- Resultados -->
+    <section class="panel" aria-labelledby="t-eerr">
+      <h2 id="t-eerr">Estado de resultados</h2>
+      <p class="nota">Las ventas crecieron, pero el costo de ventas creció más rápido: el margen bruto bajó de 21.6% a 16.3%.</p>
+      <div class="tabla-scroll"><table id="tabla-eerr"></table></div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="panel" aria-labelledby="t-utilidad">
+        <h2 id="t-utilidad">Utilidad neta por mes</h2>
+        <p class="nota">Soles. En rojo, los meses con pérdida.</p>
+        <div class="grafico" id="g-utilidad"></div>
+      </section>
+      <section class="panel" aria-labelledby="t-tc">
+        <h2 id="t-tc">Tipo de cambio</h2>
+        <p class="nota">Soles por dólar. La empresa vende en dólares y paga en soles: cuando el dólar baja, cada caja deja menos soles.</p>
+        <div class="grafico" id="g-tc"></div>
+      </section>
+    </div>
+
+    <!-- Presupuesto -->
+    <section class="panel" aria-labelledby="t-ppto">
+      <h2 id="t-ppto">¿Por qué no se cumplió el presupuesto 2025?</h2>
+      <p class="nota">Se presupuestó una utilidad neta de <strong>S/ 769 mil</strong> y se obtuvo <strong>S/ 12 mil</strong>. Las ventas de exportación quedaron por debajo del presupuesto; así se reparte la diferencia:</p>
+      <div class="grafico" id="g-efectos"></div>
+      <p class="lectura"><strong>Se vendió el volumen previsto; el problema fueron los precios.</strong> El tipo de cambio (3.57 real vs. 3.75 presupuestado) explica la mayor parte, y además la fruta costó S/ 488 mil más de lo previsto.</p>
+    </section>
+
+    <!-- Rentabilidad -->
+    <section class="panel" aria-labelledby="t-rent">
+      <h2 id="t-rent">Rentabilidad por producto</h2>
+      <p class="nota">Margen operativo = utilidad operativa / ventas.</p>
+      <div class="tabla-scroll"><table id="tabla-rent"></table></div>
+      <p class="lectura">El <strong>limón</strong> se volvió el producto más estable. El <strong>mango IQF</strong> parece perder dinero, pero solo porque se le asigna parte de la fruta que se compra igual para exportar; lo que realmente aporta (su venta menos sus costos propios) son unos <strong>S/ 490 mil al año</strong>. Conviene mantenerlo.</p>
+    </section>
+
+    <!-- Caja -->
+    <section class="panel" aria-labelledby="t-caja">
+      <h2 id="t-caja">¿Le alcanza la caja?</h2>
+      <p class="nota">Saldo de caja al cierre de cada mes, en soles. La línea punteada es el mínimo que pide la gerencia (S/ 300 mil).</p>
+      <div class="grafico" id="g-caja"></div>
+      <p class="lectura" id="lectura-caja"></p>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="panel" aria-labelledby="t-ind">
+      <h2 id="t-ind">Indicadores financieros</h2>
+      <div class="tabla-scroll"><table id="tabla-ind"></table></div>
+    </section>
+
+    <!-- 2026 -->
+    <section class="panel" aria-labelledby="t-2026">
+      <h2 id="t-2026">¿Qué puede pasar en 2026?</h2>
+      <p class="nota">Cuatro escenarios proyectados mes a mes con el mismo modelo de los datos históricos. "Base con medidas" = cobertura del tipo de cambio + mejores contratos de fruta + mejor precio del limón.</p>
+      <div class="escenarios" id="escenarios"></div>
+      <h3>Saldo de caja proyectado 2026</h3>
+      <p class="nota">Soles. Por debajo de cero, la empresa necesita financiamiento.</p>
+      <div class="grafico" id="g-caja2026"></div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="panel" aria-labelledby="t-sens">
+        <h2 id="t-sens">¿Qué supuesto pesa más?</h2>
+        <p class="nota">Cambio en la utilidad neta 2026 si cada supuesto baja o sube 10% (escenario base).</p>
+        <div class="grafico" id="g-sens"></div>
+      </section>
+      <section class="panel" aria-labelledby="t-mc">
+        <h2 id="t-mc">2,000 simulaciones de 2026</h2>
+        <p class="nota" id="nota-mc"></p>
+        <div class="grafico" id="g-mc"></div>
+      </section>
+    </div>
+
+    <!-- Recomendaciones -->
+    <section class="panel" aria-labelledby="t-rec">
+      <h2 id="t-rec">Recomendaciones</h2>
+      <ol class="recomendaciones">
+        <li><strong>Aprobar una línea de capital de trabajo</strong> de S/ 350 a 850 mil: la campaña de mango se paga antes de cobrarse y enero de 2026 empieza con caja negativa.</li>
+        <li><strong>Cubrir el tipo de cambio</strong> con <em>forwards</em> para el 50-70% de las ventas en dólares. Es el riesgo que más pesa.</li>
+        <li><strong>Contratos de fruta con precio ligado al precio de exportación</strong>: la fruta subió 6% mientras el precio de venta bajó.</li>
+        <li><strong>Cobrar antes</strong> (pronto pago o <em>factoring</em>): hay S/ 2 millones en cuentas por cobrar. Cada 10 días menos libera unos S/ 340 mil.</li>
+        <li><strong>Crecer en limón</strong>, el producto más estable.</li>
+        <li><strong>Mantener el IQF</strong>: aporta unos S/ 490 mil al año.</li>
+        <li><strong>Postergar inversiones pagadas con caja propia</strong> hasta recuperar el margen.</li>
+      </ol>
+      <p class="lectura">Las medidas 2, 3 y 5 juntas forman el escenario "Base con medidas": la utilidad 2026 pasa de <strong>−S/ 214 mil</strong> a <strong>+S/ 399 mil</strong>.</p>
+    </section>
+
+    <!-- Cómo se hizo -->
+    <section class="panel" aria-labelledby="t-proceso">
+      <h2 id="t-proceso">Cómo se construyó</h2>
+      <p class="nota">El Excel fue la fuente inicial: primero se comprobaron los cálculos con fórmulas y después se automatizaron con Python. Las cifras de Excel y Python coinciden en las 140 comparaciones.</p>
+      <ol class="pasos">
+        <li><span>Word</span>Ficha de la empresa</li>
+        <li><span>Excel</span>Reglas de ventas, compras, gastos y préstamo</li>
+        <li><span>Excel</span>Modelo de datos con tablas relacionadas</li>
+        <li><span>Python → Excel</span>24 meses simulados (972 operaciones)</li>
+        <li><span>Excel</span>Depuración de 34 errores y 32 validaciones</li>
+        <li><span>Python · Pandas</span>Indicadores automáticos (Excel = Python)</li>
+        <li><span>Power BI</span>Dashboard de 6 páginas</li>
+        <li><span>Python · Excel</span>Escenarios, sensibilidad y Monte Carlo</li>
+        <li><span>FastAPI · HTML</span>Plataforma para registrar y consultar operaciones</li>
+        <li><span>GitHub · Web</span>Documentación y esta página</li>
+      </ol>
+      <div class="herramientas">
+        <span>Excel (SUMIFS, PMT, validaciones)</span><span>Python</span><span>Pandas</span><span>openpyxl</span><span>Power BI · DAX</span>
+        <span>FastAPI</span><span>SQLite</span><span>HTML · CSS · JavaScript</span><span>pytest</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Datos:</strong> AgroNorte Chira S.A.C. es una empresa ficticia. Los 24 meses de operaciones se simularon con reglas de negocio realistas (estacionalidad, precios en dólares, crédito a clientes, préstamo bancario, impuesto a la renta). El tipo de cambio es una serie del caso, no la oficial del BCRP.</p>
+      <p>Proyecto de Emir Alonso Martinez Sanchez. <span id="generado"></span></p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script src="data/datos.js" charset="utf-8"></script>
+  <script src="app.js"></script>
+</body>
+</html>

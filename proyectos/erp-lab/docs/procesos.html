@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diagramas del flujo de compras, ventas e inventario del prototipo ERP Lab.">
+  <title>ERP Lab | Diagramas de procesos</title>
+  <link rel="stylesheet" href="procesos.css">
+</head>
+<body>
+  <header class="page-header">
+    <a href="../index.html">← Volver a ERP Lab</a>
+    <span>DISEÑO DEL SISTEMA · EMPRESA DEMO</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Etapa 02 · Procesos</p>
+      <h1>Cómo se mueve la operación.</h1>
+      <p>Flujos de referencia para comprender cómo una compra, una venta o un ajuste se reflejan en el inventario.</p>
+      <div class="notice"><strong>Alcance:</strong> compras, ventas y movimientos manuales están disponibles en el prototipo. Producción queda como una extensión futura.</div>
+    </section>
+
+    <section class="flow-card" aria-labelledby="purchase-title">
+      <div class="flow-title"><span class="flow-number">01</span><div><h2 id="purchase-title">Compra y recepción</h2><p>La recepción aprobada aumenta las existencias.</p></div></div>
+      <div class="flow" aria-label="Solicitud de compra, confirmar proveedor y cantidades, registrar compra, actualizar inventario y consultar el movimiento">
+        <div class="node"><small>INICIO</small><strong>Necesidad de reposición</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node"><small>COMPRAS</small><strong>Elegir proveedor y productos</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node node-active"><small>REGISTRO</small><strong>Guardar la compra</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node"><small>INVENTARIO</small><strong>Sumar unidades recibidas</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node node-end"><small>RESULTADO</small><strong>Movimiento consultable</strong></div>
+      </div>
+    </section>
+
+    <section class="flow-card" aria-labelledby="sales-title">
+      <div class="flow-title"><span class="flow-number">02</span><div><h2 id="sales-title">Venta y salida de stock</h2><p>El sistema comprueba existencias antes de confirmar.</p></div></div>
+      <div class="flow" aria-label="Registrar cliente y productos, validar stock, si es suficiente guardar venta y descontar inventario, si no rechazar">
+        <div class="node"><small>INICIO</small><strong>Pedido de cliente</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node"><small>VENTAS</small><strong>Elegir cliente y productos</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node node-active"><small>VALIDACIÓN</small><strong>¿Hay stock suficiente?</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="decision-outcomes">
+          <div class="outcome outcome-yes"><b>Sí</b><span>Registrar venta y descontar stock</span></div>
+          <div class="outcome outcome-no"><b>No</b><span>Rechazar; no guardar cambios</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-card" aria-labelledby="stock-title">
+      <div class="flow-title"><span class="flow-number">03</span><div><h2 id="stock-title">Movimiento manual</h2><p>Para entradas y salidas que no provienen de una compra o venta.</p></div></div>
+      <div class="flow" aria-label="Seleccionar producto, indicar entrada o salida y motivo, validar cantidad, actualizar saldo y guardar historial">
+        <div class="node"><small>INICIO</small><strong>Elegir producto</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node"><small>MOVIMIENTO</small><strong>Indicar entrada o salida y motivo</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node node-active"><small>VALIDACIÓN</small><strong>Revisar cantidad disponible</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node"><small>INVENTARIO</small><strong>Actualizar el saldo</strong></div>
+        <span class="connector" aria-hidden="true">→</span>
+        <div class="node node-end"><small>RESULTADO</small><strong>Guardar motivo e historial</strong></div>
+      </div>
+    </section>
+
+    <section class="future-flow">
+      <div><p class="eyebrow">Extensión futura</p><h2>Producción</h2><p>Planificar materiales, registrar consumo y añadir productos terminados requerirá definir recetas, unidades de medida y reglas de costo antes de implementarse.</p></div>
+      <span class="future-badge">Pendiente de diseño e implementación</span>
+    </section>
+  </main>
+
+  <footer><span>ERP Lab · Proyecto 03</span><a href="../index.html">← Volver a ERP Lab</a></footer>
+</body>
+</html>

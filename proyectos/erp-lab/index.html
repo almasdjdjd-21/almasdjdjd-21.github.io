@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hoja de ruta de ERP Lab, proyecto en desarrollo para diseñar un sistema de gestión empresarial.">
+  <title>ERP Lab — Sistema de gestión empresarial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="erp-header">
+    <div class="erp-container header-inner">
+      <a class="erp-brand" href="../../index.html#proyectos" aria-label="Volver a proyectos del portafolio">
+        <span class="brand-mark">EM</span>
+        <span>Emir Martinez</span>
+      </a>
+      <a class="back-link" href="../../index.html#proyectos">← Volver al portafolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="erp-hero">
+      <div class="erp-container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Proyecto 03 · ERP Lab</p>
+          <h1>Un sistema.<br><span>Una operación más clara.</span></h1>
+          <p class="hero-description">Prototipo local para registrar productos, contactos, compras, ventas y movimientos de inventario, con actualización automática del stock.</p>
+          <div class="hero-meta">
+            <span class="status-pill"><span class="status-dot"></span>Prototipo local funcional</span>
+            <span class="demo-pill">Empresa Demo · Caso ilustrativo</span>
+          </div>
+          <a class="prototype-link" href="docs/procesos.html">Ver diagramas de procesos <span aria-hidden="true">→</span></a>
+          <p class="prototype-note">El prototipo interactivo (FastAPI + SQLite) funciona en local y no está publicado en este sitio.</p>
+        </div>
+        <div class="hero-visual" aria-label="Vista conceptual del panel de gestión">
+          <div class="mock-window">
+            <div class="window-bar">
+              <span></span><span></span><span></span>
+              <p>ERP Lab <span>· Panel de control</span></p>
+            </div>
+            <div class="mock-layout">
+              <aside class="mock-sidebar">
+                <div class="mock-brand">ERP<span>LAB</span></div>
+                <div class="mock-nav selected"><i></i>Resumen</div>
+                <div class="mock-nav"><i></i>Inventario</div>
+                <div class="mock-nav"><i></i>Compras</div>
+                <div class="mock-nav"><i></i>Ventas</div>
+                <div class="mock-nav"><i></i>Reportes</div>
+              </aside>
+              <div class="mock-dashboard">
+                <div class="mock-title">
+                  <div><small>EMPRESA DEMO</small><strong>Resumen operativo</strong></div>
+                  <span>Vista conceptual</span>
+                </div>
+                <div class="mock-kpis">
+                  <div><small>Productos</small><strong>—</strong><em>Por definir</em></div>
+                  <div><small>Movimientos</small><strong>—</strong><em>Por definir</em></div>
+                  <div><small>Alertas</small><strong>—</strong><em>Por definir</em></div>
+                </div>
+                <div class="mock-chart">
+                  <div class="chart-heading"><strong>Actividad operativa</strong><span>Datos de demostración</span></div>
+                  <div class="chart-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="chart-axis"><span>Sem. 1</span><span>Sem. 2</span><span>Sem. 3</span><span>Sem. 4</span></div>
+                </div>
+                <div class="mock-table">
+                  <strong>Últimos movimientos</strong>
+                  <div><span>Tipo</span><span>Área</span><span>Estado</span></div>
+                  <div><span>Por registrar</span><span>Inventario</span><span class="mock-status">Pendiente</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="visual-caption">Vista conceptual del panel · El prototipo interactivo ya está disponible</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="erp-container overview">
+      <div class="overview-copy">
+        <p class="section-label">El objetivo</p>
+        <h2>Conectar las áreas y ordenar la información.</h2>
+        <p>El prototipo permite registrar operaciones, consultar existencias y dar seguimiento a la actividad de una empresa ficticia. Esta primera versión está pensada para demostrar los flujos principales antes de ampliar el alcance.</p>
+      </div>
+      <aside class="scope-card">
+        <p class="scope-label">Alcance inicial</p>
+        <ul>
+          <li>Compras y proveedores</li>
+          <li>Ventas y clientes</li>
+          <li>Productos y movimientos</li>
+          <li>Indicadores operativos</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="roadmap-section">
+      <div class="erp-container">
+        <div class="roadmap-heading">
+          <div>
+            <p class="section-label">Plan de trabajo</p>
+            <h2>De la idea al proyecto demostrable.</h2>
+          </div>
+          <div class="roadmap-progress">
+            <span>Avance del proyecto</span>
+            <strong>8 <small>/ 10 etapas</small></strong>
+            <div class="progress-track" role="progressbar" aria-label="Etapas completadas" aria-valuenow="8" aria-valuemin="0" aria-valuemax="10"><i></i></div>
+            <small>Ocho etapas documentadas o implementadas localmente.</small>
+          </div>
+        </div>
+
+        <p class="roadmap-note">Estado actualizado: los requisitos y diagramas de procesos están documentados; el modelo, la base, la API y la interfaz están implementados. Quedan la conexión con Power BI y la publicación pública.</p>
+
+        <div class="roadmap-table-wrap">
+          <table class="roadmap-table">
+            <thead>
+              <tr>
+                <th scope="col">Etapa</th>
+                <th scope="col">Trabajo previsto</th>
+                <th scope="col">Herramientas previstas</th>
+                <th scope="col">Entregable previsto</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stage-number">01</span></td>
+                <td><strong>Definir la empresa, sus áreas y procesos.</strong><span>Delimitar qué necesita gestionar Empresa Demo.</span></td>
+                <td>Word / Google Docs</td>
+                <td>Documento de requisitos</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">02</span></td>
+                <td><strong>Mapear compras, ventas, inventario y producción.</strong><span>Describir cómo se mueve la información entre áreas.</span></td>
+                <td>Draw.io</td>
+                <td>Diagramas de procesos</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">03</span></td>
+                <td><strong>Diseñar la estructura de datos y sus relaciones.</strong><span>Preparar el modelo antes de crear tablas.</span></td>
+                <td>Draw.io / Excel</td>
+                <td>Modelo de datos</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">04</span></td>
+                <td><strong>Preparar registros de prueba.</strong><span>Productos, clientes, proveedores y movimientos ficticios.</span></td>
+                <td>Excel</td>
+                <td>Conjunto inicial de datos de prueba</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">05</span></td>
+                <td><strong>Crear las primeras tablas y consultas.</strong><span>Practicar SQL y validar la estructura en una base local.</span></td>
+                <td>SQLBolt / SQLite</td>
+                <td>Base de datos inicial</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">06</span></td>
+                <td><strong>Construir operaciones de consulta y registro.</strong><span>Definir endpoints para acceder a la información.</span></td>
+                <td>Python / FastAPI</td>
+                <td>API inicial</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">07</span></td>
+                <td><strong>Diseñar la interfaz y los formularios.</strong><span>Crear vistas claras para las tareas principales.</span></td>
+                <td>HTML / CSS / JavaScript</td>
+                <td>Interfaz web inicial</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">08</span></td>
+                <td><strong>Conectar la aplicación con la base de datos.</strong><span>Probar el flujo de registro y consulta de extremo a extremo.</span></td>
+                <td>FastAPI / SQLite</td>
+                <td>Prototipo conectado</td>
+                <td><span class="stage-status completed">Completada</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">09</span></td>
+                <td><strong>Definir indicadores de inventario y operaciones.</strong><span>Mostrar medidas útiles en un panel de seguimiento.</span></td>
+                <td>Power BI</td>
+                <td>Diseño de dashboard operativo</td>
+                <td><span class="stage-status in-progress">En curso</span></td>
+              </tr>
+              <tr>
+                <td><span class="stage-number">10</span></td>
+                <td><strong>Probar, documentar y preparar una demostración.</strong><span>La guía y las pruebas locales están listas; falta una publicación pública.</span></td>
+                <td>pytest / GitHub</td>
+                <td>Demo local lista; publicación pendiente</td>
+                <td><span class="stage-status in-progress">En curso</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="erp-container architecture">
+      <div>
+        <p class="section-label">Arquitectura propuesta</p>
+        <h2>Una base clara para crecer por módulos.</h2>
+        <p>La aplicación ya separa la interfaz, las operaciones de negocio y el almacenamiento local. <a class="process-link" href="docs/procesos.html">Ver diagramas de procesos ↗</a></p>
+      </div>
+      <div class="architecture-flow" aria-label="Flujo propuesto: interfaz web, API y base de datos">
+        <div class="architecture-node"><span>01</span><strong>Interfaz web</strong><small>HTML · CSS · JavaScript</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="architecture-node"><span>02</span><strong>Servicios</strong><small>Python · FastAPI</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="architecture-node"><span>03</span><strong>Datos</strong><small>SQLite</small></div>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <div class="erp-container disclaimer-inner">
+        <strong>Transparencia del proyecto</strong>
+        <p>ERP Lab es un prototipo local en desarrollo. Empresa Demo y sus registros son ficticios. El prototipo no incluye autenticación, permisos, facturación electrónica, contabilidad, producción ni despliegue público; no uses información confidencial.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="erp-footer">
+    <div class="erp-container footer-inner">
+      <span>ERP Lab · Proyecto 03</span>
+      <a href="../../index.html#proyectos">← Regresar a los proyectos</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perú Data Observatory — Inflación</title>
+  <meta name="description" content="Inflación en el Perú con datos oficiales del BCRP y el INEI, desde 2010.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="volver"><a href="../../index.html#proyectos">← Volver al portafolio</a></p>
+      <p class="marca">Perú Data Observatory</p>
+      <h1>Inflación y costo de vida</h1>
+      <p class="subtitulo">¿Cuánto han subido los precios y qué los explica? Datos oficiales del INEI y el BCRP desde 2010.</p>
+      <p class="actualizado" id="actualizado"></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- 1. Tarjetas con el último dato -->
+    <section aria-labelledby="t-resumen">
+      <h2 id="t-resumen" class="oculto">Resumen del último mes</h2>
+      <div class="tarjetas" id="tarjetas"></div>
+    </section>
+
+    <!-- 2. Inflación 12 meses frente a la meta -->
+    <section class="panel" aria-labelledby="t-meta">
+      <div class="panel-cabecera">
+        <div>
+          <h2 id="t-meta">Inflación de los últimos 12 meses frente a la meta del BCRP</h2>
+          <p class="nota">Lima Metropolitana, variación % del IPC respecto al mismo mes del año anterior. La franja gris es el rango meta (1% a 3%).</p>
+        </div>
+        <div class="filtro" role="group" aria-label="Periodo">
+          <button type="button" data-anios="0" aria-pressed="true">Todo</button>
+          <button type="button" data-anios="5" aria-pressed="false">5 años</button>
+          <button type="button" data-anios="2" aria-pressed="false">2 años</button>
+        </div>
+      </div>
+      <div class="grafico"><canvas id="g-meta" aria-label="Gráfico de la inflación de 12 meses y la meta del BCRP" role="img"></canvas></div>
+      <p class="lectura" id="lectura-meta"></p>
+    </section>
+
+    <!-- 3. Componentes -->
+    <section class="panel" aria-labelledby="t-comp">
+      <h2 id="t-comp">¿Es una subida pasajera o de fondo?</h2>
+      <p class="nota">La inflación <strong>subyacente</strong> y la <strong>sin alimentos y energía</strong> quitan los precios más volátiles. Si suben menos que la inflación total, la subida viene de productos como alimentos o combustibles.</p>
+      <div class="grafico"><canvas id="g-comp" aria-label="Gráfico de inflación total, subyacente y sin alimentos y energía" role="img"></canvas></div>
+    </section>
+
+    <div class="dos-columnas">
+      <!-- 4. Mensual -->
+      <section class="panel" aria-labelledby="t-mensual">
+        <h2 id="t-mensual">Inflación mensual: últimos 24 meses</h2>
+        <p class="nota">Variación % del IPC de Lima respecto al mes anterior.</p>
+        <div class="grafico bajo"><canvas id="g-mensual" aria-label="Gráfico de barras de la inflación mensual" role="img"></canvas></div>
+      </section>
+
+      <!-- 5. Lima vs nacional -->
+      <section class="panel" aria-labelledby="t-nac">
+        <h2 id="t-nac">Lima frente al promedio nacional</h2>
+        <p class="nota">Inflación de 12 meses. El IPC nacional cubre 26 ciudades.</p>
+        <div class="grafico bajo"><canvas id="g-nac" aria-label="Gráfico de inflación de Lima y nacional" role="img"></canvas></div>
+      </section>
+    </div>
+
+    <!-- 6. Tabla anual -->
+    <section class="panel" aria-labelledby="t-anual">
+      <h2 id="t-anual">Resumen por año</h2>
+      <p class="nota">Inflación del año = variación de diciembre a diciembre (para el año en curso, hasta el último mes disponible).</p>
+      <div class="tabla-scroll">
+        <table id="tabla-anual">
+          <thead>
+            <tr>
+              <th scope="col">Año</th>
+              <th scope="col" class="num">Inflación del año</th>
+              <th scope="col" class="num">Inflación promedio</th>
+              <th scope="col" class="num">Subyacente (fin de año)</th>
+              <th scope="col" class="num">Meses sobre la meta</th>
+              <th scope="col" class="num">Meses en la meta</th>
+              <th scope="col" class="num">Meses bajo la meta</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. Fichas -->
+    <section class="panel" aria-labelledby="t-fichas">
+      <h2 id="t-fichas">Fichas de indicadores</h2>
+      <p class="nota">Qué mide cada indicador, de dónde sale y su estado en el observatorio.</p>
+      <div class="fichas" id="fichas"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Fuentes:</strong> INEI (productor del IPC, base dic. 2021 = 100) y BCRP (BCRPData). La inflación total de Lima usa el INEI, que publica antes; la subyacente, la sin alimentos y energía y el IPM usan el BCRP.</p>
+      <p>Proyecto de Emir Alonso Martinez Sanchez. Las cifras se descargan y se procesan con scripts de Python reproducibles.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data/datos.js" charset="utf-8"></script>
+  <script src="app.js"></script>
+</body>
+</html>

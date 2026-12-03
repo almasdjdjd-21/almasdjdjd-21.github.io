@@ -1,0 +1,5 @@
+# No se publican: notas internas y configuración del editor
+NOTAS_DEL_SITIO.txt
+.vscode/
+Thumbs.db
+desktop.ini

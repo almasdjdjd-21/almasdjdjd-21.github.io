@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MRP Digital Acuícola — Caso de mejora</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="portada">
+    <div class="contenedor">
+      <p style="margin:0 0 14px"><a href="../../index.html#proyectos">← Volver al portafolio</a></p>
+      <span class="etiqueta">Proyecto de mejora · Planificación de materiales · Acuicultura</span>
+      <h1>MRP digital para el cultivo de concha de abanico</h1>
+      <p class="sub" id="sub-empresa"></p>
+      <p class="sub">De un pedido de materiales en papel que tardaba <b>55 minutos</b> a un sistema digital que calcula qué comprar, cuándo pedirlo y cuánto queda en almacén.</p>
+      <a class="boton-grande" href="app/index.html">Probar el sistema digital →</a>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="rejilla r4" id="kpis"></section>
+
+    <section>
+      <h2>1. El problema</h2>
+      <p class="sub">El requerimiento de materiales se hacía a mano: vale en papel, firma del supervisor y cuaderno en almacén. Había errores, demoras y cuadrillas esperando materiales en el mar.</p>
+      <div class="panel">
+        <h3>Causas raíz según la encuesta al personal (Pareto)</h3>
+        <div class="leyenda"><span><i style="background:var(--s1)"></i>Causas vitales (77.7% del puntaje)</span><span><i style="background:var(--neutro)"></i>Otras causas</span></div>
+        <div id="g-pareto"></div>
+        <p class="sub" style="font-size:13px">7 trabajadores calificaron 9 causas (leve = 3, regular = 5, grave = 7). El número al final de cada barra es el % acumulado.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. La solución: cómo funciona el MRP</h2>
+      <div class="flujo">
+        <div class="paso"><b>Programa maestro</b>Cuántas líneas o corrales se trabajan cada semana.</div><span class="flecha">→</span>
+        <div class="paso"><b>Lista de materiales (BOM)</b>Cuánto material usa 1 línea o 1 corral.</div><span class="flecha">→</span>
+        <div class="paso"><b>Kardex</b>Cuánto hay en almacén y qué pedidos vienen en camino.</div><span class="flecha">→</span>
+        <div class="paso"><b>MRP</b>Qué falta, cuánto comprar y en qué semana pedirlo.</div>
+      </div>
+      <div class="panel">
+        <div class="filtros"><h3 style="margin:0 auto 0 0">Plan de 12 semanas por material</h3><select id="sel-material"></select></div>
+        <div class="leyenda"><span><i style="background:var(--s1)"></i>Necesidad bruta</span><span><i style="background:var(--s3)"></i>Compra planificada (llega)</span><span><i class="linea" style="background:var(--s2)"></i>Disponible proyectado</span><span><i class="punteada"></i>Stock de seguridad</span></div>
+        <div id="g-mrp"></div>
+        <p class="sub" style="font-size:13px" id="mrp-nota"></p>
+      </div>
+      <div class="panel">
+        <h3>Órdenes de compra planificadas</h3>
+        <div class="tabla-scroll"><table id="t-ordenes"></table></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Menos tiempo por requerimiento</h2>
+      <p class="sub">El sistema elimina los traslados del vale en papel y la búsqueda en el cuaderno. El trabajo físico (preparar y entregar) se mantiene igual.</p>
+      <div class="panel">
+        <div class="leyenda"><span><i style="background:var(--s1)"></i>Actual (manual)</span><span><i style="background:var(--s2)"></i>Mejorado (digital)</span></div>
+        <div id="g-tiempos"></div>
+        <p class="sub" style="font-size:13px">Minutos por requerimiento. Los totales (55 y 21) son de la tesis; el desglose por actividad debe validarse con cronómetro.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. ¿Conviene económicamente?</h2>
+      <p class="sub" id="ev-intro"></p>
+      <div class="rejilla r3" id="escenarios"></div>
+      <div class="panel">
+        <h3>Flujo de caja acumulado (S/)</h3>
+        <div class="leyenda" id="ley-flujo"></div>
+        <div id="g-flujo"></div>
+        <p class="sub" style="font-size:13px">Cuando la línea cruza el cero, la inversión ya se recuperó.</p>
+      </div>
+      <div class="panel">
+        <h3>De dónde sale el beneficio anual</h3>
+        <div class="tabla-scroll"><table id="t-beneficios"></table></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Correcciones a las cifras de la tesis</h2>
+      <div class="panel"><div class="tabla-scroll"><table id="t-revision"></table></div></div>
+    </section>
+
+    <section>
+      <h2>6. Qué se construyó</h2>
+      <ol class="pasos">
+        <li><b>Diagnóstico:</b> problema, causas raíz y Pareto.</li>
+        <li><b>Datos maestros:</b> 8 materiales codificados, BOM por actividad y programa maestro de 12 semanas.</li>
+        <li><b>Motor MRP</b> en Python: necesidad bruta, neta, compras por paquete y fecha de pedido según el plazo del proveedor.</li>
+        <li><b>Kardex valorizado</b> con costo promedio ponderado (ingresos, salidas y retornos).</li>
+        <li><b>Excel con fórmulas</b> (MRP, Kardex, stock, tiempos, beneficios y VAN/TIR), comprobado contra Python.</li>
+        <li><b>App digital</b> por roles: operario → supervisor → almacén → planificación. Reemplaza a AppSheet sin licencias.</li>
+        <li><b>Evaluación económica</b> corregida en 3 escenarios.</li>
+      </ol>
+      <div class="aviso-box" id="aviso-datos"></div>
+    </section>
+  </main>
+  <footer class="contenedor" id="pie"></footer>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script src="data/datos.js"></script>
+  <script src="caso.js"></script>
+</body>
+</html>
