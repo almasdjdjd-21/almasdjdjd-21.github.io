@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://almasdjdjd-21.github.io/sitemap.xml
