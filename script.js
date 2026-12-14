@@ -1,61 +1,208 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-const welcomeScreen = document.querySelector("#welcome-screen");
-const siteContent = document.querySelector("#site-content");
+document.documentElement.classList.add("js");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+// Año del pie de página
+document.getElementById("year").textContent = new Date().getFullYear();
 
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+// Borde del encabezado al hacer scroll
+const header = document.querySelector(".header");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// Menú móvil
+const menuBtn = document.querySelector(".menu-btn");
+const menu = document.getElementById("menu");
+const setMenu = (open) => {
+  menu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+};
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+// Aparición al hacer scroll
+const items = document.querySelectorAll(".reveal, .tile");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    io.observe(el);
   });
-});
-
-// Portada automatica: muestra el logo y despues de unos segundos
-// toda la pantalla se agranda hasta dejar ver la pagina principal
-function startIntro() {
-  if (!welcomeScreen) return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const waitTime = reduceMotion ? 800 : 1800; // tiempo que se ve el logo
-  const zoomTime = reduceMotion ? 50 : 1300;  // duracion del agrandamiento
-
-  window.setTimeout(() => {
-    welcomeScreen.classList.add("is-zooming");
-    siteContent.removeAttribute("inert");
-    siteContent.removeAttribute("aria-hidden");
-    document.body.classList.remove("intro-active");
-
-    window.setTimeout(() => {
-      welcomeScreen.remove();
-      document.querySelector("#inicio h1").focus({ preventScroll: true });
-    }, zoomTime);
-  }, waitTime);
+} else {
+  items.forEach((el) => el.classList.add("visible"));
 }
 
-// Esperar a que carguen las fuentes para medir bien el logo
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(startIntro);
+// Comparador "cada sol" de la tarjeta 01 (cifras 2025, estados financieros auditados SMV)
+const cos = document.querySelector("[data-cos]");
+if (cos) {
+  const empresas = [
+    { desc: "Consumo masivo: aceites, fideos, harinas y detergentes.", ventas: 11764, cts: 3.9 },
+    { desc: "Cervecera líder del Perú, parte del grupo AB InBev.", ventas: 7937, cts: 39.8 },
+    { desc: "Lácteos: leche evaporada, yogures y quesos.", ventas: 6088, cts: 5.0 },
+  ];
+  const maxVentas = 11764;
+  const tabs = cos.querySelectorAll("[data-emp]");
+  const $ = (s) => cos.querySelector(s);
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actual = 0, timer = null;
 
-const copyButton = document.querySelector(".copy-button");
+  const contar = (el, desde, hasta, dec) => {
+    const fmt = (n) => {
+      const [ent, frac] = n.toFixed(dec).split(".");
+      return ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac ? "," + frac : "");
+    };
+    if (quieto) { el.textContent = fmt(hasta); return; }
+    const t0 = performance.now(), dur = 700;
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(desde + (hasta - desde) * e);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
 
-copyButton.addEventListener("click", async () => {
-  const email = copyButton.dataset.email;
-  const label = copyButton.querySelector("span");
+  const mostrar = (i) => {
+    const a = empresas[actual], b = empresas[i];
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+    const desc = $("[data-desc]");
+    desc.classList.add("cambia");
+    setTimeout(() => { desc.textContent = b.desc; desc.classList.remove("cambia"); }, 200);
+    $("[data-bar-ventas]").style.width = (b.ventas / maxVentas) * 100 + "%";
+    $("[data-bar-cts]").style.width = b.cts + "%";
+    contar($("[data-ventas]"), a.ventas, b.ventas, 0);
+    contar($("[data-cts]"), a.cts, b.cts, 1);
+    actual = i;
+  };
 
-  try {
-    await navigator.clipboard.writeText(email);
-    label.textContent = "Correo copiado";
-  } catch {
-    window.location.href = `mailto:${email}`;
+  const auto = () => { if (!quieto) timer = setInterval(() => mostrar((actual + 1) % empresas.length), 3500); };
+  const parar = () => { clearInterval(timer); timer = null; };
+  tabs.forEach((t, i) => t.addEventListener("click", () => { parar(); mostrar(i); }));
+  auto();
+}
+
+// Línea de tiempo de la tarjeta 04 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
+const tl = document.querySelector("[data-tl]");
+if (tl) {
+  // Horas de trabajo con sueldo mínimo para comprar la canasta (2006 y 2018 sin dato; 2026 = ene-may)
+  const horas = {1991: 91.3, 1992: 85.2, 1993: 130.4, 1994: 96.4, 1995: 93.1, 1996: 90.0, 1997: 48.9, 1998: 43.4,
+    1999: 42.5, 2000: 38.3, 2001: 38.9, 2002: 36.7, 2003: 38.0, 2004: 38.8, 2005: 37.9, 2007: 34.7, 2008: 35.4,
+    2009: 34.6, 2010: 35.0, 2011: 33.0, 2012: 29.7, 2013: 28.9, 2014: 29.8, 2015: 29.8, 2016: 28.3, 2017: 28.4,
+    2019: 25.1, 2020: 25.2, 2021: 29.3, 2022: 32.7, 2023: 32.8, 2024: 32.3, 2025: 29.1, 2026: 29.1};
+  const eventos = [
+    [1990, "Fujishock", "Inflación del año: 7 650 %. Aún se usaban intis"],
+    [1991, "Nace el nuevo sol", "1 sol = 1 millón de intis"],
+    [1992, "Tarata y captura de Guzmán", null],
+    [1997, "El Niño y crisis asiática", null],
+    [2003, "Década de crecimiento", null],
+    [2008, "Crisis financiera mundial", null],
+    [2017, "Niño costero", null],
+    [2020, "COVID-19 y cuarentena", null],
+    [2022, "Guerra Rusia-Ucrania", "Inflación del año: 8,5 %"],
+    [2023, "Ciclón Yaku y Niño costero", null],
+    [2026, "El Niño 2026", "Enero a mayo"],
+  ];
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = tl.querySelector("[data-tl-svg]");
+  const x = (a) => 24 + ((a - 1990) / 36) * 552;
+  const y = (h) => 188 - (h / 135) * 170;
+  const coma = (n) => n.toFixed(1).replace(".", ",");
+  const el = (tag, attrs, padre = svg) => {
+    const e = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+    padre.appendChild(e);
+    return e;
+  };
+  // Tramos de la línea (se corta donde no hay dato)
+  const anios = Object.keys(horas).map(Number);
+  const tramos = [[]];
+  anios.forEach((a, i) => {
+    if (i && a - anios[i - 1] > 1) tramos.push([]);
+    tramos[tramos.length - 1].push([x(a), y(horas[a])]);
+  });
+  tramos.forEach((t) => {
+    const d = t.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("");
+    el("path", { class: "tl-area", d: `${d}L${t[t.length - 1][0].toFixed(1)},188L${t[0][0].toFixed(1)},188Z` });
+    el("path", { class: "tl-linea", d });
+  });
+  [1990, 2000, 2010, 2020].forEach((a) => {
+    el("text", { class: "tl-eje", x: x(a), y: 212 }).textContent = a;
+  });
+  const lectura = tl.querySelector(".tl-lectura");
+  const puntos = eventos.map(([anio, titulo, nota], i) => {
+    const h = horas[anio];
+    const py = h ? y(h) : y(130);
+    const g = el("g", { class: "tl-punto", tabindex: "0", role: "button", "aria-label": `${anio}: ${titulo}` });
+    el("line", { class: "tl-guia", x1: x(anio), x2: x(anio), y1: py, y2: 188 }, g);
+    el("circle", { class: "tl-toque", cx: x(anio), cy: py, r: 16 }, g);
+    el("circle", { cx: x(anio), cy: py, r: 6 }, g);
+    const dato = h ? `La canasta costaba ${coma(h)} horas de trabajo${nota ? " · " + nota : ""}` : nota;
+    const elegir = () => mostrar(i, true);
+    g.addEventListener("pointerenter", elegir);
+    g.addEventListener("click", elegir);
+    g.addEventListener("focus", elegir);
+    return { g, anio, titulo, dato };
+  });
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actual = -1, timer = null;
+  const pintar = (p) => {
+    tl.querySelector("[data-tl-anio]").textContent = p.anio;
+    tl.querySelector("[data-tl-evento]").textContent = p.titulo;
+    tl.querySelector("[data-tl-dato]").textContent = p.dato;
+  };
+  function mostrar(i, manual) {
+    if (manual) { clearInterval(timer); timer = null; }
+    if (i === actual) return;
+    puntos.forEach((p, k) => p.g.classList.toggle("activo", k === i));
+    actual = i;
+    if (quieto) return pintar(puntos[i]);
+    lectura.classList.add("cambia");
+    setTimeout(() => { pintar(puntos[i]); lectura.classList.remove("cambia"); }, 200);
   }
+  mostrar(7);
+  if (!quieto) timer = setInterval(() => mostrar((actual + 1) % puntos.length), 3000);
+}
 
-  window.setTimeout(() => {
-    label.textContent = "Copiar correo";
-  }, 2000);
+// Ventana del tablero (el iframe carga solo al abrirla)
+document.querySelectorAll("[data-open]").forEach((btn) => {
+  const dlg = document.getElementById(btn.dataset.open);
+  if (!dlg) return;
+  const frame = dlg.querySelector("iframe[data-src]");
+  const cargar = () => {
+    if (!frame || frame.src) return;
+    frame.addEventListener("load", () => dlg.querySelector(".modal-frame").classList.add("listo"), { once: true });
+    frame.src = frame.dataset.src;
+  };
+  // Empieza a cargar antes del clic: al pasar el mouse o tocar la tarjeta
+  const tarjeta = btn.closest(".tile") || btn;
+  tarjeta.addEventListener("pointerenter", cargar, { once: true });
+  tarjeta.addEventListener("touchstart", cargar, { once: true, passive: true });
+  btn.addEventListener("focus", cargar, { once: true });
+  btn.addEventListener("click", () => {
+    cargar();
+    dlg.showModal();
+  });
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+// Copiar correo
+const copyBtn = document.querySelector("[data-copy]");
+if (copyBtn) {
+  const label = copyBtn.querySelector("[data-copy-label]");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.copy);
+      label.textContent = "¡Copiado!";
+    } catch {
+      label.textContent = copyBtn.dataset.copy;
+    }
+    setTimeout(() => (label.textContent = "Copiar correo"), 2000);
+  });
+}

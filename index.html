@@ -3,262 +3,301 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio profesional de Emir Alonso Martinez Sanchez, especializado en finanzas y automatizaciones administrativas.">
-  <title>Emir Martinez | Finanzas y Automatizaciones</title>
+  <meta name="description" content="Portafolio de Emir Alonso Martinez Sanchez, asistente contable y financiero. Análisis de estados financieros reales de empresas peruanas con Excel y Power BI.">
+  <title>Portafolio de Emir Martsa</title>
   <link rel="canonical" href="https://almasdjdjd-21.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Emir Alonso Martinez Sanchez | Finanzas y Automatizaciones">
-  <meta property="og:description" content="Portafolio con proyectos de finanzas, análisis de datos, logística y automatización: Excel, Python, Power BI y web.">
+  <meta property="og:title" content="Portafolio de Emir Martsa">
+  <meta property="og:description" content="Asistente contable y financiero. Análisis de estados financieros reales de empresas peruanas con Excel y Power BI.">
   <meta property="og:url" content="https://almasdjdjd-21.github.io/">
-  <meta property="og:image" content="https://almasdjdjd-21.github.io/img/proyecto-finance.png">
+  <meta property="og:image" content="https://almasdjdjd-21.github.io/img/foto-perfil.jpg">
   <meta property="og:locale" content="es_PE">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body class="intro-active">
-  <section class="welcome-screen" id="welcome-screen" aria-label="Presentación">
-    <div class="welcome-content">
-      <div class="welcome-brand">
-        <div class="welcome-logo" id="welcome-logo">
-          <svg class="welcome-icon" viewBox="0 0 200 200" aria-hidden="true">
-            <rect width="200" height="200" rx="40" fill="#1b3f70"/>
-            <g transform="translate(25,52)" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="31" cy="70" r="27" stroke="#fbfdff"/>
-              <line x1="58" y1="43" x2="58" y2="100" stroke="#fbfdff"/>
-              <polyline points="58,100 85,35 105,70 145,5" stroke="#8cc4f5"/>
-              <polyline points="121,15 145,5 147,31" stroke="#8cc4f5"/>
-            </g>
-          </svg>
-          <h1 class="visually-hidden">Alonso Martsa</h1>
-        </div>
-        <p class="welcome-tagline">Finanzas y Automatización</p>
-      </div>
-    </div>
-    <div class="welcome-decoration welcome-decoration-one" aria-hidden="true"></div>
-    <div class="welcome-decoration welcome-decoration-two" aria-hidden="true"></div>
-  </section>
-
-  <div class="site-content" id="site-content" inert aria-hidden="true">
-  <header class="site-header">
-    <nav class="nav container" aria-label="Navegación principal">
-      <a class="brand" href="#inicio" aria-label="Ir al inicio">
-        <span class="brand-mark">EM</span>
-        <span>Emir Martinez</span>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="logo" href="#inicio" aria-label="Ir al inicio">
+        <span class="logo-mark">em</span>
+        <span class="logo-text">Emir Martsa</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#perfil">Perfil</a>
-        <a href="#conocimientos">Conocimientos</a>
+      <div class="menu" id="menu">
         <a href="#proyectos">Proyectos</a>
-        <a class="nav-contact" href="#contacto">Contacto</a>
+        <a href="#metodo">Método</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#sobre-mi">Sobre mí</a>
       </div>
+      <a class="btn btn-white nav-cta" href="#contacto">
+        <span class="btn-label">Contactar</span>
+        <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
     </nav>
   </header>
 
   <main>
+    <!-- PORTADA -->
     <section class="hero" id="inicio">
-      <div class="hero-grid container">
-        <div class="hero-content">
-          <p class="eyebrow">Portafolio profesional</p>
-          <h1 tabindex="-1">Finanzas que se entienden.<br><span>Procesos que avanzan.</span></h1>
-          <p class="hero-intro">Soy Emir Alonso Martinez Sanchez y desarrollo soluciones administrativas y financieras orientadas a mejorar el control, la claridad y la eficiencia de los procesos.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#proyectos">Ver proyectos</a>
-            <a class="button button-secondary" href="#contacto">Contactarme</a>
-          </div>
-        </div>
-        <div class="hero-panel" aria-label="Resumen profesional">
-          <img class="profile-photo" src="img/foto-perfil.jpg" alt="Foto de Emir Alonso Martinez Sanchez" width="140" height="140">
-          <div class="profile-info">
-            <p>Especialidad</p>
-            <h2>Finanzas y<br>automatizaciones</h2>
-          </div>
-          <div class="profile-status">
-            <span class="status-dot"></span>
-            Disponible para oportunidades
-          </div>
+      <div class="hero-content">
+        <p class="pill reveal"><span class="dot"></span>Disponible · Remoto o híbrido</p>
+        <h1 class="reveal">Del balance<br>a la decisión.</h1>
+        <p class="hero-lead reveal">Soy Emir Martinez, asistente contable y financiero. Analizo los estados financieros de empresas peruanas y los convierto en conclusiones claras para decidir.</p>
+        <div class="actions reveal">
+          <a class="btn btn-dark" href="#proyectos">
+            <span class="btn-label">Ver proyectos</span>
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+          </a>
+          <a class="btn btn-white" href="#contacto">
+            <span class="btn-label">Contactar</span>
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+          </a>
         </div>
       </div>
+      <!-- Formas decorativas -->
+      <span class="shape shape-1" aria-hidden="true"></span>
+      <span class="shape shape-2" aria-hidden="true"></span>
+      <span class="shape shape-3" aria-hidden="true"></span>
     </section>
 
-    <section class="section" id="perfil">
-      <div class="container two-column">
-        <div>
-          <p class="section-label">Perfil profesional</p>
-          <h2>Organización, control y mejora continua.</h2>
-        </div>
-        <div class="profile-copy">
-          <p>Integro conocimientos administrativos y financieros con herramientas de automatización para transformar tareas repetitivas en procesos más claros, medibles y eficientes.</p>
-          <p>Mi enfoque combina análisis, responsabilidad y mejora continua, creando soluciones útiles tanto para la gestión diaria como para la toma de decisiones.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="conocimientos">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Áreas de conocimiento</p>
-            <h2>Competencias principales</h2>
-          </div>
-          <p>Herramientas y enfoques aplicados a necesidades administrativas reales.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <div class="skill-number">01</div>
-            <h3>Gestión financiera</h3>
-            <p>Análisis de ingresos y egresos, presupuestos, seguimiento de resultados y control administrativo.</p>
-          </article>
-          <article class="skill-card">
-            <div class="skill-number">02</div>
-            <h3>Administración</h3>
-            <p>Organización documental, seguimiento de actividades, gestión de recursos y mejora de procesos.</p>
-          </article>
-          <article class="skill-card">
-            <div class="skill-number">03</div>
-            <h3>Automatización</h3>
-            <p>Uso de herramientas digitales para reducir tareas manuales y optimizar la operación diaria.</p>
-          </article>
-          <article class="skill-card">
-            <div class="skill-number">04</div>
-            <h3>Análisis de datos</h3>
-            <p>Organización, interpretación y presentación de información para apoyar decisiones claras.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <!-- PROYECTOS -->
     <section class="section" id="proyectos">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Portafolio</p>
-            <h2>Proyectos destacados</h2>
-          </div>
-          <p>Espacios preparados para presentar soluciones, procesos y resultados.</p>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Proyectos</p>
+          <h2>Cuatro casos con datos reales.</h2>
         </div>
 
-        <div class="projects-grid">
-          <a class="project-card project-link" href="proyectos/observatorio-inflacion/index.html">
-            <div class="project-header">
-              <span class="project-category">Proyecto 01</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <img class="project-thumb" src="img/proyecto-observatorio.png" alt="Vista del portal Perú Data Observatory con la inflación de los últimos 12 meses frente a la meta del BCRP" width="1200" height="760" loading="lazy">
-            <h3>Perú Data Observatory: Inflación</h3>
-            <p>Descarga automática de datos oficiales del BCRP y el INEI, base de datos y portal con la inflación del Perú desde 2010.</p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>Análisis de datos</span>
-              <span>Economía</span>
-            </div>
-          </a>
-
-          <a class="project-card project-link" href="proyectos/finance-intelligence/index.html">
-            <div class="project-header">
-              <span class="project-category">Proyecto 02</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <img class="project-thumb" src="img/proyecto-finance.png" alt="Vista del caso Finance Intelligence con las ventas mensuales por producto de una agroexportadora" width="1200" height="760" loading="lazy">
-            <h3>Finance Intelligence: Agroexportadora</h3>
-            <p>Análisis financiero de una exportadora de mango y limón: rentabilidad, caja, presupuesto y escenarios 2026 con Excel, Python y Power BI.</p>
-            <div class="project-tags">
-              <span>Finanzas</span>
-              <span>Excel</span>
-              <span>Python</span>
-              <span>Power BI</span>
-            </div>
-          </a>
-
-          <a class="project-card project-link" href="proyectos/erp-lab/index.html">
-            <div class="project-header">
-              <span class="project-category">Proyecto 03</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="erp-project-preview" aria-hidden="true">
-              <div class="erp-preview-sidebar">
-                <span class="erp-preview-logo">ERP</span>
-                <span class="erp-preview-nav active"></span>
-                <span class="erp-preview-nav"></span>
-                <span class="erp-preview-nav"></span>
-              </div>
-              <div class="erp-preview-main">
-                <span class="erp-preview-heading"></span>
-                <div class="erp-preview-metrics">
-                  <span></span><span></span><span></span>
+        <div class="tiles">
+          <article class="tile tile-red">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tile-top"><span class="tile-num">01</span><span class="status">Terminado</span></div>
+              <p class="tile-area">Análisis financiero</p>
+              <h3>Vender más no es ganar más</h3>
+              <p class="tile-q">En 2025 Alicorp vendió 1,5 veces más que Backus, pero Backus ganó casi 7 veces más. ¿A dónde va cada sol que pagas?</p>
+              <div class="cos" data-cos>
+                <p class="cos-why"><strong>Por qué lo hice:</strong> para responder con estados financieros auditados por qué la empresa que más vende no es la que más gana.</p>
+                <div class="cos-tabs" role="tablist" aria-label="Elige una empresa">
+                  <button type="button" role="tab" aria-selected="true" data-emp="0">Alicorp</button>
+                  <button type="button" role="tab" aria-selected="false" data-emp="1">Backus</button>
+                  <button type="button" role="tab" aria-selected="false" data-emp="2">Gloria</button>
                 </div>
-                <span class="erp-preview-table"></span>
-                <span class="erp-preview-table short"></span>
-                <span class="erp-preview-table"></span>
+                <div class="cos-panel" role="tabpanel" aria-live="polite">
+                  <p class="cos-desc" data-desc>Consumo masivo: aceites, fideos, harinas y detergentes.</p>
+                  <div class="cos-row"><span>Vendió en 2025</span><div class="cos-bar"><span data-bar-ventas style="width:100%"></span></div><strong><span data-ventas>11 764</span> M</strong></div>
+                  <div class="cos-row"><span>Ganancia de cada S/ 1</span><div class="cos-bar"><span data-bar-cts style="width:3.9%"></span></div><strong><span data-cts>3,9</span> cts</strong></div>
+                </div>
+              </div>
+              <dl class="tile-meta">
+                <div><dt>Datos</dt><dd>Alicorp, Backus y Gloria · SMV 2021–2025</dd></div>
+                <div><dt>Entregable</dt><dd>Tablero de ratios y márgenes</dd></div>
+              </dl>
+              <ul class="tags"><li>Excel</li><li>Power BI</li><li>Python</li></ul>
+              <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero">
+                <span class="btn-label">Ver tablero</span>
+                <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+              </button>
+            </div>
+          </article>
+
+          <article class="tile tile-yellow">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tile-top"><span class="tile-num">02</span><span class="status">En desarrollo</span></div>
+              <p class="tile-area">Contabilidad</p>
+              <h3>Flujo de efectivo reconstruido</h3>
+              <p class="tile-q">¿Puedo armar el flujo de efectivo de una empresa real a partir de su balance y resultados, y explicar las diferencias?</p>
+              <dl class="tile-meta">
+                <div><dt>Datos</dt><dd>Balance, resultados y notas · SMV</dd></div>
+                <div><dt>Entregable</dt><dd>Flujo por método indirecto</dd></div>
+              </dl>
+              <ul class="tags"><li>Excel</li><li>NIC 7</li></ul>
+            </div>
+          </article>
+
+          <article class="tile tile-blue">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tile-top"><span class="tile-num">03</span><span class="status">En desarrollo</span></div>
+              <p class="tile-area">Finanzas</p>
+              <h3>Proyección financiera y presupuesto</h3>
+              <p class="tile-q">¿Cómo se verían los estados financieros de una empresa real en los próximos 3 años, según distintos escenarios?</p>
+              <dl class="tile-meta">
+                <div><dt>Datos</dt><dd>Estados financieros · SMV</dd></div>
+                <div><dt>Entregable</dt><dd>Modelo de 3 estados y escenarios</dd></div>
+              </dl>
+              <ul class="tags"><li>Excel</li><li>Power BI</li></ul>
+            </div>
+          </article>
+
+          <article class="tile tile-pink tile-wide">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tl-texto">
+                <div class="tile-top"><span class="tile-num">04</span><span class="status">Terminado</span></div>
+                <p class="tile-area">Economía peruana · datos públicos</p>
+                <h3>36 años de crisis en la canasta</h3>
+                <p class="tile-q">En 1991 la canasta básica costaba 91 horas de trabajo con sueldo mínimo; en 2025, 29. ¿Qué la movió en cada crisis?</p>
+                <p class="cos-why"><strong>Por qué lo hice:</strong> para medir con datos oficiales cómo el Fujishock, el terrorismo, los Niños, el COVID y la guerra en Ucrania golpearon el bolsillo de una familia.</p>
+                <dl class="tile-meta">
+                  <div><dt>Datos</dt><dd>INEI (más de 100 boletines) y BCRP · 1990–2026</dd></div>
+                  <div><dt>Entregable</dt><dd>Línea de tiempo y tablero de precios</dd></div>
+                </dl>
+                <ul class="tags"><li>Python</li><li>Excel</li><li>Power BI</li></ul>
+                <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero-04">
+                  <span class="btn-label">Ver tablero</span>
+                  <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+                </button>
+              </div>
+              <div class="tl" data-tl>
+                <div class="tl-lectura" aria-live="polite">
+                  <span class="tl-anio" data-tl-anio>2020</span>
+                  <div>
+                    <strong data-tl-evento>COVID-19 y cuarentena</strong>
+                    <p data-tl-dato>La canasta costaba 25,2 horas de trabajo</p>
+                  </div>
+                </div>
+                <svg class="tl-graf" viewBox="0 0 600 220" role="img" aria-label="Horas de trabajo con sueldo mínimo para comprar la canasta, 1991 a 2026" data-tl-svg></svg>
+                <p class="tl-nota">Horas de trabajo con sueldo mínimo para comprar 1 unidad de 14 productos (Lima). Pasa el mouse por los puntos.</p>
               </div>
             </div>
-            <h3>ERP Lab — Sistema de gestión empresarial</h3>
-            <p>Prototipo local de gestión empresarial con productos, contactos, compras, ventas e inventario, junto con una hoja de ruta de desarrollo.</p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>FastAPI</span>
-              <span>SQLite</span>
-              <span>HTML · CSS · JS</span>
-            </div>
-          </a>
-
-          <a class="project-card project-link" href="proyectos/mrp-acuicola/index.html">
-            <div class="project-header">
-              <span class="project-category">Proyecto 04</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </div>
-            <img class="project-thumb" src="img/proyecto-mrp.png" alt="Vista del caso MRP Digital Acuícola con el plan de materiales de 12 semanas" width="1200" height="760" loading="lazy">
-            <h3>MRP Digital: Cultivo de concha de abanico</h3>
-            <p>Planificación de materiales y Kardex digital basado en mi tesis: qué comprar y cuándo, app por roles y evaluación económica (55 → 21 min por pedido).</p>
-            <div class="project-tags">
-              <span>Logística</span>
-              <span>Excel</span>
-              <span>Python</span>
-              <span>JavaScript</span>
-            </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contacto">
-      <div class="container contact-grid">
+    <!-- TABLERO DEL PROYECTO 01 -->
+    <dialog class="modal" id="modal-tablero" aria-labelledby="modal-tablero-titulo">
+      <div class="modal-head">
         <div>
-          <p class="section-label section-label-light">Contacto</p>
-          <h2>Hablemos sobre tu próximo proyecto.</h2>
+          <p class="eyebrow">Proyecto 01 · Power BI</p>
+          <h3 id="modal-tablero-titulo">Vender más no es ganar más</h3>
         </div>
-        <div class="contact-actions">
-          <div class="contact-row">
-            <a class="contact-email" href="mailto:alonso.martsa@gmail.com">alonso.martsa@gmail.com</a>
-            <button class="copy-button" type="button" data-email="alonso.martsa@gmail.com">
-              <span>Copiar correo</span>
-            </button>
-          </div>
-          <div class="contact-row">
-            <a class="contact-email" href="tel:+51908582056">+51 908 582 056</a>
-            <a class="copy-button whatsapp-button" href="https://wa.me/51908582056" target="_blank" rel="noopener">
-              WhatsApp
-            </a>
-          </div>
+        <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-frame">
+        <p class="modal-loading" aria-hidden="true"><span class="spinner"></span>Cargando tablero de Power BI…</p>
+        <iframe title="Tablero Power BI: Vender más no es ganar más" allowfullscreen
+          data-src="https://app.powerbi.com/view?r=eyJrIjoiMTBiMTlkNjUtNTI1NS00YmQ5LWIwYzMtYzc5MThlMTc3ZWE1IiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9"></iframe>
+      </div>
+      <p class="modal-foot">
+        Estados financieros auditados de la SMV, 2021–2025. Usa las pestañas de abajo para recorrer las 7 páginas.
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiMTBiMTlkNjUtNTI1NS00YmQ5LWIwYzMtYzc5MThlMTc3ZWE1IiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+      </p>
+    </dialog>
+
+    <!-- TABLERO DEL PROYECTO 04 -->
+    <dialog class="modal" id="modal-tablero-04" aria-labelledby="modal-tablero-04-titulo">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Proyecto 04 · Power BI</p>
+          <h3 id="modal-tablero-04-titulo">36 años de crisis en la canasta</h3>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-frame">
+        <p class="modal-loading" aria-hidden="true"><span class="spinner"></span>Cargando tablero de Power BI…</p>
+        <iframe title="Tablero Power BI: 36 años de crisis en la canasta" allowfullscreen
+          data-src="https://app.powerbi.com/view?r=eyJrIjoiYTlhMmU0NjMtNDUyMi00MzlmLTg2ZDQtNjg4N2VjODUzOTYwIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9"></iframe>
+      </div>
+      <p class="modal-foot">
+        Precios del INEI y sueldo mínimo del BCRP, 1990–2026. Usa las pestañas de abajo para recorrer las 5 páginas.
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiYTlhMmU0NjMtNDUyMi00MzlmLTg2ZDQtNjg4N2VjODUzOTYwIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+      </p>
+    </dialog>
+
+    <!-- CINTA -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Excel</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Valoración</span><span>Flujo de efectivo</span><span>Presupuesto</span><span>SMV</span>
+        <span>Excel</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Valoración</span><span>Flujo de efectivo</span><span>Presupuesto</span><span>SMV</span>
+      </div>
+    </div>
+
+    <!-- MÉTODO -->
+    <section class="section" id="metodo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Método</p>
+          <h2>Del dato oficial a una decisión.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-num c-green">1</span><h3>Fuente oficial</h3><p>Parto de estados financieros públicos y auditados, publicados en la SMV.</p></li>
+          <li class="step reveal"><span class="step-num c-pink">2</span><h3>Limpieza</h3><p>Ordeno las cuentas, reviso que cuadren y dejo todo listo para analizar.</p></li>
+          <li class="step reveal"><span class="step-num c-yellow">3</span><h3>Análisis</h3><p>Calculo indicadores, comparo periodos y busco qué explica los cambios.</p></li>
+          <li class="step reveal"><span class="step-num c-blue">4</span><h3>Conclusión</h3><p>Resumo el hallazgo en pocas líneas y en un gráfico que se entiende solo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS -->
+    <section class="section section-white" id="herramientas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Herramientas</p>
+          <h2>Lo que uso y para qué.</h2>
+        </div>
+        <div class="tools">
+          <div class="tool reveal"><span class="tool-dot c-green"></span><h3>Excel</h3><p>Modelos financieros, ratios, tablas dinámicas y reportes listos para gerencia.</p></div>
+          <div class="tool reveal"><span class="tool-dot c-yellow"></span><h3>Power BI</h3><p>Dashboards con medidas DAX para seguir indicadores sin rehacer el reporte.</p></div>
+          <div class="tool reveal"><span class="tool-dot c-blue"></span><h3>SQL</h3><p>Consultas para cruzar, filtrar y resumir datos guardados en una base.</p></div>
+          <div class="tool reveal"><span class="tool-dot c-pink"></span><h3>Python</h3><p>Descarga y limpieza automática de datos para no repetir trabajo manual.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section" id="sobre-mi">
+      <div class="wrap about">
+        <img class="about-photo reveal" src="img/foto-perfil.jpg" alt="Foto de Emir Alonso Martinez Sanchez" width="420" height="420">
+        <div class="about-copy reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h2>Emir Alonso Martinez Sanchez</h2>
+          <p>Administrador de formación, con enfoque en contabilidad y finanzas. Me interesa entender por qué cambian los números de una empresa y explicarlo de forma simple para que otros puedan decidir.</p>
+          <dl class="about-list">
+            <div><dt>Formación</dt><dd>Administración</dd></div>
+            <div><dt>Enfoque</dt><dd>Contabilidad · Finanzas</dd></div>
+            <div><dt>Herramientas</dt><dd>Excel avanzado · Power BI · SQL · Python</dd></div>
+            <div><dt>Modalidad</dt><dd>Remoto o híbrido</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="wrap contact-inner">
+        <h2 class="reveal">¿Buscas apoyo contable y financiero para tu equipo?<br>Conversemos.</h2>
+        <div class="contact-links reveal">
+          <a class="contact-item" href="mailto:alonso.martsa@gmail.com">
+            <span class="contact-k">Correo</span>
+            <span class="contact-v">alonso.martsa@gmail.com</span>
+          </a>
+          <button class="contact-item" type="button" data-copy="alonso.martsa@gmail.com">
+            <span class="contact-k">Copiar</span>
+            <span class="contact-v" data-copy-label>Copiar correo</span>
+          </button>
+          <a class="contact-item" href="https://wa.me/51908582056" target="_blank" rel="noopener">
+            <span class="contact-k">WhatsApp</span>
+            <span class="contact-v">+51 908 582 056</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-content">
+  <footer class="footer">
+    <div class="wrap footer-inner">
       <p>&copy; <span id="year"></span> Emir Alonso Martinez Sanchez</p>
       <a href="#inicio">Volver arriba ↑</a>
     </div>
   </footer>
-  </div>
 
   <script src="script.js"></script>
 </body>
