@@ -1,5 +1,3 @@
-document.documentElement.classList.add("js");
-
 // Año del pie de página
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -19,6 +17,13 @@ const setMenu = (open) => {
 };
 menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+// Se cierra con Esc o al tocar fuera del menú
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+});
+document.addEventListener("click", (e) => {
+  if (menu.classList.contains("open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
 
 // Aparición al hacer scroll
 const items = document.querySelectorAll(".reveal, .tile");
@@ -47,47 +52,80 @@ if (cos) {
     { desc: "Cervecera líder del Perú, parte del grupo AB InBev.", ventas: 7937, cts: 39.8 },
     { desc: "Lácteos: leche evaporada, yogures y quesos.", ventas: 6088, cts: 5.0 },
   ];
-  const maxVentas = 11764;
-  const tabs = cos.querySelectorAll("[data-emp]");
+  const maxVentas = Math.max(...empresas.map((e) => e.ventas));
+  const tabs = [...cos.querySelectorAll("[data-emp]")];
   const $ = (s) => cos.querySelector(s);
+  const panel = $("[role=tabpanel]");
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = 0, timer = null;
+  let actual = 0, timer = null, detenido = false, descTimer = null;
 
-  const contar = (el, desde, hasta, dec) => {
+  // Cuenta desde la cifra que se ve en pantalla; si había otra animación, la cancela
+  const contar = (el, hasta, dec) => {
     const fmt = (n) => {
       const [ent, frac] = n.toFixed(dec).split(".");
       return ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac ? "," + frac : "");
     };
-    if (quieto) { el.textContent = fmt(hasta); return; }
+    cancelAnimationFrame(el._raf);
+    const desde = el._valor ?? Number(el.textContent.replace(/\s/g, "").replace(",", "."));
+    if (quieto) { el._valor = hasta; el.textContent = fmt(hasta); return; }
     const t0 = performance.now(), dur = 700;
     const paso = (t) => {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmt(desde + (hasta - desde) * e);
-      if (k < 1) requestAnimationFrame(paso);
+      // k entre 0 y 1: el primer cuadro puede llegar con una hora anterior a t0 y daría cifras absurdas
+      const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      el._valor = desde + (hasta - desde) * e;
+      el.textContent = fmt(el._valor);
+      if (k < 1) el._raf = requestAnimationFrame(paso);
     };
-    requestAnimationFrame(paso);
+    el._raf = requestAnimationFrame(paso);
   };
 
   const mostrar = (i) => {
-    const a = empresas[actual], b = empresas[i];
-    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+    const b = empresas[i];
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", tabs[i].id);
     const desc = $("[data-desc]");
     desc.classList.add("cambia");
-    setTimeout(() => { desc.textContent = b.desc; desc.classList.remove("cambia"); }, 200);
+    clearTimeout(descTimer);
+    descTimer = setTimeout(() => { desc.textContent = b.desc; desc.classList.remove("cambia"); }, 200);
     $("[data-bar-ventas]").style.width = (b.ventas / maxVentas) * 100 + "%";
     $("[data-bar-cts]").style.width = b.cts + "%";
-    contar($("[data-ventas]"), a.ventas, b.ventas, 0);
-    contar($("[data-cts]"), a.cts, b.cts, 1);
+    contar($("[data-ventas]"), b.ventas, 0);
+    contar($("[data-cts]"), b.cts, 1);
     actual = i;
   };
 
-  const auto = () => { if (!quieto) timer = setInterval(() => mostrar((actual + 1) % empresas.length), 3500); };
+  // Cambia solo cada 3,5 s; se pausa con el mouse encima y se detiene del todo si el visitante elige
+  const auto = () => {
+    if (!quieto && !detenido && !timer) timer = setInterval(() => mostrar((actual + 1) % empresas.length), 3500);
+  };
   const parar = () => { clearInterval(timer); timer = null; };
-  tabs.forEach((t, i) => t.addEventListener("click", () => { parar(); mostrar(i); }));
+  const elegir = (i) => {
+    detenido = true;
+    parar();
+    panel.setAttribute("aria-live", "polite"); // solo se anuncia lo que el visitante eligió
+    mostrar(i);
+  };
+  tabs.forEach((t, i) => t.addEventListener("click", () => elegir(i)));
+  // Flechas, Inicio y Fin para moverse entre pestañas
+  $("[role=tablist]").addEventListener("keydown", (e) => {
+    const n = tabs.length;
+    const destino = { ArrowRight: (actual + 1) % n, ArrowLeft: (actual - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (destino === undefined) return;
+    e.preventDefault();
+    elegir(destino);
+    tabs[destino].focus();
+  });
+  cos.addEventListener("pointerenter", parar);
+  cos.addEventListener("pointerleave", auto);
+  cos.addEventListener("focusin", parar);
+  cos.addEventListener("focusout", auto);
   auto();
 }
 
-// Línea de tiempo de la tarjeta 04 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
+// Línea de tiempo de la tarjeta 02 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
 const tl = document.querySelector("[data-tl]");
 if (tl) {
   // Horas de trabajo con sueldo mínimo para comprar la canasta (2006 y 2018 sin dato; 2026 = ene-may)
@@ -150,23 +188,37 @@ if (tl) {
     return { g, anio, titulo, dato };
   });
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = -1, timer = null;
+  let actual = -1, timer = null, detenido = false, cambioTimer = null;
   const pintar = (p) => {
     tl.querySelector("[data-tl-anio]").textContent = p.anio;
     tl.querySelector("[data-tl-evento]").textContent = p.titulo;
     tl.querySelector("[data-tl-dato]").textContent = p.dato;
   };
+  const parar = () => { clearInterval(timer); timer = null; };
+  const auto = () => {
+    if (!quieto && !detenido && !timer) timer = setInterval(() => mostrar((actual + 1) % puntos.length), 3000);
+  };
   function mostrar(i, manual) {
-    if (manual) { clearInterval(timer); timer = null; }
+    if (manual) {
+      detenido = true;
+      parar();
+      lectura.setAttribute("aria-live", "polite"); // solo se anuncia lo que el visitante eligió
+    }
     if (i === actual) return;
     puntos.forEach((p, k) => p.g.classList.toggle("activo", k === i));
     actual = i;
     if (quieto) return pintar(puntos[i]);
     lectura.classList.add("cambia");
-    setTimeout(() => { pintar(puntos[i]); lectura.classList.remove("cambia"); }, 200);
+    clearTimeout(cambioTimer);
+    cambioTimer = setTimeout(() => { pintar(puntos[i]); lectura.classList.remove("cambia"); }, 200);
   }
   mostrar(7);
-  if (!quieto) timer = setInterval(() => mostrar((actual + 1) % puntos.length), 3000);
+  // Se pausa con el mouse encima; se detiene del todo si el visitante elige un punto
+  tl.addEventListener("pointerenter", parar);
+  tl.addEventListener("pointerleave", auto);
+  tl.addEventListener("focusin", parar);
+  tl.addEventListener("focusout", auto);
+  auto();
 }
 
 // Ventana del tablero (el iframe carga solo al abrirla)
@@ -179,10 +231,9 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
     frame.addEventListener("load", () => dlg.querySelector(".modal-frame").classList.add("listo"), { once: true });
     frame.src = frame.dataset.src;
   };
-  // Empieza a cargar antes del clic: al pasar el mouse o tocar la tarjeta
-  const tarjeta = btn.closest(".tile") || btn;
-  tarjeta.addEventListener("pointerenter", cargar, { once: true });
-  tarjeta.addEventListener("touchstart", cargar, { once: true, passive: true });
+  // Empieza a cargar un momento antes del clic, solo si el mouse o el dedo llega al botón
+  btn.addEventListener("pointerenter", cargar, { once: true });
+  btn.addEventListener("touchstart", cargar, { once: true, passive: true });
   btn.addEventListener("focus", cargar, { once: true });
   btn.addEventListener("click", () => {
     cargar();

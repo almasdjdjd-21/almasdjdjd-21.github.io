@@ -137,10 +137,17 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
 .tile-blue { --tile: var(--blue); }
 .tile-pink { --tile: var(--pink); }
 
-/* Tarjeta 04: ancha, con línea de tiempo */
+/* Tarjetas anchas: texto a la izquierda, gráfico interactivo a la derecha */
 .tile-wide { grid-column: 1 / -1; }
 .tile-wide .tile-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: stretch; }
 .tl-texto { display: flex; flex-direction: column; gap: 14px; }
+.cos-ancho { align-content: center; gap: 18px; padding: 26px 28px; background: rgba(255, 255, 255, .32); }
+.cos-ancho .cos-tabs button { padding: 8px 12px; font-size: .95rem; }
+.cos-ancho .cos-panel { gap: 14px; }
+.cos-ancho .cos-desc { font-size: 1rem; }
+.cos-ancho .cos-row { grid-template-columns: 170px 1fr 90px; font-size: .95rem; }
+.cos-ancho .cos-row strong { font-size: 1.25rem; }
+.cos-ancho .cos-bar { height: 12px; }
 .tl-texto .tile-meta { margin-top: auto; }
 .tl { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 14px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .45); }
 .tl-lectura { display: flex; align-items: center; gap: 14px; min-height: 58px; }
@@ -161,7 +168,6 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
 .tl-graf .tl-punto:focus-visible circle:not(.tl-toque) { stroke-width: 4; }
 .tl-graf .tl-eje { font-size: 12px; fill: var(--charcoal); opacity: .7; text-anchor: middle; }
 .tl-nota { font-size: .75rem; opacity: .75; }
-.js .tile-wide.visible:hover .tile-bg, .tile-wide:hover .tile-bg { transform: scale(1.01) rotate(-.3deg); }
 .tile-bg {
   position: absolute; inset: 0; border-radius: var(--r-md); background: var(--tile);
   transition: transform .9s var(--bounce);
@@ -187,6 +193,8 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
 .js .tile.visible .tile-bg { transform: scale(1); }
 .js .tile.visible .tile-inner > * { opacity: 1; transform: none; }
 .js .tile.visible:hover .tile-bg { transform: scale(1.03) rotate(-1deg); }
+/* Las tarjetas anchas se mueven menos (esta regla va después para que gane) */
+.tile-wide:hover .tile-bg, .js .tile-wide.visible:hover .tile-bg { transform: scale(1.01) rotate(-.3deg); }
 .tile-inner > :nth-child(1) { transition-delay: .25s !important; }
 .tile-inner > :nth-child(2) { transition-delay: .3s !important; }
 .tile-inner > :nth-child(3) { transition-delay: .35s !important; }
@@ -243,6 +251,9 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
 @keyframes girar { to { transform: rotate(360deg); } }
 .modal-foot { margin-top: 14px; font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .modal-foot a { color: var(--charcoal); font-weight: 600; text-decoration: underline; }
+.modal-aviso { display: none; }
+/* Con el tablero abierto, la página de atrás no se mueve */
+html:has(.modal[open]) { overflow: hidden; }
 
 /* ---------- Cinta ---------- */
 .ticker { background: var(--charcoal); color: var(--beige); overflow: hidden; padding: 22px 0; rotate: -1.5deg; margin: 0 -20px; }
@@ -260,7 +271,7 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
 .step p { color: var(--muted); }
 
 /* ---------- Herramientas ---------- */
-.tools { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--beige-dark); }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--beige-dark); }
 .tool { padding: 32px 28px 8px 0; display: flex; flex-direction: column; gap: 12px; }
 .tool + .tool { padding-left: 28px; border-left: 1px solid var(--beige-dark); }
 .tool-dot { width: 22px; height: 22px; border-radius: 50%; margin-bottom: 20px; transition: transform .4s var(--bounce); }
@@ -334,6 +345,12 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
   .steps, .tools, .contact-links { grid-template-columns: 1fr; }
   .tool, .tool + .tool { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--beige-dark); }
   .tile-inner { padding: 26px; }
+  /* Comparador en celular: el nombre de la fila arriba, la barra y la cifra abajo */
+  .cos-ancho { padding: 18px; }
+  .cos-ancho .cos-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .cos-ancho .cos-row > span { grid-column: 1 / -1; }
+  .modal { padding: 16px; }
+  .modal-aviso { display: block; width: 100%; }
   .footer-inner { flex-direction: column; }
 }
 
@@ -341,5 +358,24 @@ h3 { font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; font-size: cl
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .js .reveal, .js .tile .tile-inner > * { opacity: 1; transform: none; }
-  .js .tile .tile-bg { transform: none; }
+  .js .tile .tile-bg, .tile:hover .tile-bg, .js .tile.visible:hover .tile-bg { transform: none; }
 }
+
+/* ---------- Vista previa del tablero al pasar el mouse ---------- */
+.tile-cta { position: relative; align-self: flex-start; }
+.tile-cta .tile-btn { position: relative; z-index: 2; }
+.peek {
+  position: absolute; left: 0; bottom: calc(100% + 14px); z-index: 5; width: 360px;
+  padding: 8px; border-radius: var(--r-sm); background: var(--charcoal); color: var(--beige);
+  box-shadow: 0 24px 50px -18px rgba(44, 46, 42, .55);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(12px) rotate(-2deg) scale(.94); transform-origin: bottom left;
+  transition: opacity .3s var(--ease), transform .45s var(--bounce), visibility 0s linear .45s;
+}
+.peek img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--beige-dark); }
+.peek figcaption { font-size: .78rem; padding: 8px 4px 2px; opacity: .85; }
+.tile-cta:hover .peek, .tile-cta:focus-within .peek {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+}
+@media (hover: none), (max-width: 700px) { .peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .peek { transition: opacity .2s; transform: none; } }

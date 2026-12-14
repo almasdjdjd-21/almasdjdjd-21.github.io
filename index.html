@@ -7,6 +7,7 @@
   <meta name="description" content="Portafolio de Emir Alonso Martinez Sanchez, asistente contable y financiero. Análisis de estados financieros reales de empresas peruanas con Excel y Power BI.">
   <title>Portafolio de Emir Martsa</title>
   <link rel="canonical" href="https://almasdjdjd-21.github.io/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Portafolio de Emir Martsa">
   <meta property="og:description" content="Asistente contable y financiero. Análisis de estados financieros reales de empresas peruanas con Excel y Power BI.">
@@ -71,69 +72,47 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">Proyectos</p>
-          <h2>Cuatro casos con datos reales.</h2>
+          <h2>Dos casos con datos reales.</h2>
         </div>
 
         <div class="tiles">
-          <article class="tile tile-red">
+          <article class="tile tile-red tile-wide">
             <div class="tile-bg" aria-hidden="true"></div>
             <div class="tile-inner">
-              <div class="tile-top"><span class="tile-num">01</span><span class="status">Terminado</span></div>
-              <p class="tile-area">Análisis financiero</p>
-              <h3>Vender más no es ganar más</h3>
-              <p class="tile-q">En 2025 Alicorp vendió 1,5 veces más que Backus, pero Backus ganó casi 7 veces más. ¿A dónde va cada sol que pagas?</p>
-              <div class="cos" data-cos>
+              <div class="tl-texto">
+                <div class="tile-top"><span class="tile-num">01</span><span class="status">Terminado</span></div>
+                <p class="tile-area">Análisis financiero</p>
+                <h3>Vender más no es ganar más</h3>
+                <p class="tile-q">En 2025 Alicorp vendió 1,5 veces más que Backus, pero Backus ganó casi 7 veces más. ¿A dónde va cada sol que pagas?</p>
                 <p class="cos-why"><strong>Por qué lo hice:</strong> para responder con estados financieros auditados por qué la empresa que más vende no es la que más gana.</p>
-                <div class="cos-tabs" role="tablist" aria-label="Elige una empresa">
-                  <button type="button" role="tab" aria-selected="true" data-emp="0">Alicorp</button>
-                  <button type="button" role="tab" aria-selected="false" data-emp="1">Backus</button>
-                  <button type="button" role="tab" aria-selected="false" data-emp="2">Gloria</button>
+                <dl class="tile-meta">
+                  <div><dt>Datos</dt><dd>Alicorp, Backus y Gloria · SMV 2021–2025</dd></div>
+                  <div><dt>Entregable</dt><dd>Tablero de ratios y márgenes</dd></div>
+                </dl>
+                <ul class="tags"><li>Excel</li><li>Power BI</li><li>Python</li></ul>
+                <div class="tile-cta">
+                  <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero-01">
+                    <span class="btn-label">Ver tablero</span>
+                    <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+                  </button>
+                  <figure class="peek" aria-hidden="true">
+                    <img src="img/tablero-01.webp" alt="" width="720" height="410" loading="lazy" decoding="async">
+                    <figcaption>Vista previa · haz clic para abrir el tablero interactivo</figcaption>
+                  </figure>
                 </div>
-                <div class="cos-panel" role="tabpanel" aria-live="polite">
+              </div>
+              <div class="cos cos-ancho" data-cos>
+                <div class="cos-tabs" role="tablist" aria-label="Elige una empresa">
+                  <button type="button" role="tab" id="cos-tab-0" aria-controls="cos-panel" aria-selected="true" data-emp="0">Alicorp</button>
+                  <button type="button" role="tab" id="cos-tab-1" aria-controls="cos-panel" aria-selected="false" tabindex="-1" data-emp="1">Backus</button>
+                  <button type="button" role="tab" id="cos-tab-2" aria-controls="cos-panel" aria-selected="false" tabindex="-1" data-emp="2">Gloria</button>
+                </div>
+                <div class="cos-panel" id="cos-panel" role="tabpanel" aria-labelledby="cos-tab-0" aria-live="off">
                   <p class="cos-desc" data-desc>Consumo masivo: aceites, fideos, harinas y detergentes.</p>
                   <div class="cos-row"><span>Vendió en 2025</span><div class="cos-bar"><span data-bar-ventas style="width:100%"></span></div><strong><span data-ventas>11 764</span> M</strong></div>
                   <div class="cos-row"><span>Ganancia de cada S/ 1</span><div class="cos-bar"><span data-bar-cts style="width:3.9%"></span></div><strong><span data-cts>3,9</span> cts</strong></div>
                 </div>
               </div>
-              <dl class="tile-meta">
-                <div><dt>Datos</dt><dd>Alicorp, Backus y Gloria · SMV 2021–2025</dd></div>
-                <div><dt>Entregable</dt><dd>Tablero de ratios y márgenes</dd></div>
-              </dl>
-              <ul class="tags"><li>Excel</li><li>Power BI</li><li>Python</li></ul>
-              <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero">
-                <span class="btn-label">Ver tablero</span>
-                <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
-              </button>
-            </div>
-          </article>
-
-          <article class="tile tile-yellow">
-            <div class="tile-bg" aria-hidden="true"></div>
-            <div class="tile-inner">
-              <div class="tile-top"><span class="tile-num">02</span><span class="status">En desarrollo</span></div>
-              <p class="tile-area">Contabilidad</p>
-              <h3>Flujo de efectivo reconstruido</h3>
-              <p class="tile-q">¿Puedo armar el flujo de efectivo de una empresa real a partir de su balance y resultados, y explicar las diferencias?</p>
-              <dl class="tile-meta">
-                <div><dt>Datos</dt><dd>Balance, resultados y notas · SMV</dd></div>
-                <div><dt>Entregable</dt><dd>Flujo por método indirecto</dd></div>
-              </dl>
-              <ul class="tags"><li>Excel</li><li>NIC 7</li></ul>
-            </div>
-          </article>
-
-          <article class="tile tile-blue">
-            <div class="tile-bg" aria-hidden="true"></div>
-            <div class="tile-inner">
-              <div class="tile-top"><span class="tile-num">03</span><span class="status">En desarrollo</span></div>
-              <p class="tile-area">Finanzas</p>
-              <h3>Proyección financiera y presupuesto</h3>
-              <p class="tile-q">¿Cómo se verían los estados financieros de una empresa real en los próximos 3 años, según distintos escenarios?</p>
-              <dl class="tile-meta">
-                <div><dt>Datos</dt><dd>Estados financieros · SMV</dd></div>
-                <div><dt>Entregable</dt><dd>Modelo de 3 estados y escenarios</dd></div>
-              </dl>
-              <ul class="tags"><li>Excel</li><li>Power BI</li></ul>
             </div>
           </article>
 
@@ -141,7 +120,7 @@
             <div class="tile-bg" aria-hidden="true"></div>
             <div class="tile-inner">
               <div class="tl-texto">
-                <div class="tile-top"><span class="tile-num">04</span><span class="status">Terminado</span></div>
+                <div class="tile-top"><span class="tile-num">02</span><span class="status">Terminado</span></div>
                 <p class="tile-area">Economía peruana · datos públicos</p>
                 <h3>36 años de crisis en la canasta</h3>
                 <p class="tile-q">En 1991 la canasta básica costaba 91 horas de trabajo con sueldo mínimo; en 2025, 29. ¿Qué la movió en cada crisis?</p>
@@ -151,13 +130,19 @@
                   <div><dt>Entregable</dt><dd>Línea de tiempo y tablero de precios</dd></div>
                 </dl>
                 <ul class="tags"><li>Python</li><li>Excel</li><li>Power BI</li></ul>
-                <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero-04">
-                  <span class="btn-label">Ver tablero</span>
-                  <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
-                </button>
+                <div class="tile-cta">
+                  <button class="btn btn-dark tile-btn" type="button" data-open="modal-tablero-02">
+                    <span class="btn-label">Ver tablero</span>
+                    <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span>
+                  </button>
+                  <figure class="peek" aria-hidden="true">
+                    <img src="img/tablero-02.webp" alt="" width="720" height="410" loading="lazy" decoding="async">
+                    <figcaption>Vista previa · haz clic para abrir el tablero interactivo</figcaption>
+                  </figure>
+                </div>
               </div>
               <div class="tl" data-tl>
-                <div class="tl-lectura" aria-live="polite">
+                <div class="tl-lectura" aria-live="off">
                   <span class="tl-anio" data-tl-anio>2020</span>
                   <div>
                     <strong data-tl-evento>COVID-19 y cuarentena</strong>
@@ -174,11 +159,11 @@
     </section>
 
     <!-- TABLERO DEL PROYECTO 01 -->
-    <dialog class="modal" id="modal-tablero" aria-labelledby="modal-tablero-titulo">
+    <dialog class="modal" id="modal-tablero-01" aria-labelledby="modal-tablero-01-titulo">
       <div class="modal-head">
         <div>
           <p class="eyebrow">Proyecto 01 · Power BI</p>
-          <h3 id="modal-tablero-titulo">Vender más no es ganar más</h3>
+          <h3 id="modal-tablero-01-titulo">Vender más no es ganar más</h3>
         </div>
         <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
       </div>
@@ -189,16 +174,17 @@
       </div>
       <p class="modal-foot">
         Estados financieros auditados de la SMV, 2021–2025. Usa las pestañas de abajo para recorrer las 7 páginas.
+        <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
         <a href="https://app.powerbi.com/view?r=eyJrIjoiMTBiMTlkNjUtNTI1NS00YmQ5LWIwYzMtYzc5MThlMTc3ZWE1IiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
       </p>
     </dialog>
 
-    <!-- TABLERO DEL PROYECTO 04 -->
-    <dialog class="modal" id="modal-tablero-04" aria-labelledby="modal-tablero-04-titulo">
+    <!-- TABLERO DEL PROYECTO 02 -->
+    <dialog class="modal" id="modal-tablero-02" aria-labelledby="modal-tablero-02-titulo">
       <div class="modal-head">
         <div>
-          <p class="eyebrow">Proyecto 04 · Power BI</p>
-          <h3 id="modal-tablero-04-titulo">36 años de crisis en la canasta</h3>
+          <p class="eyebrow">Proyecto 02 · Power BI</p>
+          <h3 id="modal-tablero-02-titulo">36 años de crisis en la canasta</h3>
         </div>
         <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
       </div>
@@ -209,6 +195,7 @@
       </div>
       <p class="modal-foot">
         Precios del INEI y sueldo mínimo del BCRP, 1990–2026. Usa las pestañas de abajo para recorrer las 5 páginas.
+        <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
         <a href="https://app.powerbi.com/view?r=eyJrIjoiYTlhMmU0NjMtNDUyMi00MzlmLTg2ZDQtNjg4N2VjODUzOTYwIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
       </p>
     </dialog>
@@ -216,8 +203,8 @@
     <!-- CINTA -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Excel</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Valoración</span><span>Flujo de efectivo</span><span>Presupuesto</span><span>SMV</span>
-        <span>Excel</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Valoración</span><span>Flujo de efectivo</span><span>Presupuesto</span><span>SMV</span>
+        <span>Excel</span><span>Power BI</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Márgenes</span><span>Inflación</span><span>SMV</span><span>INEI</span><span>BCRP</span>
+        <span>Excel</span><span>Power BI</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Márgenes</span><span>Inflación</span><span>SMV</span><span>INEI</span><span>BCRP</span>
       </div>
     </div>
 
@@ -229,7 +216,7 @@
           <h2>Del dato oficial a una decisión.</h2>
         </div>
         <ol class="steps">
-          <li class="step reveal"><span class="step-num c-green">1</span><h3>Fuente oficial</h3><p>Parto de estados financieros públicos y auditados, publicados en la SMV.</p></li>
+          <li class="step reveal"><span class="step-num c-green">1</span><h3>Fuente oficial</h3><p>Parto de datos públicos y oficiales: estados financieros auditados de la SMV, precios del INEI y cifras del BCRP.</p></li>
           <li class="step reveal"><span class="step-num c-pink">2</span><h3>Limpieza</h3><p>Ordeno las cuentas, reviso que cuadren y dejo todo listo para analizar.</p></li>
           <li class="step reveal"><span class="step-num c-yellow">3</span><h3>Análisis</h3><p>Calculo indicadores, comparo periodos y busco qué explica los cambios.</p></li>
           <li class="step reveal"><span class="step-num c-blue">4</span><h3>Conclusión</h3><p>Resumo el hallazgo en pocas líneas y en un gráfico que se entiende solo.</p></li>
@@ -247,7 +234,6 @@
         <div class="tools">
           <div class="tool reveal"><span class="tool-dot c-green"></span><h3>Excel</h3><p>Modelos financieros, ratios, tablas dinámicas y reportes listos para gerencia.</p></div>
           <div class="tool reveal"><span class="tool-dot c-yellow"></span><h3>Power BI</h3><p>Dashboards con medidas DAX para seguir indicadores sin rehacer el reporte.</p></div>
-          <div class="tool reveal"><span class="tool-dot c-blue"></span><h3>SQL</h3><p>Consultas para cruzar, filtrar y resumir datos guardados en una base.</p></div>
           <div class="tool reveal"><span class="tool-dot c-pink"></span><h3>Python</h3><p>Descarga y limpieza automática de datos para no repetir trabajo manual.</p></div>
         </div>
       </div>
@@ -264,7 +250,7 @@
           <dl class="about-list">
             <div><dt>Formación</dt><dd>Administración</dd></div>
             <div><dt>Enfoque</dt><dd>Contabilidad · Finanzas</dd></div>
-            <div><dt>Herramientas</dt><dd>Excel avanzado · Power BI · SQL · Python</dd></div>
+            <div><dt>Herramientas</dt><dd>Excel avanzado · Power BI · Python</dd></div>
             <div><dt>Modalidad</dt><dd>Remoto o híbrido</dd></div>
           </dl>
         </div>
