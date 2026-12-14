@@ -235,6 +235,18 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   btn.addEventListener("pointerenter", cargar, { once: true });
   btn.addEventListener("touchstart", cargar, { once: true, passive: true });
   btn.addEventListener("focus", cargar, { once: true });
+  // En computadora (con mouse y sin "ahorro de datos") carga en silencio cuando el visitante
+  // se queda 1,5 s frente a la tarjeta: al hacer clic, el tablero ya suele estar listo
+  const red = navigator.connection || {};
+  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (conMouse && !red.saveData && !/2g/.test(red.effectiveType || "") && "IntersectionObserver" in window) {
+    let espera = null;
+    const vigia = new IntersectionObserver(([e]) => {
+      clearTimeout(espera);
+      if (e.isIntersecting) espera = setTimeout(() => { cargar(); vigia.disconnect(); }, 1500);
+    }, { threshold: 0.4 });
+    vigia.observe(btn.closest(".tile") || btn);
+  }
   btn.addEventListener("click", () => {
     cargar();
     dlg.showModal();

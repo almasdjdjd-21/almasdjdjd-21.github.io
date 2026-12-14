@@ -1,0 +1,5 @@
+# Guarda los archivos de texto con saltos de línea LF (evita los avisos "LF will be replaced by CRLF")
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
