@@ -44,87 +44,6 @@ if ("IntersectionObserver" in window) {
   items.forEach((el) => el.classList.add("visible"));
 }
 
-// Comparador "cada sol" de la tarjeta 01 (cifras 2025, estados financieros auditados SMV)
-const cos = document.querySelector("[data-cos]");
-if (cos) {
-  const empresas = [
-    { desc: "Consumo masivo: aceites, fideos, harinas y detergentes.", ventas: 11764, cts: 3.9 },
-    { desc: "Cervecera líder del Perú, parte del grupo AB InBev.", ventas: 7937, cts: 39.8 },
-    { desc: "Lácteos: leche evaporada, yogures y quesos.", ventas: 6088, cts: 5.0 },
-  ];
-  const maxVentas = Math.max(...empresas.map((e) => e.ventas));
-  const tabs = [...cos.querySelectorAll("[data-emp]")];
-  const $ = (s) => cos.querySelector(s);
-  const panel = $("[role=tabpanel]");
-  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = 0, timer = null, detenido = false, descTimer = null;
-
-  // Cuenta desde la cifra que se ve en pantalla; si había otra animación, la cancela
-  const contar = (el, hasta, dec) => {
-    const fmt = (n) => {
-      const [ent, frac] = n.toFixed(dec).split(".");
-      return ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac ? "," + frac : "");
-    };
-    cancelAnimationFrame(el._raf);
-    const desde = el._valor ?? Number(el.textContent.replace(/\s/g, "").replace(",", "."));
-    if (quieto) { el._valor = hasta; el.textContent = fmt(hasta); return; }
-    const t0 = performance.now(), dur = 700;
-    const paso = (t) => {
-      // k entre 0 y 1: el primer cuadro puede llegar con una hora anterior a t0 y daría cifras absurdas
-      const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
-      el._valor = desde + (hasta - desde) * e;
-      el.textContent = fmt(el._valor);
-      if (k < 1) el._raf = requestAnimationFrame(paso);
-    };
-    el._raf = requestAnimationFrame(paso);
-  };
-
-  const mostrar = (i) => {
-    const b = empresas[i];
-    tabs.forEach((t, j) => {
-      t.setAttribute("aria-selected", String(j === i));
-      t.tabIndex = j === i ? 0 : -1;
-    });
-    panel.setAttribute("aria-labelledby", tabs[i].id);
-    const desc = $("[data-desc]");
-    desc.classList.add("cambia");
-    clearTimeout(descTimer);
-    descTimer = setTimeout(() => { desc.textContent = b.desc; desc.classList.remove("cambia"); }, 200);
-    $("[data-bar-ventas]").style.width = (b.ventas / maxVentas) * 100 + "%";
-    $("[data-bar-cts]").style.width = b.cts + "%";
-    contar($("[data-ventas]"), b.ventas, 0);
-    contar($("[data-cts]"), b.cts, 1);
-    actual = i;
-  };
-
-  // Cambia solo cada 3,5 s; se pausa con el mouse encima y se detiene del todo si el visitante elige
-  const auto = () => {
-    if (!quieto && !detenido && !timer) timer = setInterval(() => mostrar((actual + 1) % empresas.length), 3500);
-  };
-  const parar = () => { clearInterval(timer); timer = null; };
-  const elegir = (i) => {
-    detenido = true;
-    parar();
-    panel.setAttribute("aria-live", "polite"); // solo se anuncia lo que el visitante eligió
-    mostrar(i);
-  };
-  tabs.forEach((t, i) => t.addEventListener("click", () => elegir(i)));
-  // Flechas, Inicio y Fin para moverse entre pestañas
-  $("[role=tablist]").addEventListener("keydown", (e) => {
-    const n = tabs.length;
-    const destino = { ArrowRight: (actual + 1) % n, ArrowLeft: (actual - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
-    if (destino === undefined) return;
-    e.preventDefault();
-    elegir(destino);
-    tabs[destino].focus();
-  });
-  cos.addEventListener("pointerenter", parar);
-  cos.addEventListener("pointerleave", auto);
-  cos.addEventListener("focusin", parar);
-  cos.addEventListener("focusout", auto);
-  auto();
-}
-
 // Línea de tiempo de la tarjeta 02 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
 const tl = document.querySelector("[data-tl]");
 if (tl) {
@@ -271,4 +190,16 @@ if (copyBtn) {
 }
 
 // Menú: marca la sección donde está el visitante
-addEventListener("load",()=>{const L=[...document.querySelectorAll(".nav .fx:not(.logo)")];const f=()=>{let a="";document.querySelectorAll("section[id]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s.id});L.forEach(l=>l.classList.toggle("activo",l.hash==="#"+a))};addEventListener("scroll",f,{passive:true});f()})
+window.addEventListener("load", () => {
+  const enlaces = [...document.querySelectorAll(".nav .fx:not(.logo)")];
+  const secciones = document.querySelectorAll("section[id]");
+  const marcar = () => {
+    let actual = "";
+    secciones.forEach((s) => {
+      if (s.getBoundingClientRect().top < window.innerHeight * 0.4) actual = s.id;
+    });
+    enlaces.forEach((l) => l.classList.toggle("activo", l.hash === "#" + actual));
+  };
+  window.addEventListener("scroll", marcar, { passive: true });
+  marcar();
+});
