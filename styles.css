@@ -3,7 +3,7 @@
   --beige-dark: #e0dbce;
   --beige-line: #c2bcad;
   --charcoal: #2c2e2a;
-  --muted: #5f625a;
+  --muted: #4d5049;
   --white: #fff;
   --green: #8ed462;
   --red: #ff705d;
@@ -151,6 +151,21 @@ ul, ol { list-style: none; }
 }
 h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: clamp(2.1rem, 11vw, 5.4rem); }
 .hero-lead { max-width: 36em; text-wrap: pretty; font-size: clamp(1.05rem, 1rem + .25vw, 1.25rem); line-height: 1.55; }
+/* Etiqueta "Disponible" con un punto que late */
+.disponible {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 12px;
+  border: 2px solid var(--charcoal); border-radius: 999px; background: var(--white);
+  box-shadow: 3px 3px 0 var(--charcoal); font-size: .9rem; font-weight: 600;
+}
+.punto { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 1.5px var(--charcoal); }
+.punto::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: latido 1.8s ease-out infinite; }
+@keyframes latido {
+  from { transform: scale(1); opacity: .9; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+/* Botones de la portada */
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.fx.fx-claro { --fondo: var(--white); --texto: var(--charcoal); }
 /* Personajes: debajo del texto en celular, a la derecha en computadora */
 .hero-personajes { position: relative; z-index: 2; width: min(100%, 560px); height: auto; margin-top: 36px; }
 @media (min-width: 1001px) {
@@ -163,6 +178,9 @@ h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: cl
   .hero h1 { font-size: clamp(3rem, 5.3vw, 4.6rem); }
   .hero-lead { max-width: 28em; }
   .hero-personajes { width: 100%; max-width: 680px; margin-top: 0; }
+  .hero-cta { justify-content: flex-start; }
+  /* la descripción de cada herramienta ocupa lo mismo, así "En mis proyectos" queda alineado */
+  .tool p:not(.tool-uso) { min-height: 4.5em; }
 }
 
 /* ---------- Secciones ---------- */
@@ -576,7 +594,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .fx.activo { --fondo: var(--white); --texto: var(--charcoal); }
 @media (min-width: 1001px) {
-  .hero { padding-top: 110px; padding-bottom: 0; min-height: min(100svh, 760px); }
+  .hero { padding-top: 110px; padding-bottom: 0; min-height: min(100svh, 720px); }
   .hero-content { padding-bottom: 60px; }
   .hero-personajes { align-self: end; width: 108%; max-width: 760px; margin: 0 -4% -8px 0; }
   .tile-inversa .tile-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -659,10 +677,20 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .kpis dt { line-height: 1.35; }
 /* método, herramientas, contacto */
 .step { box-shadow: 4px 4px 0 var(--charcoal); padding: 22px; }
-.step-top { display: flex; justify-content: space-between; align-items: flex-end; height: 120px; margin-bottom: 6px; }
-.step-top img { height: 120px; width: auto; }
+.step-top {
+  position: relative; display: flex; justify-content: center; align-items: flex-end;
+  height: 172px; margin: -22px -22px 6px; padding-top: 18px;
+  border-bottom: var(--linea); border-radius: 14px 14px 0 0; background: var(--etapa);
+}
+.step-top img { height: 148px; width: auto; }
+.step:nth-child(1) { --etapa: var(--green); }
+.step:nth-child(2) { --etapa: var(--yellow); }
+.step:nth-child(3) { --etapa: var(--pink); }
+.step:nth-child(4) { --etapa: var(--blue); }
 .step-num {
-  align-self: flex-start;
+  position: absolute;
+  top: 12px;
+  left: 12px;
   margin: 0;
   width: 38px;
   height: 38px;
@@ -674,7 +702,12 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .tools { background: var(--white); }
 .tool, .tool + .tool { padding: 26px; }
 .tool + .tool { border-left: var(--linea); }
-.tool .ico { margin-bottom: 6px; }
+.tool .ico { margin-bottom: 6px; border: 2px solid var(--charcoal); color: var(--charcoal); }
+.tool:nth-child(1) .ico { background: var(--green); }
+.tool:nth-child(2) .ico { background: var(--yellow); }
+.tool:nth-child(3) .ico { background: var(--blue); }
+.tool .tool-uso { margin-top: 4px; padding-top: 14px; border-top: 1.5px dashed var(--beige-line); color: var(--charcoal); font-size: .88rem; }
+.tool-uso b { display: block; margin-bottom: 4px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
 .contact { position: relative; }
 .contact-item { border: 2px solid rgba(245, 241, 228, .35); border-radius: 16px; }
 .contact-item .ico { background: var(--green); color: var(--charcoal); margin-bottom: 8px; }
@@ -766,4 +799,14 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .modal-frame { margin: 0 12px; width: calc(100% - 24px); }
   .fila { grid-template-columns: 66px minmax(0, 1fr) 56px; }
   .fuentes { padding: 18px; }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: 1fr; gap: 8px; }
+  .kpis div { display: flex; align-items: baseline; gap: 10px; }
+  .kpis dd { font-size: 1.25rem; }
+  .kpis dt { font-size: .82rem; }
+}
+@media (max-width: 560px) {
+  .hero-cta .fx { width: 240px; }
+  .hero-cta .fx-text { margin-inline: auto; padding-right: 22px; }
 }
