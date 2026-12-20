@@ -58,10 +58,10 @@ if (emp) {
   const anios = Object.keys(datos).map(Number);
   const maxVentas = 15406; // mayor venta de los 5 años: las barras muestran si crecen o caen
   const maxCts = 39.8;
-  const PASO = 3200;
+  const PASO = 5000; // cada 5 segundos cambia de año
   const botones = [...emp.querySelectorAll("[data-anio]")];
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = 2025, timer = null, detenido = false, visible = false;
+  let actual = 2025, timer = null, visible = false;
 
   const fmt = (n, dec) => {
     const [ent, frac] = Math.abs(n).toFixed(dec).split(".");
@@ -130,7 +130,7 @@ if (emp) {
   };
   const parar = () => { clearInterval(timer); timer = null; marcarAvance(); };
   const auto = () => {
-    if (quieto || detenido || timer || !visible) return;
+    if (timer || !visible) return; // sin animaciones también avanza: las cifras solo cambian sin contar
     timer = setInterval(siguiente, PASO);
     marcarAvance();
   };
@@ -142,10 +142,9 @@ if (emp) {
       visible ? auto() : parar();
     }, { threshold: 0.3 }).observe(emp);
   }
+  // Al tocar un año se muestra ese año; al sacar el mouse sigue avanzando desde ahí
   botones.forEach((b) => b.addEventListener("click", () => {
-    detenido = true;
     parar();
-    emp.setAttribute("aria-live", "polite");
     mostrar(Number(b.dataset.anio));
   }));
   emp.addEventListener("pointerenter", parar);
