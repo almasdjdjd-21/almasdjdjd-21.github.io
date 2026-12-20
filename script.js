@@ -44,6 +44,32 @@ if ("IntersectionObserver" in window) {
   items.forEach((el) => el.classList.add("visible"));
 }
 
+// Carrusel: avanza solo cada "pasoMs" mientras la caja está a la vista.
+// Se pausa con el mouse o el teclado encima y sigue al salir (también después de elegir algo a mano).
+// Avanza aunque el sistema tenga las animaciones apagadas: en ese caso los cambios son sin animación.
+function carrusel(caja, pasoMs, avanzar, alCambiar = () => {}) {
+  let timer = null, encima = false, visible = !("IntersectionObserver" in window);
+  const parar = () => { clearInterval(timer); timer = null; alCambiar(false); };
+  const seguir = () => {
+    if (timer || encima || !visible) return;
+    timer = setInterval(avanzar, pasoMs);
+    alCambiar(true);
+  };
+  if (!visible) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      visible ? seguir() : parar();
+    }, { threshold: 0.3 }).observe(caja);
+  }
+  const entrar = () => { encima = true; parar(); };
+  const salir = () => { encima = false; seguir(); };
+  caja.addEventListener("pointerenter", entrar);
+  caja.addEventListener("pointerleave", salir);
+  caja.addEventListener("focusin", entrar);
+  caja.addEventListener("focusout", salir);
+  seguir();
+}
+
 // Cuadro de la tarjeta 01: recorre 2021–2025 solo (cifras de la SMV, proyecto "Análisis financiero consumo masivo")
 const emp = document.querySelector("[data-emp]");
 if (emp) {
@@ -61,7 +87,7 @@ if (emp) {
   const PASO = 5000; // cada 5 segundos cambia de año
   const botones = [...emp.querySelectorAll("[data-anio]")];
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = 2025, timer = null, visible = false;
+  let actual = 2025;
 
   const fmt = (n, dec) => {
     const [ent, frac] = Math.abs(n).toFixed(dec).split(".");
@@ -117,40 +143,20 @@ if (emp) {
   };
 
   // La barrita verde del año elegido avanza mientras espera el siguiente
-  const marcarAvance = () => {
+  const marcarAvance = (andando) => {
     botones.forEach((b) => b.classList.remove("corre"));
-    if (!timer) return;
+    if (!andando) return;
     const b = botones.find((x) => Number(x.dataset.anio) === actual);
     void b.offsetWidth; // reinicia la animación
     b.classList.add("corre");
   };
-  const siguiente = () => {
-    mostrar(anios[(anios.indexOf(actual) + 1) % anios.length]);
-    marcarAvance();
-  };
-  const parar = () => { clearInterval(timer); timer = null; marcarAvance(); };
-  const auto = () => {
-    if (timer || !visible) return; // sin animaciones también avanza: las cifras solo cambian sin contar
-    timer = setInterval(siguiente, PASO);
-    marcarAvance();
-  };
   emp.style.setProperty("--paso", PASO + "ms");
-  // Empieza a moverse solo cuando el cuadro está a la vista
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      visible ? auto() : parar();
-    }, { threshold: 0.3 }).observe(emp);
-  }
+  carrusel(emp, PASO, () => {
+    mostrar(anios[(anios.indexOf(actual) + 1) % anios.length]);
+    marcarAvance(true);
+  }, marcarAvance);
   // Al tocar un año se muestra ese año; al sacar el mouse sigue avanzando desde ahí
-  botones.forEach((b) => b.addEventListener("click", () => {
-    parar();
-    mostrar(Number(b.dataset.anio));
-  }));
-  emp.addEventListener("pointerenter", parar);
-  emp.addEventListener("pointerleave", auto);
-  emp.addEventListener("focusin", parar);
-  emp.addEventListener("focusout", auto);
+  botones.forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.anio))));
 }
 
 // Línea de tiempo de la tarjeta 02 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
@@ -216,22 +222,14 @@ if (tl) {
     return { g, anio, titulo, dato };
   });
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = -1, timer = null, detenido = false, cambioTimer = null;
+  let actual = -1, cambioTimer = null;
   const pintar = (p) => {
     tl.querySelector("[data-tl-anio]").textContent = p.anio;
     tl.querySelector("[data-tl-evento]").textContent = p.titulo;
     tl.querySelector("[data-tl-dato]").textContent = p.dato;
   };
-  const parar = () => { clearInterval(timer); timer = null; };
-  const auto = () => {
-    if (!quieto && !detenido && !timer) timer = setInterval(() => mostrar((actual + 1) % puntos.length), 3000);
-  };
   function mostrar(i, manual) {
-    if (manual) {
-      detenido = true;
-      parar();
-      lectura.setAttribute("aria-live", "polite"); // solo se anuncia lo que el visitante eligió
-    }
+    if (manual) lectura.setAttribute("aria-live", "polite"); // solo se anuncia lo que el visitante eligió
     if (i === actual) return;
     puntos.forEach((p, k) => p.g.classList.toggle("activo", k === i));
     actual = i;
@@ -241,12 +239,7 @@ if (tl) {
     cambioTimer = setTimeout(() => { pintar(puntos[i]); lectura.classList.remove("cambia"); }, 200);
   }
   mostrar(7);
-  // Se pausa con el mouse encima; se detiene del todo si el visitante elige un punto
-  tl.addEventListener("pointerenter", parar);
-  tl.addEventListener("pointerleave", auto);
-  tl.addEventListener("focusin", parar);
-  tl.addEventListener("focusout", auto);
-  auto();
+  carrusel(tl, 3000, () => mostrar((actual + 1) % puntos.length));
 }
 
 // Ventana del tablero (el iframe carga solo al abrirla)
