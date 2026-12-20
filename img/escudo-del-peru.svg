@@ -1,0 +1,533 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="206 7 268 432">
+  <style>
+    /* Saltitos de cada personaje */
+    .salta { animation: saltar 1.6s ease-in-out infinite; }
+    @keyframes saltar {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-14px); }
+      60% { transform: translateY(-14px); }
+    }
+    .d1 { animation-delay: 0s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.5s; }
+    .d4 { animation-delay: 0.75s; }
+    .d5 { animation-delay: 1s; }
+    .d6 { animation-delay: 1.25s; }
+
+    /* Sombras que se achican cuando saltan */
+    .sombra { transform-box: fill-box; transform-origin: center; animation: sombra 1.6s ease-in-out infinite; }
+    @keyframes sombra {
+      0%, 100% { transform: scaleX(1); opacity: 1; }
+      45%, 60% { transform: scaleX(0.75); opacity: 0.5; }
+    }
+
+    /* Saludos con el brazo */
+    .saluda-cal { transform-origin: 566px 250px; animation: saludo 0.9s ease-in-out infinite alternate; }
+    .saluda-bod { transform-origin: 294px 284px; animation: saludo 1.1s ease-in-out infinite alternate; }
+    @keyframes saludo { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+
+    /* El escudo levanta la moneda */
+    .levanta { transform-origin: 296px 150px; animation: levantar 1.4s ease-in-out infinite alternate; }
+    @keyframes levantar { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+
+    /* Moneda dorada girando */
+    .moneda { transform-box: fill-box; transform-origin: center; animation: girar 1.8s linear infinite; }
+    @keyframes girar {
+      0% { transform: scaleX(1); }
+      25% { transform: scaleX(0.1); }
+      50% { transform: scaleX(-1); }
+      75% { transform: scaleX(0.1); }
+      100% { transform: scaleX(1); }
+    }
+
+    /* Monedas que salen de la cornucopia */
+    .chispas { animation: chispas 1.8s ease-in-out infinite; }
+    @keyframes chispas {
+      0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+      50% { transform: translate(5px, -4px); opacity: 1; }
+    }
+
+    /* Corona de encina que se mece */
+    .corona { transform-origin: 360px 60px; animation: mecer 1.6s ease-in-out infinite alternate; }
+    @keyframes mecer { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+    /* Barras que crecen */
+    .barra { transform-box: fill-box; transform-origin: bottom; animation: crecer 2.4s ease-in-out infinite; }
+    .barra.b2 { animation-delay: 0.2s; }
+    .barra.b3 { animation-delay: 0.4s; }
+    @keyframes crecer {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Sello de PAGADO que cae sobre la boleta */
+    .sello { transform-box: fill-box; transform-origin: center; animation: sellar 2.6s ease-out infinite; }
+    @keyframes sellar {
+      0%, 30% { transform: scale(2.2); opacity: 0; }
+      42% { transform: scale(0.9); opacity: 1; }
+      48% { transform: scale(1.05); }
+      54%, 92% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    /* Toldo de la bodega que se mueve con el viento */
+    .toldo { transform-box: fill-box; transform-origin: top; animation: ondear 1.1s ease-in-out infinite alternate; }
+    @keyframes ondear { from { transform: skewX(-5deg); } to { transform: skewX(5deg); } }
+
+    /* Monedas que se balancean y brillan */
+    .rueda { transform-box: fill-box; transform-origin: center; animation: balanceo 1.6s ease-in-out infinite alternate; }
+    .rueda-arriba { transform-box: fill-box; transform-origin: center bottom; animation: balanceo 1.2s ease-in-out infinite alternate-reverse; }
+    @keyframes balanceo { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+    .destello { animation: destello 2.2s ease-in-out infinite; }
+    @keyframes destello {
+      0%, 30% { transform: translateX(0); }
+      70%, 100% { transform: translateX(120px); }
+    }
+
+    /* Pantalla de la calculadora que parpadea */
+    .pantalla { animation: brillo 1.2s steps(2, jump-none) infinite; }
+    @keyframes brillo { 0% { opacity: 1; } 100% { opacity: 0.55; } }
+
+    /* Parpadeo de ojos */
+    .ojos { transform-box: fill-box; transform-origin: center; animation: parpadear 4s infinite; }
+    @keyframes parpadear {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* Barras del cuerpo de la estadística que crecen */
+    .crece { transform-box: fill-box; transform-origin: bottom; animation: crecerCuerpo 2.4s ease-in-out infinite; }
+    .crece.c2 { animation-delay: 0.25s; }
+    .crece.c3 { animation-delay: 0.5s; }
+    @keyframes crecerCuerpo {
+      0%, 100% { transform: scaleY(0.88); }
+      50% { transform: scaleY(1); }
+    }
+    .tendencia { animation: tendencia 2.4s ease-in-out infinite; }
+    @keyframes tendencia {
+      0%, 100% { transform: translateY(8px); opacity: 0.5; }
+      50% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* La campana se mueve como gelatina */
+    .gelatina { transform-box: fill-box; transform-origin: bottom; animation: gelatina 1.4s ease-in-out infinite; }
+    @keyframes gelatina {
+      0%, 100% { transform: scale(1, 1); }
+      30% { transform: scale(1.04, 0.95); }
+      60% { transform: scale(0.97, 1.04); }
+    }
+
+    /* Calculadora: al pestañear, un ojo se vuelve triángulo */
+    .ojoCirculo { animation: ojoCirculo 3s steps(1, end) infinite; }
+    .ojoTriangulo { opacity: 0; animation: ojoTriangulo 3s steps(1, end) infinite; }
+    @keyframes ojoCirculo { 0% { opacity: 1; } 80% { opacity: 0; } 92% { opacity: 1; } }
+    @keyframes ojoTriangulo { 0% { opacity: 0; } 80% { opacity: 1; } 92% { opacity: 0; } }
+
+    /* Monedas que caen de la cornucopia */
+    .cae-moneda { animation: caeMoneda 1.6s ease-in infinite; opacity: 0; }
+    .cae-moneda.m2 { animation-delay: 0.4s; }
+    .cae-moneda.m3 { animation-delay: 0.8s; }
+    .cae-moneda.m4 { animation-delay: 1.2s; }
+    @keyframes caeMoneda {
+      0% { transform: translate(0, 0); opacity: 0; }
+      15% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(-4px, 22px); opacity: 0; }
+    }
+
+    /* La moneda de 10 céntimos brinca de vez en cuando */
+    .brinca { animation: brincar 4.5s ease-out infinite; }
+    @keyframes brincar {
+      0%, 70%, 100% { transform: translateY(0); }
+      76% { transform: translateY(-32px); }
+      82% { transform: translateY(0); }
+      86% { transform: translateY(-10px); }
+      90% { transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="gCalc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F9BFF"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="gBodega" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset="1" stop-color="#F5B83D"/></linearGradient>
+    <linearGradient id="gTecho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F87171"/><stop offset="1" stop-color="#B91C1C"/></linearGradient>
+    <linearGradient id="gTorta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#F5A30B"/></linearGradient>
+    <linearGradient id="gRecibo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E8F0"/></linearGradient>
+    <linearGradient id="gBarra1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99F6E4"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient>
+    <linearGradient id="gBarra3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="gBarras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+    <radialGradient id="gMoneda" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.5" stop-color="#FACC15"/><stop offset="1" stop-color="#CA8A04"/></radialGradient>
+    <radialGradient id="gPlata" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#D5DCE6"/><stop offset="1" stop-color="#8A97AB"/></radialGradient>
+    <pattern id="rayas" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="10" height="20" fill="#EF4444"/>
+      <rect x="10" width="10" height="20" fill="#FFFFFF"/>
+    </pattern>
+    <clipPath id="clipEscudo"><path d="M290 64 H430 Q436 64 436 70 V150 Q436 210 360 236 Q284 210 284 150 V70 Q284 64 290 64 Z"/></clipPath>
+    <clipPath id="clipSol"><circle cx="643" cy="322" r="42"/></clipPath>
+    <clipPath id="clipCinco"><circle cx="652" cy="250" r="30"/></clipPath>
+
+    <!-- Efecto 3D: sombra interna abajo, brillo arriba y sombra suave debajo -->
+    <filter id="vol" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+      <!-- Tono más fuerte del MISMO color (sombra) y tono más claro (luz) -->
+      <feBlend in="SourceGraphic" in2="SourceGraphic" mode="multiply" result="tonoFuerte"/>
+      <feBlend in="SourceGraphic" in2="SourceGraphic" mode="screen" result="tonoClaro"/>
+      <!-- Zona de sombra: media luna abajo a la derecha -->
+      <feOffset in="SourceAlpha" dx="-10" dy="-9" result="offLuna"/>
+      <feGaussianBlur in="offLuna" stdDeviation="2" result="blurLuna"/>
+      <feComposite in="SourceAlpha" in2="blurLuna" operator="out" result="bordeLuna"/>
+      <feComposite in="tonoFuerte" in2="bordeLuna" operator="in" result="luna"/>
+      <!-- Zona de luz: borde fino arriba a la izquierda -->
+      <feOffset in="SourceAlpha" dx="4" dy="5" result="offBri"/>
+      <feGaussianBlur in="offBri" stdDeviation="2" result="blurBri"/>
+      <feComposite in="SourceAlpha" in2="blurBri" operator="out" result="bordeBri"/>
+      <feComposite in="tonoClaro" in2="bordeBri" operator="in" result="luz"/>
+      <feMerge result="cuerpo">
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="luna"/>
+        <feMergeNode in="luz"/>
+      </feMerge>
+      <feComposite in="cuerpo" in2="SourceAlpha" operator="in" result="cuerpoRecortado"/>
+      <!-- Sombra que cae detrás -->
+      <feOffset in="SourceAlpha" dx="3" dy="8" result="offCaida"/>
+      <feGaussianBlur in="offCaida" stdDeviation="6" result="blurCaida"/>
+      <feFlood flood-color="#0F3D3E" flood-opacity="0.18"/>
+      <feComposite in2="blurCaida" operator="in" result="caida"/>
+      <feMerge>
+        <feMergeNode in="caida"/>
+        <feMergeNode in="cuerpoRecortado"/>
+      </feMerge>
+    </filter>
+
+    <!-- Cara reutilizable -->
+    <g id="cara">
+      <circle cx="-25" cy="8" r="5" fill="#FF7A8A" opacity="0.55"/>
+      <circle cx="25" cy="8" r="5" fill="#FF7A8A" opacity="0.55"/>
+      <g class="ojos">
+        <ellipse cx="-13" cy="-8" rx="9" ry="10" fill="#fff"/>
+        <ellipse cx="13" cy="-8" rx="9" ry="10" fill="#fff"/>
+        <circle cx="-11" cy="-6" r="4.8" fill="#1B1B2F"/>
+        <circle cx="15" cy="-6" r="4.8" fill="#1B1B2F"/>
+        <circle cx="-9.5" cy="-8" r="1.5" fill="#fff"/>
+        <circle cx="16.5" cy="-8" r="1.5" fill="#fff"/>
+      </g>
+      <path d="M-12 7 Q0 27 12 7 Z" fill="#2B1B2E"/>
+      <path d="M-6 17 Q0 13 6 17 Q0 22 -6 17 Z" fill="#F27CA0"/>
+    </g>
+    <!-- Cara sin rubor (boleta) -->
+    <g id="caraSinRubor">
+      <g class="ojos">
+        <ellipse cx="-13" cy="-8" rx="9" ry="10" fill="#fff"/>
+        <ellipse cx="13" cy="-8" rx="9" ry="10" fill="#fff"/>
+        <circle cx="-11" cy="-6" r="4.8" fill="#1B1B2F"/>
+        <circle cx="15" cy="-6" r="4.8" fill="#1B1B2F"/>
+        <circle cx="-9.5" cy="-8" r="1.5" fill="#fff"/>
+        <circle cx="16.5" cy="-8" r="1.5" fill="#fff"/>
+      </g>
+      <path d="M-12 7 Q0 27 12 7 Z" fill="#2B1B2E"/>
+      <path d="M-6 17 Q0 13 6 17 Q0 22 -6 17 Z" fill="#F27CA0"/>
+    </g>
+    <!-- Cara mirando de reojo hacia arriba -->
+    <g id="caraReojo">
+      <g class="ojos">
+        <ellipse cx="-12" cy="-6" rx="8" ry="9" fill="#fff"/>
+        <ellipse cx="12" cy="-6" rx="8" ry="9" fill="#fff"/>
+        <circle cx="-15" cy="-10" r="4.3" fill="#1B1B2F"/>
+        <circle cx="9" cy="-10" r="4.3" fill="#1B1B2F"/>
+      </g>
+      <path d="M-9 8 Q0 20 9 8 Z" fill="#2B1B2E"/>
+    </g>
+    <!-- Cara con sonrisa cerrada -->
+    <g id="caraFeliz">
+      <circle cx="-25" cy="8" r="5" fill="#FF7A8A" opacity="0.55"/>
+      <circle cx="25" cy="8" r="5" fill="#FF7A8A" opacity="0.55"/>
+      <path d="M-20 -6 Q-13 -14 -6 -6" fill="none" stroke="#1B1B2F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M6 -6 Q13 -14 20 -6" fill="none" stroke="#1B1B2F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-10 6 Q0 18 10 6" fill="none" stroke="#1B1B2F" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- Zapatilla -->
+    <g id="zapato">
+      <rect x="-8" y="-5" width="26" height="12" rx="6" fill="#2DD4BF"/>
+      <rect x="-8" y="3" width="26" height="4" rx="2" fill="#0F9F8A"/>
+    </g>
+    <!-- Zapatos formales negros (calculadora) -->
+    <g id="zapFormal">
+      <path d="M-8 -4 H9 Q20 -3 20 5 V7 H-8 Z" fill="#1F2937"/>
+      <rect x="-8" y="5" width="28" height="3" rx="1.5" fill="#030712"/>
+      <ellipse cx="11" cy="-0.5" rx="4" ry="1.5" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+    <!-- Ojotas (bodega) -->
+    <g id="ojota">
+      <rect x="-8" y="2" width="27" height="5" rx="2.5" fill="#8B5A2B"/>
+      <path d="M-2 3 L5 -4 L12 3" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Zapatillas deportivas naranjas (flecha) -->
+    <g id="zapDeporte">
+      <path d="M-8 -5 H6 Q19 -3 19 5 V7 H-8 Z" fill="#FB923C"/>
+      <rect x="-8" y="3" width="28" height="4" rx="2" fill="#FFFFFF"/>
+      <path d="M-3 -3 l4 3 M2 -4 l4 3" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <!-- Botines rojos (boleta) -->
+    <g id="botin">
+      <path d="M-7 -13 H5 V-4 Q18 -3 18 5 V7 H-7 Z" fill="#DC2626"/>
+      <rect x="-7" y="4" width="25" height="3" rx="1.5" fill="#7F1D1D"/>
+      <rect x="-7" y="-13" width="12" height="3" rx="1.5" fill="#FCA5A5"/>
+    </g>
+    <!-- Zapatillas altas moradas (monedas) -->
+    <g id="zapAlto">
+      <path d="M-7 -11 H4 V-4 Q18 -3 18 5 V7 H-7 Z" fill="#8B5CF6"/>
+      <rect x="-7" y="3" width="25" height="4" rx="2" fill="#FFFFFF"/>
+      <circle cx="-1" cy="-6" r="2.6" fill="#FFFFFF"/>
+    </g>
+    <!-- Ojos digitales (calculadora) -->
+    <g id="caraDigital">
+      <g class="ojos">
+        <rect x="-19" y="-19" width="13" height="19" rx="6.5" fill="#FFFFFF"/>
+        <rect x="6" y="-19" width="13" height="19" rx="6.5" fill="#FFFFFF"/>
+        <rect x="-14" y="-15" width="6" height="11" rx="3" fill="#0F172A"/>
+        <rect x="11" y="-15" width="6" height="11" rx="3" fill="#0F172A"/>
+      </g>
+      <path d="M-10 6 Q0 20 10 6 Z" fill="#2B1B2E"/>
+    </g>
+    <!-- Ojos con párpado, mirando de lado (bodega y moneda) -->
+    <g id="caraParpado">
+      <g class="ojos">
+        <path d="M-23 -10 A10 10 0 0 0 -3 -10 Z" fill="#FFFFFF"/>
+        <path d="M3 -10 A10 10 0 0 0 23 -10 Z" fill="#FFFFFF"/>
+        <circle cx="-9" cy="-5" r="4.2" fill="#1B1B2F"/>
+        <circle cx="17" cy="-5" r="4.2" fill="#1B1B2F"/>
+        <line x1="-25" y1="-10" x2="-1" y2="-10" stroke="#1B1B2F" stroke-width="3" stroke-linecap="round"/>
+        <line x1="1" y1="-10" x2="25" y2="-10" stroke="#1B1B2F" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M-8 9 Q2 17 11 7" fill="none" stroke="#1B1B2F" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- Ojos mirando hacia arriba con cejas (escudo) -->
+    <g id="caraMirada">
+      <g transform="translate(0 -28)">
+      <g class="ojos">
+        <ellipse cx="-13" cy="-8" rx="9" ry="10" fill="#FFFFFF"/>
+        <ellipse cx="13" cy="-8" rx="9" ry="10" fill="#FFFFFF"/>
+        <circle cx="-9" cy="-11" r="4.8" fill="#1B1B2F"/>
+        <circle cx="17" cy="-11" r="4.8" fill="#1B1B2F"/>
+        <circle cx="-7.5" cy="-13" r="1.5" fill="#FFFFFF"/>
+        <circle cx="18.5" cy="-13" r="1.5" fill="#FFFFFF"/>
+      </g>
+      <path d="M-22 -22 Q-14 -27 -6 -23" fill="none" stroke="#1B1B2F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M6 -24 Q14 -28 22 -22" fill="none" stroke="#1B1B2F" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(0 -20)">
+      <path d="M-14 5 Q0 27 14 5 Z" fill="#2B1B2E"/>
+      <path d="M-7 16 Q0 12 7 16 Q0 21 -7 16 Z" fill="#F27CA0"/>
+      </g>
+    </g>
+    <!-- Un solo ojo grande (boleta) -->
+    <g id="caraCiclope">
+      <g class="ojos">
+        <circle cx="0" cy="-8" r="13" fill="#FFFFFF" stroke="#1B1B2F" stroke-width="1.5"/>
+        <circle cx="3" cy="-6" r="6" fill="#1B1B2F"/>
+        <circle cx="5" cy="-8" r="2" fill="#FFFFFF"/>
+      </g>
+      <path d="M-10 9 Q0 23 10 9 Z" fill="#2B1B2E"/>
+      <path d="M-5 16 Q0 13 5 16 Q0 20 -5 16 Z" fill="#F27CA0"/>
+    </g>
+    <!-- Un solo ojo mirando hacia arriba (10 céntimos) -->
+    <g id="caraCiclopeArriba">
+      <g class="ojos">
+        <circle cx="0" cy="-6" r="13" fill="#FFFFFF" stroke="#A16207" stroke-width="1.5"/>
+        <circle cx="2" cy="-12" r="5.5" fill="#1B1B2F"/>
+        <circle cx="4" cy="-14" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <ellipse cx="0" cy="13" rx="4" ry="4.5" fill="#2B1B2E"/>
+    </g>
+    <!-- Cara de los círculos naranjas: un ojo y sonrisa abierta con dientes (monedas) -->
+    <g id="caraNaranja">
+      <g class="ojos">
+        <circle cx="0" cy="-10" r="12" fill="#FFFFFF"/>
+        <circle cx="1" cy="-11" r="5.5" fill="#1B1B2F"/>
+        <circle cx="3" cy="-13" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <path d="M-14 6 Q0 28 14 6 Z" fill="#2B1B2E"/>
+      <rect x="-7" y="6" width="6" height="5" rx="1" fill="#FFFFFF"/>
+      <rect x="1" y="6" width="6" height="5" rx="1" fill="#FFFFFF"/>
+      <path d="M-7 17 Q0 12 7 17 Q0 22 -7 17 Z" fill="#F27CA0"/>
+    </g>
+    <g id="caraNaranjaArriba">
+      <g class="ojos">
+        <circle cx="0" cy="-10" r="12" fill="#FFFFFF"/>
+        <circle cx="-3" cy="-15" r="5.5" fill="#1B1B2F"/>
+        <circle cx="-1" cy="-17" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <path d="M-14 6 Q0 28 14 6 Z" fill="#2B1B2E"/>
+      <rect x="-7" y="6" width="6" height="5" rx="1" fill="#FFFFFF"/>
+      <rect x="1" y="6" width="6" height="5" rx="1" fill="#FFFFFF"/>
+      <path d="M-7 17 Q0 12 7 17 Q0 22 -7 17 Z" fill="#F27CA0"/>
+    </g>
+    <!-- Ojos de robot en pantalla: ">" y "o" (calculadora) -->
+    <g id="caraRobot">
+      <rect x="-46.7" y="-19" width="93.4" height="32" rx="10" fill="url(#gPantalla)"/>
+      <g filter="url(#brilloLcd)">
+      <circle class="ojoCirculo" cx="-12" cy="-3" r="5" fill="none" stroke="#5EEAD4" stroke-width="3.5"/>
+      <path class="ojoTriangulo" d="M-17 -9 L-6 -3 L-17 3 Z" fill="none" stroke="#5EEAD4" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="12" cy="-3" r="5" fill="none" stroke="#5EEAD4" stroke-width="3.5"/>
+      </g>
+    </g>
+    <!-- Sonrisa cerrada sin rubor (estadística) -->
+    <g id="caraFelizSinRubor">
+      <g class="ojos">
+        <ellipse cx="-13" cy="-5" rx="4.6" ry="6.6" fill="#1B1B2F"/>
+        <ellipse cx="13" cy="-5" rx="4.6" ry="6.6" fill="#1B1B2F"/>
+        <circle cx="-11.6" cy="-8" r="1.6" fill="#FFFFFF"/>
+        <circle cx="14.4" cy="-8" r="1.6" fill="#FFFFFF"/>
+      </g>
+      <path d="M-12 5 Q0 8 12 5 Q10 19 0 19 Q-10 19 -12 5 Z" fill="#2B1B2E"/>
+      <path d="M-6 16 Q0 12 6 16 Q0 20 -6 16 Z" fill="#F27CA0"/>
+    </g>
+    <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEFFC"/><stop offset="1" stop-color="#7CC8EE"/></linearGradient>
+    <linearGradient id="gCampoBlanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EEF3"/></linearGradient>
+    <linearGradient id="gCampoRojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC3443"/><stop offset="1" stop-color="#B50E1C"/></linearGradient>
+    <linearGradient id="gOro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="0.5" stop-color="#E5B93A"/><stop offset="1" stop-color="#B8860B"/></linearGradient>
+    <linearGradient id="gVicuna" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B67C"/><stop offset="1" stop-color="#C98A4E"/></linearGradient>
+    <linearGradient id="gTronco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6D3A22"/><stop offset="0.5" stop-color="#A85A35"/><stop offset="1" stop-color="#6D3A22"/></linearGradient>
+    <radialGradient id="gCopa" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#5CC46A"/><stop offset="1" stop-color="#2E8B3E"/></radialGradient>
+    <linearGradient id="gPantalla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0B1120"/></linearGradient>
+    <filter id="brilloLcd" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sombras -->
+  <g fill="#0F3D3E" opacity="0.08">
+    <ellipse class="sombra d4" cx="362" cy="420" rx="62" ry="7"/>
+  </g>
+
+  <!-- ===== ESCUDO DEL PERÚ, atrás al centro ===== -->
+  <g class="salta d4">
+    <g stroke="#123C3D" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M338 200 Q332 300 330 404"/>
+      <path d="M382 200 Q392 300 394 404"/>
+      <path d="M428 160 Q458 195 446 232"/>
+    </g>
+    <use href="#zapato" transform="translate(322 406)"/>
+    <use href="#zapato" transform="translate(386 406)"/>
+    <circle cx="446" cy="234" r="6" fill="#123C3D"/>
+    <g class="levanta">
+      <path d="M296 150 Q270 135 272 108" stroke="#123C3D" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <g class="moneda">
+        <circle cx="268" cy="80" r="30" fill="url(#gMoneda)" filter="url(#vol)"/>
+        <circle cx="268" cy="80" r="23" fill="none" stroke="#CA8A04" stroke-width="3"/>
+        <text x="268" y="89" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="bold" font-size="24" fill="#A16207">S/</text>
+      </g>
+      <circle cx="272" cy="108" r="6" fill="#123C3D"/>
+    </g>
+    <!-- Escudo del Perú -->
+    <!-- Cuerpo del escudo -->
+    <g filter="url(#vol)">
+      <path d="M290 64 H430 Q436 64 436 70 V150 Q436 210 360 236 Q284 210 284 150 V70 Q284 64 290 64 Z" fill="url(#gCampoBlanco)"/>
+      <g clip-path="url(#clipEscudo)">
+        <rect x="280" y="60" width="80" height="80" fill="url(#gCielo)"/>
+        <rect x="280" y="140" width="160" height="100" fill="url(#gCampoRojo)"/>
+      </g>
+    </g>
+    <path d="M360 64 V140 M284 140 H436" stroke="#8B6B14" stroke-width="5"/>
+    <path d="M360 64 V140 M284 140 H436" stroke="#E5C04A" stroke-width="2.5"/>
+    <path d="M290 64 H430 Q436 64 436 70 V150 Q436 210 360 236 Q284 210 284 150 V70 Q284 64 290 64 Z" fill="none" stroke="#8B6B14" stroke-width="8"/>
+    <path d="M290 64 H430 Q436 64 436 70 V150 Q436 210 360 236 Q284 210 284 150 V70 Q284 64 290 64 Z" fill="none" stroke="url(#gOro)" stroke-width="5"/>
+    <!-- Vicuña (reino animal) -->
+    <ellipse cx="322" cy="133" rx="27" ry="3.5" fill="#7CB342" opacity="0.85"/>
+    <path d="M298 133 l2 -5 l2 5 M342 133 l1.5 -4 l1.5 4" stroke="#558B2F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <g stroke-linecap="round" fill="none">
+      <!-- patas de atrás (más oscuras) -->
+      <path d="M312 115 Q314 124 312 131" stroke="#A86F3A" stroke-width="3"/>
+      <path d="M333 115 Q331 124 333 131" stroke="#A86F3A" stroke-width="3"/>
+      <!-- patas de adelante -->
+      <path d="M307 115 Q305 123 307 131" stroke="url(#gVicuna)" stroke-width="3.4"/>
+      <path d="M329 115 Q330 123 328 131" stroke="url(#gVicuna)" stroke-width="3.4"/>
+    </g>
+    <g fill="#4A2E17">
+      <ellipse cx="307" cy="132" rx="2.4" ry="1.3"/><ellipse cx="312" cy="132" rx="2.2" ry="1.2"/>
+      <ellipse cx="328" cy="132" rx="2.4" ry="1.3"/><ellipse cx="333" cy="132" rx="2.2" ry="1.2"/>
+    </g>
+    <!-- cola -->
+    <path d="M302 106 Q296 104 297 111 Q300 110 303 109 Z" fill="#B9824A"/>
+    <!-- cuerpo -->
+    <path d="M302 110 Q301 100 315 99 Q329 98 336 103 Q340 111 334 117 Q320 121 307 118 Q301 116 302 110 Z" fill="url(#gVicuna)" stroke="#9A6534" stroke-width="1"/>
+    <path d="M306 116 Q320 121 333 116 Q328 111 319 112 Q310 112 306 116 Z" fill="#FFF8EC"/>
+    <!-- cuello -->
+    <path d="M329 104 Q332 92 337 82 L346 84 Q341 96 338 108 Z" fill="url(#gVicuna)" stroke="#9A6534" stroke-width="1" stroke-linejoin="round"/>
+    <!-- pechera blanca -->
+    <path d="M336 107 Q339 97 343 88 L345 89 Q342 99 340 110 Q337 110 336 107 Z" fill="#FFF8EC"/>
+    <!-- orejas -->
+    <path d="M338 76 Q335 68 338 66 Q341 70 341 76 Z" fill="#C68B55" stroke="#9A6534" stroke-width="0.8"/>
+    <path d="M343 75 Q343 67 346 66 Q347 71 345 76 Z" fill="#C68B55" stroke="#9A6534" stroke-width="0.8"/>
+    <path d="M338.5 74 Q337.5 70 338.5 68.5" stroke="#F4C9A0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <!-- cabeza -->
+    <path d="M336 80 Q336 73 343 73 Q350 74 353 79 Q355 83 351 85 Q345 86 339 85 Q336 84 336 80 Z" fill="url(#gVicuna)" stroke="#9A6534" stroke-width="1"/>
+    <ellipse cx="351.5" cy="82.5" rx="2.6" ry="2" fill="#7A4A24"/>
+    <circle cx="342.5" cy="78.5" r="1.8" fill="#1B1B2F"/>
+    <circle cx="343.1" cy="77.9" r="0.6" fill="#FFFFFF"/>
+    <path d="M341 76.2 l-1.2 -1.2" stroke="#1B1B2F" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M348 84.2 Q350 85.3 352 84.4" stroke="#7A4A24" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <!-- Árbol de la quina (reino vegetal) -->
+    <ellipse cx="398" cy="133" rx="24" ry="3.5" fill="#7CB342" opacity="0.85"/>
+    <path d="M378 133 l2 -5 l2 5 M414 133 l1.5 -4 l1.5 4" stroke="#558B2F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <!-- tronco rojizo de la quina -->
+    <path d="M393 133 Q395 120 396 108 L401 108 Q402 120 404 133 Z" fill="url(#gTronco)"/>
+    <path d="M396 115 Q390 110 386 104 M401 112 Q407 107 411 101" stroke="#8B4A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M398 128 Q398 120 399 112" stroke="#C97A52" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <!-- copa -->
+    <g>
+      <circle cx="384" cy="97" r="9.5" fill="#2E7D32"/>
+      <circle cx="412" cy="95" r="9.5" fill="#2E7D32"/>
+      <circle cx="398" cy="83" r="13" fill="url(#gCopa)"/>
+      <circle cx="388" cy="89" r="9" fill="url(#gCopa)"/>
+      <circle cx="408" cy="87" r="9" fill="url(#gCopa)"/>
+      <circle cx="398" cy="97" r="9" fill="url(#gCopa)"/>
+    </g>
+    <g fill="#9BE07A" opacity="0.75">
+      <ellipse cx="393" cy="76" rx="4" ry="2.2" transform="rotate(-25 393 76)"/>
+      <ellipse cx="384" cy="86" rx="2.8" ry="1.6" transform="rotate(-30 384 86)"/>
+      <ellipse cx="405" cy="82" rx="2.8" ry="1.6" transform="rotate(-20 405 82)"/>
+    </g>
+    <!-- florcitas rosadas de la quina -->
+    <g fill="#F48FB1" stroke="#D81B60" stroke-width="0.5">
+      <circle cx="390" cy="96" r="1.8"/><circle cx="404" cy="78" r="1.8"/><circle cx="411" cy="92" r="1.6"/>
+      <circle cx="384" cy="92" r="1.5"/><circle cx="399" cy="90" r="1.6"/><circle cx="394" cy="82" r="1.4"/>
+    </g>
+    <!-- Cara -->
+    <use href="#caraMirada" transform="translate(360 165) scale(0.92)"/>
+    <!-- Cornucopia con espiral que derrama monedas (reino mineral) -->
+    <g clip-path="url(#clipEscudo)">
+      <g class="cae-moneda m1"><circle cx="330" cy="206" r="4" fill="#FACC15" stroke="#A16207" stroke-width="1"/></g>
+      <g class="cae-moneda m2"><circle cx="336" cy="208" r="3.6" fill="#FDE047" stroke="#A16207" stroke-width="1"/></g>
+      <g class="cae-moneda m3"><circle cx="326" cy="210" r="3.4" fill="#FACC15" stroke="#A16207" stroke-width="1"/></g>
+      <g class="cae-moneda m4"><circle cx="333" cy="212" r="3" fill="#FDE68A" stroke="#A16207" stroke-width="1"/></g>
+    </g>
+    <path d="M334 187 Q362 179 384 185 Q399 189 397 200 Q395 209 386 207 Q379 204 383 198 Q386 195 389 198 Q376 205 362 209 Q348 213 334 214 Z" fill="url(#gOro)" stroke="#8B6B14" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M346 185 Q349 198 346 211 M357 183 Q360 196 357 209 M367 183 Q370 195 368 206 M376 184 Q379 194 377 203" fill="none" stroke="#B7791F" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M340 189 Q360 184 380 188" fill="none" stroke="#FFF3B0" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <ellipse cx="334" cy="200" rx="6" ry="13.5" fill="#8B6B14"/>
+    <ellipse cx="335" cy="200" rx="3.5" ry="10" fill="#5C450A"/>
+    <circle cx="333" cy="195" r="3.2" fill="#FACC15" stroke="#A16207" stroke-width="0.8"/>
+    <circle cx="335" cy="203" r="3" fill="#FDE047" stroke="#A16207" stroke-width="0.8"/>
+    <!-- Corona cívica de encina -->
+    <g class="corona">
+      <ellipse cx="360" cy="50" rx="32" ry="11" fill="none" stroke="#15803D" stroke-width="6"/>
+        <ellipse cx="392.0" cy="50.0" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(90.0 392.0 50.0)"/>
+        <ellipse cx="385.9" cy="56.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(154.7 385.9 56.5)"/>
+        <ellipse cx="369.9" cy="60.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(173.6 369.9 60.5)"/>
+        <ellipse cx="350.1" cy="60.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(-173.6 350.1 60.5)"/>
+        <ellipse cx="334.1" cy="56.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(-154.7 334.1 56.5)"/>
+        <ellipse cx="328.0" cy="50.0" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(-90.0 328.0 50.0)"/>
+        <ellipse cx="334.1" cy="43.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(-25.3 334.1 43.5)"/>
+        <ellipse cx="350.1" cy="39.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(-6.4 350.1 39.5)"/>
+        <ellipse cx="369.9" cy="39.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(6.4 369.9 39.5)"/>
+        <ellipse cx="385.9" cy="43.5" rx="8" ry="4.2" fill="#22C55E" stroke="#15803D" stroke-width="1" transform="rotate(25.3 385.9 43.5)"/>
+      <circle cx="360" cy="39" r="3" fill="#A16207"/>
+      <circle cx="334" cy="45" r="2.5" fill="#A16207"/>
+      <circle cx="386" cy="45" r="2.5" fill="#A16207"/>
+    </g>
+  </g>
+</svg>

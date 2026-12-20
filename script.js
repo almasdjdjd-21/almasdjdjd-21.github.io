@@ -269,3 +269,6 @@ if (copyBtn) {
     setTimeout(() => (label.textContent = "Copiar correo"), 2000);
   });
 }
+
+// Menú: marca la sección donde está el visitante
+addEventListener("load",()=>{const L=[...document.querySelectorAll(".nav .fx:not(.logo)")];const f=()=>{let a="";document.querySelectorAll("section[id]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s.id});L.forEach(l=>l.classList.toggle("activo",l.hash==="#"+a))};addEventListener("scroll",f,{passive:true});f()})
