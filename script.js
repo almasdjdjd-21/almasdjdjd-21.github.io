@@ -44,6 +44,116 @@ if ("IntersectionObserver" in window) {
   items.forEach((el) => el.classList.add("visible"));
 }
 
+// Cuadro de la tarjeta 01: recorre 2021–2025 solo (cifras de la SMV, proyecto "Análisis financiero consumo masivo")
+const emp = document.querySelector("[data-emp]");
+if (emp) {
+  // [ventas en S/ millones, utilidad neta en S/ millones, céntimos ganados por cada sol vendido]
+  const datos = {
+    2021: { Alicorp: [12228, -28, -0.2], Backus: [5885, 1709, 29.0], Gloria: [5010, 239, 4.8] },
+    2022: { Alicorp: [15406, 533, 3.5], Backus: [6743, 1847, 27.4], Gloria: [5234, 226, 4.3] },
+    2023: { Alicorp: [13656, 196, 1.4], Backus: [7394, 2102, 28.4], Gloria: [5362, 195, 3.6] },
+    2024: { Alicorp: [10598, 350, 3.3], Backus: [7555, 2205, 29.2], Gloria: [5554, 274, 4.9] },
+    2025: { Alicorp: [11764, 459, 3.9], Backus: [7937, 3159, 39.8], Gloria: [6088, 306, 5.0] },
+  };
+  const anios = Object.keys(datos).map(Number);
+  const maxVentas = 15406; // mayor venta de los 5 años: las barras muestran si crecen o caen
+  const maxCts = 39.8;
+  const PASO = 3200;
+  const botones = [...emp.querySelectorAll("[data-anio]")];
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actual = 2025, timer = null, detenido = false, visible = false;
+
+  const fmt = (n, dec) => {
+    const [ent, frac] = Math.abs(n).toFixed(dec).split(".");
+    return (n < 0 ? "−" : "") + ent.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (frac ? "," + frac : "");
+  };
+  // Cuenta desde la cifra que se ve hasta la nueva
+  const contar = (el, hasta, dec, sufijo = "") => {
+    cancelAnimationFrame(el._raf);
+    clearTimeout(el._fin);
+    const desde = el._valor ?? hasta;
+    if (quieto || desde === hasta) { el._valor = hasta; el.textContent = fmt(hasta, dec) + sufijo; return; }
+    const t0 = performance.now(), dur = 800;
+    const paso = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      el._valor = desde + (hasta - desde) * e;
+      el.textContent = fmt(el._valor, dec) + sufijo;
+      if (k < 1) el._raf = requestAnimationFrame(paso);
+    };
+    el._raf = requestAnimationFrame(paso);
+    // Seguro: si el navegador no dibuja cuadros (pestaña en segundo plano), igual llega a la cifra final
+    el._fin = setTimeout(() => {
+      cancelAnimationFrame(el._raf);
+      el._valor = hasta;
+      el.textContent = fmt(hasta, dec) + sufijo;
+    }, dur + 150);
+  };
+
+  const mostrar = (anio) => {
+    const d = datos[anio];
+    const mejor = Object.keys(d).reduce((a, b) => (d[a][2] >= d[b][2] ? a : b));
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.anio) === anio)));
+    emp.querySelectorAll(".fila[data-empresa]").forEach((fila) => {
+      const [ventas, , cts] = d[fila.dataset.empresa];
+      const barra = fila.querySelector("[data-barra]");
+      const cifra = fila.querySelector("[data-cifra]");
+      if (barra.dataset.barra === "ventas") {
+        barra.style.width = (ventas / maxVentas) * 100 + "%";
+        contar(cifra, ventas, 0);
+      } else {
+        barra.style.width = cts < 0 ? "3%" : (cts / maxCts) * 100 + "%";
+        barra.classList.toggle("neg", cts < 0);
+        fila.classList.toggle("top", fila.dataset.empresa === mejor);
+        contar(cifra, cts, 1);
+      }
+    });
+    emp.querySelectorAll(".kpis [data-empresa]").forEach((k) => {
+      const gano = d[k.dataset.empresa][1];
+      contar(k.querySelector("[data-cifra]"), Math.abs(gano), 0, " M");
+      k.querySelector("[data-verbo]").textContent = gano < 0 ? "perdió" : "ganó";
+      k.classList.toggle("perdida", gano < 0);
+    });
+    actual = anio;
+  };
+
+  // La barrita verde del año elegido avanza mientras espera el siguiente
+  const marcarAvance = () => {
+    botones.forEach((b) => b.classList.remove("corre"));
+    if (!timer) return;
+    const b = botones.find((x) => Number(x.dataset.anio) === actual);
+    void b.offsetWidth; // reinicia la animación
+    b.classList.add("corre");
+  };
+  const siguiente = () => {
+    mostrar(anios[(anios.indexOf(actual) + 1) % anios.length]);
+    marcarAvance();
+  };
+  const parar = () => { clearInterval(timer); timer = null; marcarAvance(); };
+  const auto = () => {
+    if (quieto || detenido || timer || !visible) return;
+    timer = setInterval(siguiente, PASO);
+    marcarAvance();
+  };
+  emp.style.setProperty("--paso", PASO + "ms");
+  // Empieza a moverse solo cuando el cuadro está a la vista
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      visible ? auto() : parar();
+    }, { threshold: 0.3 }).observe(emp);
+  }
+  botones.forEach((b) => b.addEventListener("click", () => {
+    detenido = true;
+    parar();
+    emp.setAttribute("aria-live", "polite");
+    mostrar(Number(b.dataset.anio));
+  }));
+  emp.addEventListener("pointerenter", parar);
+  emp.addEventListener("pointerleave", auto);
+  emp.addEventListener("focusin", parar);
+  emp.addEventListener("focusout", auto);
+}
+
 // Línea de tiempo de la tarjeta 02 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
 const tl = document.querySelector("[data-tl]");
 if (tl) {
@@ -171,6 +281,17 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
     dlg.showModal();
   });
   dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  // Si el tablero no cargó (red lenta o una extensión que lo bloquea), se vuelve a pedir
+  const recargar = dlg.querySelector("[data-recargar]");
+  if (recargar && frame) {
+    recargar.addEventListener("click", () => {
+      const caja = dlg.querySelector(".modal-frame");
+      caja.classList.remove("listo");
+      frame.addEventListener("load", () => caja.classList.add("listo"), { once: true });
+      frame.removeAttribute("src");
+      setTimeout(() => { frame.src = frame.dataset.src; }, 50);
+    });
+  }
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 });
 

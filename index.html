@@ -144,62 +144,68 @@
                   </div>
                 </div>
               </div>
-              <div class="panel">
+              <div class="panel" data-emp>
                 <header>
                   <h4>Las tres empresas, lado a lado</h4>
-                  <p>Año 2025</p>
+                  <div class="anios" role="group" aria-label="Elegir año">
+                    <button type="button" data-anio="2021" aria-pressed="false">2021</button>
+                    <button type="button" data-anio="2022" aria-pressed="false">2022</button>
+                    <button type="button" data-anio="2023" aria-pressed="false">2023</button>
+                    <button type="button" data-anio="2024" aria-pressed="false">2024</button>
+                    <button type="button" data-anio="2025" aria-pressed="true">2025</button>
+                  </div>
                 </header>
                 <div class="grupo">
                   <h4>Ventas (S/ millones)</h4>
-                  <div class="fila">
+                  <div class="fila" data-empresa="Alicorp">
                     <span>Alicorp</span>
-                    <div class="barra"><i style="width:100%"></i></div>
-                    <strong>11 764</strong>
+                    <div class="barra"><i data-barra="ventas" style="width:76.4%"></i></div>
+                    <strong data-cifra="ventas">11 764</strong>
                   </div>
-                  <div class="fila">
+                  <div class="fila" data-empresa="Backus">
                     <span>Backus</span>
-                    <div class="barra"><i style="width:67.5%"></i></div>
-                    <strong>7 937</strong>
+                    <div class="barra"><i data-barra="ventas" style="width:51.5%"></i></div>
+                    <strong data-cifra="ventas">7 937</strong>
                   </div>
-                  <div class="fila">
+                  <div class="fila" data-empresa="Gloria">
                     <span>Gloria</span>
-                    <div class="barra"><i style="width:51.8%"></i></div>
-                    <strong>6 088</strong>
+                    <div class="barra"><i data-barra="ventas" style="width:39.5%"></i></div>
+                    <strong data-cifra="ventas">6 088</strong>
                   </div>
                 </div>
                 <div class="grupo">
                   <h4>Ganancia por cada S/ 1 vendido (céntimos)</h4>
-                  <div class="fila">
+                  <div class="fila" data-empresa="Alicorp">
                     <span>Alicorp</span>
-                    <div class="barra"><i style="width:9.8%"></i></div>
-                    <strong>3,9</strong>
+                    <div class="barra"><i data-barra="cts" style="width:9.8%"></i></div>
+                    <strong data-cifra="cts">3,9</strong>
                   </div>
-                  <div class="fila top">
+                  <div class="fila top" data-empresa="Backus">
                     <span>Backus</span>
-                    <div class="barra"><i style="width:100%"></i></div>
-                    <strong>39,8</strong>
+                    <div class="barra"><i data-barra="cts" style="width:100%"></i></div>
+                    <strong data-cifra="cts">39,8</strong>
                   </div>
-                  <div class="fila">
+                  <div class="fila" data-empresa="Gloria">
                     <span>Gloria</span>
-                    <div class="barra"><i style="width:12.6%"></i></div>
-                    <strong>5,0</strong>
+                    <div class="barra"><i data-barra="cts" style="width:12.6%"></i></div>
+                    <strong data-cifra="cts">5,0</strong>
                   </div>
                 </div>
                 <dl class="kpis">
-                  <div>
-                    <dd>3 159 M</dd>
-                    <dt>de soles ganó Backus</dt>
+                  <div data-empresa="Backus">
+                    <dd data-cifra="gano">3 159 M</dd>
+                    <dt>de soles <span data-verbo>ganó</span> Backus</dt>
                   </div>
-                  <div>
-                    <dd>459 M</dd>
-                    <dt>de soles ganó Alicorp</dt>
+                  <div data-empresa="Alicorp">
+                    <dd data-cifra="gano">459 M</dd>
+                    <dt>de soles <span data-verbo>ganó</span> Alicorp</dt>
                   </div>
-                  <div>
-                    <dd>306 M</dd>
-                    <dt>de soles ganó Gloria</dt>
+                  <div data-empresa="Gloria">
+                    <dd data-cifra="gano">306 M</dd>
+                    <dt>de soles <span data-verbo>ganó</span> Gloria</dt>
                   </div>
                 </dl>
-                <p class="fuente">Fuente: SMV, estados financieros auditados.</p>
+                <p class="fuente">Fuente: SMV, estados financieros auditados 2021–2025. Toca un año para fijarlo.</p>
               </div>
             </div>
           </article>
@@ -307,6 +313,7 @@
       </div>
       <p class="modal-foot">
         Estados financieros auditados de la SMV, 2021–2025. Usa las pestañas de abajo para recorrer las 7 páginas.
+        <span class="modal-ayuda">¿No carga? <button type="button" data-recargar>Recargar tablero</button> o ábrelo en <a href="https://app.powerbi.com/view?r=eyJrIjoiMTBiMTlkNjUtNTI1NS00YmQ5LWIwYzMtYzc5MThlMTc3ZWE1IiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">pantalla completa ↗</a></span>
         <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
       </p>
     </dialog>
@@ -335,6 +342,7 @@
       </div>
       <p class="modal-foot">
         Precios del INEI y sueldo mínimo del BCRP, de 1990 a mayo de 2026. Usa las pestañas de abajo para recorrer las 5 páginas.
+        <span class="modal-ayuda">¿No carga? <button type="button" data-recargar>Recargar tablero</button> o ábrelo en <a href="https://app.powerbi.com/view?r=eyJrIjoiYTlhMmU0NjMtNDUyMi00MzlmLTg2ZDQtNjg4N2VjODUzOTYwIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">pantalla completa ↗</a></span>
         <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
       </p>
     </dialog>

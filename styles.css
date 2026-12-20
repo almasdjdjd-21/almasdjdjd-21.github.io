@@ -349,6 +349,11 @@ h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; font-size: cl
 }
 .modal-foot a { color: var(--charcoal); font-weight: 600; text-decoration: underline; }
 .modal-aviso { display: none; }
+.modal-ayuda button {
+  padding: 2px 8px; border: 1.5px solid var(--charcoal); border-radius: 6px;
+  background: var(--white); color: var(--charcoal); font: inherit; font-weight: 600; cursor: pointer;
+}
+.modal-ayuda a { color: var(--charcoal); font-weight: 600; text-decoration: underline; }
 /* Con el tablero abierto, la página de atrás no se mueve */
 html:has(.modal[open]) { overflow: hidden; }
 
@@ -671,6 +676,24 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .barra { height: 22px; border-radius: 5px; background: #ece8dc; }
 .barra i { display: block; height: 100%; border-radius: 5px; background: var(--charcoal); }
 .fila.top .barra i { background: var(--green); border: var(--linea); }
+/* Cuadro de la tarjeta 01: botones de año y barras que se mueven */
+.anios { display: flex; gap: 4px; }
+.anios button {
+  position: relative; overflow: hidden; padding: 3px 7px; border: 1.5px solid var(--charcoal); border-radius: 7px;
+  background: var(--white); color: var(--charcoal); font: inherit; font-size: .78rem; cursor: pointer;
+}
+.anios button[aria-pressed="true"] { background: var(--charcoal); color: var(--white); }
+.anios button::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--green); transform: scaleX(0); transform-origin: left;
+}
+.anios button.corre::after { animation: avance var(--paso, 3.2s) linear forwards; }
+@keyframes avance {
+  to { transform: scaleX(1); }
+}
+[data-emp] .barra i { transition: width .8s var(--ease), background-color .3s; }
+.barra i.neg { background: var(--red); }
+.kpis .perdida dd { color: #c4372a; }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .kpis div { padding: 12px; border-radius: 10px; background: var(--beige); }
 .kpis dd { font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
