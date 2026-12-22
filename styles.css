@@ -12,7 +12,6 @@
   --pink: #ebc1ff;
   --r-sm: 10px;
   --r-md: 20px;
-  --r-lg: 50px;
   --bounce: cubic-bezier(.17, .67, .3, 1.33);
   --ease: cubic-bezier(.65, 0, .35, 1);
   --font: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -137,7 +136,6 @@ ul, ol { list-style: none; }
   display: grid;
   place-items: center;
   background: var(--green);
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
   padding: 120px 16px 88px;
   overflow: hidden;
 }
@@ -175,7 +173,7 @@ h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: cl
 
 /* ---------- Secciones ---------- */
 .section { padding: clamp(60px, 7vw, 96px) 0; }
-.section-white { background: var(--white); border-radius: var(--r-lg); }
+.section-white { background: var(--white); }
 .section-head { max-width: 1000px; margin-bottom: clamp(28px, 3vw, 40px); }
 .eyebrow {
   display: inline-block;
@@ -460,7 +458,6 @@ html:has(.modal[open]) { overflow: hidden; }
   position: relative;
   background: var(--charcoal);
   color: var(--beige);
-  border-radius: var(--r-lg) var(--r-lg) 0 0;
   padding: clamp(64px, 8vw, 110px) 0;
 }
 .contact-inner { text-align: center; }
@@ -578,9 +575,6 @@ html:has(.modal[open]) { overflow: hidden; }
   .menu .fx::before, .menu .fx-text > span:last-child { display: none; }
   .menu .fx .fx-icon { display: grid; transform: none; }
   .menu .fx .fx-text > span:first-child { transform: none; }
-  .hero { border-radius: 0 0 32px 32px; }
-  .section-white, .contact { border-radius: 32px; }
-  .contact { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   .steps, .tools, .contact-links { grid-template-columns: 1fr; }
   .modal-aviso { display: block; width: 100%; }
   .footer-inner { flex-direction: column; }
