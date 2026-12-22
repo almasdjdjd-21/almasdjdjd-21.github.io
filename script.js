@@ -159,39 +159,45 @@ if (emp) {
   botones.forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.anio))));
 }
 
-// Cuadro de la tarjeta 03: alterna "por productor" y "por zona" (datos: Catastro Acuícola de PRODUCE,
-// corte 22/12/2026, ver proyecto "Concha de Abanico Sechura"). Cada fila: [nombre, vencidos, total]
-const vig = document.querySelector("[data-vig]");
-if (vig) {
+// Cuadro de la tarjeta 03: alterna región, mes y El Niño (datos: MIDAGRI - SIEA, anuarios 2019-2023,
+// ver proyecto "Mango de Piura"). Cada fila: [nombre, valor para la barra, texto, en rojo]
+const mango = document.querySelector("[data-mango]");
+if (mango) {
   const vistas = {
-    productor: {
-      titulo: "Por tipo de productor o empresa (vencidos / total)",
-      filas: [["Repoblamiento", 125, 125], ["Micro y pequeña", 30, 66], ["Mediana y grande", 0, 13],
-        ["Menor escala", 2, 3], ["Mayor escala", 0, 2]],
+    region: {
+      titulo: "Producción 2019-2023 por región (% del Perú)",
+      filas: [["Piura", 69.6, "69,6 %"], ["Lambayeque", 12.6, "12,6 %"], ["Áncash", 8.0, "8,0 %"],
+        ["Cajamarca", 2.3, "2,3 %"], ["Ica", 1.6, "1,6 %"]],
     },
-    zona: {
-      titulo: "5 zonas con más derechos (vencidos / total)",
-      filas: [["Barrancos", 25, 38], ["Parachique", 23, 36], ["Vichayo", 32, 33], ["Las Delicias", 25, 26],
-        ["Constante", 20, 22]],
+    mes: {
+      titulo: "Piura: % de la cosecha de cada mes (2019-2023)",
+      filas: [["Enero", 46.0, "46 %"], ["Diciembre", 27.6, "28 %"], ["Febrero", 13.2, "13 %"],
+        ["Noviembre", 6.2, "6 %"], ["Octubre", 3.1, "3 %"]],
+    },
+    nino: {
+      titulo: "Piura: cosecha de octubre a diciembre (miles de t)",
+      filas: [["2019", 136.9, "137"], ["2020", 113.5, "114"], ["2021", 144.3, "144"], ["2022", 163.2, "163"],
+        ["2023 · El Niño", 36.3, "36", true]],
     },
   };
   const orden = Object.keys(vistas);
   const PASO = 5000;
-  const botones = [...vig.querySelectorAll("[data-vista]")];
-  const filas = [...vig.querySelectorAll(".fila")];
+  const botones = [...mango.querySelectorAll("[data-vista]")];
+  const filas = [...mango.querySelectorAll(".fila")];
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = "productor";
+  let actual = "region";
 
   const pintar = (nombre) => {
     const v = vistas[nombre];
-    vig.querySelector("[data-vig-titulo]").textContent = v.titulo;
+    const max = Math.max(...v.filas.map((f) => f[1]));
+    mango.querySelector("[data-mango-titulo]").textContent = v.titulo;
     filas.forEach((fila, i) => {
-      const [etq, venc, total] = v.filas[i];
+      const [etq, valor, texto, rojo] = v.filas[i];
       const barra = fila.querySelector(".barra i");
-      fila.querySelector("[data-vig-nombre]").textContent = etq;
-      fila.querySelector("[data-vig-cifra]").textContent = `${venc}/${total}`;
-      barra.style.width = venc === 0 ? "3%" : (venc / total) * 100 + "%";
-      barra.classList.toggle("cero", venc === 0);
+      fila.querySelector("[data-mango-nombre]").textContent = etq;
+      fila.querySelector("[data-mango-cifra]").textContent = texto;
+      barra.style.width = Math.max(2, (valor / max) * 100) + "%";
+      barra.classList.toggle("rojo", Boolean(rojo));
     });
   };
   const mostrar = (nombre) => {
@@ -199,8 +205,8 @@ if (vig) {
     actual = nombre;
     botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === nombre)));
     if (quieto) { pintar(nombre); return; }
-    vig.classList.add("cambia");               // los nombres se apagan un momento mientras cambian
-    setTimeout(() => { pintar(nombre); vig.classList.remove("cambia"); }, 250);
+    mango.classList.add("cambia");             // los nombres se apagan un momento mientras cambian
+    setTimeout(() => { pintar(nombre); mango.classList.remove("cambia"); }, 250);
   };
   const marcarAvance = (andando) => {
     botones.forEach((b) => b.classList.remove("corre"));
@@ -209,8 +215,8 @@ if (vig) {
     void b.offsetWidth;
     b.classList.add("corre");
   };
-  vig.style.setProperty("--paso", PASO + "ms");
-  carrusel(vig, PASO, () => {
+  mango.style.setProperty("--paso", PASO + "ms");
+  carrusel(mango, PASO, () => {
     mostrar(orden[(orden.indexOf(actual) + 1) % orden.length]);
     marcarAvance(true);
   }, marcarAvance);
