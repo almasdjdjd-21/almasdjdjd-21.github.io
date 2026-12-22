@@ -315,6 +315,14 @@
                     <li>Power BI</li>
                   </ul>
                   <div class="tile-cta">
+                    <button class="fx fx-grande tile-btn" type="button" data-open="modal-tablero-03">
+                      <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
+                      <span class="fx-text"><span>Ver tablero</span><span aria-hidden="true">Explorar</span></span>
+                    </button>
+                    <figure class="peek" aria-hidden="true">
+                      <img src="img/tablero-03.webp" alt="" width="720" height="404" loading="lazy">
+                      <figcaption>Vista previa del tablero</figcaption>
+                    </figure>
                     <a class="fx fx-grande tile-btn" href="descargas/Mango_Piura_Produccion_Cosecha.xlsx" download>
                       <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg></span>
                       <span class="fx-text"><span>Descargar Excel</span><span aria-hidden="true">8 hojas</span></span>
@@ -433,6 +441,37 @@
       </p>
     </dialog>
 
+    <!-- TABLERO DEL PROYECTO 03 -->
+    <dialog class="modal" id="modal-tablero-03" aria-labelledby="modal-tablero-03-titulo">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Proyecto 03 · Power BI</p>
+          <h3 id="modal-tablero-03-titulo">Mango de Piura: cuánto, dónde y cuándo</h3>
+        </div>
+        <a class="modal-full" href="https://app.powerbi.com/view?r=eyJrIjoiZGVlZGIzZmItOGYxNS00N2M0LWFiOWEtZjgzOTI1YWFhYzQxIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Pantalla completa ↗</a>
+        <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <ol class="paginas" aria-label="Páginas del tablero">
+        <li>Resumen</li>
+        <li>¿Cuándo? Calendario de cosecha</li>
+        <li>¿Dónde? Mapa del Perú</li>
+        <li>El Niño 2023</li>
+        <li>Precio y cosecha</li>
+        <li>Conclusión</li>
+      </ol>
+      <div class="modal-frame" style="--previa:url(img/tablero-03.webp)">
+        <p class="modal-loading" aria-hidden="true"><span class="spinner"></span>Cargando tablero de Power BI…</p>
+        <iframe title="Tablero Power BI: Mango de Piura" allowfullscreen
+          data-src="https://app.powerbi.com/view?r=eyJrIjoiZGVlZGIzZmItOGYxNS00N2M0LWFiOWEtZjgzOTI1YWFhYzQxIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9"></iframe>
+      </div>
+      <p class="modal-foot">
+        Anuarios de producción agrícola del MIDAGRI, 2019–2023. Usa las pestañas de abajo para recorrer las 6 páginas.
+        <span class="modal-ayuda">¿No carga? <button type="button" data-recargar>Recargar tablero</button> o ábrelo en <a href="https://app.powerbi.com/view?r=eyJrIjoiZGVlZGIzZmItOGYxNS00N2M0LWFiOWEtZjgzOTI1YWFhYzQxIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">pantalla completa ↗</a></span>
+        <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
+      </p>
+    </dialog>
+
+
     <!-- CINTA -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
@@ -512,7 +551,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
             <h3>Power BI</h3>
             <p>Dashboards con medidas DAX para seguir indicadores sin rehacer el reporte.</p>
-            <p class="tool-uso"><b>En mis proyectos</b>Dos tableros publicados en la web: 7 páginas en el 01 y 5 en el 02.</p>
+            <p class="tool-uso"><b>En mis proyectos</b>Tres tableros publicados en la web: 7 páginas en el 01, 5 en el 02 y 6 en el 03.</p>
           </div>
           <div class="tool reveal">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></span>
