@@ -159,6 +159,64 @@ if (emp) {
   botones.forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.anio))));
 }
 
+// Cuadro de la tarjeta 03: alterna "por productor" y "por zona" (datos: Catastro Acuícola de PRODUCE,
+// corte 22/12/2026, ver proyecto "Concha de Abanico Sechura"). Cada fila: [nombre, vencidos, total]
+const vig = document.querySelector("[data-vig]");
+if (vig) {
+  const vistas = {
+    productor: {
+      titulo: "Por tipo de productor o empresa (vencidos / total)",
+      filas: [["Repoblamiento", 125, 125], ["Micro y pequeña", 30, 66], ["Mediana y grande", 0, 13],
+        ["Menor escala", 2, 3], ["Mayor escala", 0, 2]],
+    },
+    zona: {
+      titulo: "5 zonas con más derechos (vencidos / total)",
+      filas: [["Barrancos", 25, 38], ["Parachique", 23, 36], ["Vichayo", 32, 33], ["Las Delicias", 25, 26],
+        ["Constante", 20, 22]],
+    },
+  };
+  const orden = Object.keys(vistas);
+  const PASO = 5000;
+  const botones = [...vig.querySelectorAll("[data-vista]")];
+  const filas = [...vig.querySelectorAll(".fila")];
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actual = "productor";
+
+  const pintar = (nombre) => {
+    const v = vistas[nombre];
+    vig.querySelector("[data-vig-titulo]").textContent = v.titulo;
+    filas.forEach((fila, i) => {
+      const [etq, venc, total] = v.filas[i];
+      const barra = fila.querySelector(".barra i");
+      fila.querySelector("[data-vig-nombre]").textContent = etq;
+      fila.querySelector("[data-vig-cifra]").textContent = `${venc}/${total}`;
+      barra.style.width = venc === 0 ? "3%" : (venc / total) * 100 + "%";
+      barra.classList.toggle("cero", venc === 0);
+    });
+  };
+  const mostrar = (nombre) => {
+    if (nombre === actual) return;
+    actual = nombre;
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === nombre)));
+    if (quieto) { pintar(nombre); return; }
+    vig.classList.add("cambia");               // los nombres se apagan un momento mientras cambian
+    setTimeout(() => { pintar(nombre); vig.classList.remove("cambia"); }, 250);
+  };
+  const marcarAvance = (andando) => {
+    botones.forEach((b) => b.classList.remove("corre"));
+    if (!andando) return;
+    const b = botones.find((x) => x.dataset.vista === actual);
+    void b.offsetWidth;
+    b.classList.add("corre");
+  };
+  vig.style.setProperty("--paso", PASO + "ms");
+  carrusel(vig, PASO, () => {
+    mostrar(orden[(orden.indexOf(actual) + 1) % orden.length]);
+    marcarAvance(true);
+  }, marcarAvance);
+  botones.forEach((b) => b.addEventListener("click", () => mostrar(b.dataset.vista)));
+}
+
 // Línea de tiempo de la tarjeta 02 (datos: INEI y BCRP, ver proyecto "Línea de tiempo economía Perú")
 const tl = document.querySelector("[data-tl]");
 if (tl) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="Blxxldl8EDgAUDRv9KIbTVRQxNs5hR8vvS52GYTr3Zo" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Emir Martinez Sanchez, analista financiero y de datos. Análisis de estados financieros y datos económicos reales del Perú con Excel, Power BI y Python.">
+  <meta name="description" content="Portafolio de Emir Martinez Sanchez, analista financiero y de datos. Estados financieros, economía y control administrativo con datos reales del Perú, usando Excel, Power BI, Python y SQL.">
   <title>Emir Martinez Sanchez · Analista financiero y de datos</title>
   <link rel="canonical" href="https://almasdjdjd-21.github.io/">
   <link rel="icon" href="img/icono-64.png" type="image/png" sizes="64x64">
@@ -79,7 +79,7 @@
         <div class="hero-cta reveal">
           <a class="fx fx-grande" href="#proyectos">
             <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
-            <span class="fx-text"><span>Ver proyectos</span><span aria-hidden="true">Dos casos reales</span></span>
+            <span class="fx-text"><span>Ver proyectos</span><span aria-hidden="true">Tres casos reales</span></span>
           </a>
           <a class="fx fx-grande fx-claro" href="#contacto">
             <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4h14v9H9l-4 4v-4H3z"/></svg></span>
@@ -96,7 +96,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">Proyectos</p>
-          <h2>Dos casos con datos reales.</h2>
+          <h2>Tres casos con datos reales.</h2>
         </div>
 
         <div class="tiles">
@@ -282,6 +282,79 @@
               </div>
             </div>
           </article>
+          <article class="tile tile-wide tile-blue">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tl-texto">
+                <div class="tile-top">
+                  <p class="tile-area"><b>03</b> Control administrativo</p>
+                  <span class="status">Nuevo</span>
+                </div>
+                <h3>Vigente en el papel</h3>
+                <p class="cifra">3 de 4</p>
+                <p class="tile-q">derechos para cultivar concha de abanico en Piura figuran vigentes, pero su fecha ya venció.</p>
+                <ul class="caso">
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 7.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.1-1.5 2.4M10 16v.1"/></svg></span>
+                    <p><strong>Pregunta</strong>¿Los permisos para cultivar concha de abanico en la bahía de Sechura están al día?</p>
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 6h12M4 14h12M8 4v4M13 12v4"/></svg></span>
+                    <p><strong>Qué hice</strong>Automaticé la descarga del Catastro Acuícola de PRODUCE, crucé las fechas con SQL y armé un Excel con controles de vigencia.</p>
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>
+                    <p><strong>Resultado</strong>157 de 209 derechos (9 038 hectáreas) tienen la vigencia vencida y el registro no muestra su renovación: quedan en una lista para revisar.</p>
+                  </li>
+                </ul>
+                <div class="pie">
+                  <ul class="tags">
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>Excel</li>
+                  </ul>
+                  <div class="tile-cta">
+                    <a class="fx fx-grande tile-btn" href="descargas/Control_Vigencias_Concha_Abanico.xlsx" download>
+                      <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg></span>
+                      <span class="fx-text"><span>Descargar Excel</span><span aria-hidden="true">8 hojas</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-vig" data-vig>
+                <header>
+                  <h4>Derechos con la vigencia vencida</h4>
+                  <div class="anios" role="group" aria-label="Elegir vista">
+                    <button type="button" data-vista="productor" aria-pressed="true">Por productor</button>
+                    <button type="button" data-vista="zona" aria-pressed="false">Por zona</button>
+                  </div>
+                </header>
+                <div class="grupo">
+                  <h4 data-vig-titulo>Por tipo de productor o empresa (vencidos / total)</h4>
+                  <div class="fila"><span data-vig-nombre>Repoblamiento</span><div class="barra"><i style="width:100%"></i></div><strong data-vig-cifra>125/125</strong></div>
+                  <div class="fila"><span data-vig-nombre>Micro y pequeña</span><div class="barra"><i style="width:45.5%"></i></div><strong data-vig-cifra>30/66</strong></div>
+                  <div class="fila"><span data-vig-nombre>Mediana y grande</span><div class="barra"><i class="cero" style="width:3%"></i></div><strong data-vig-cifra>0/13</strong></div>
+                  <div class="fila"><span data-vig-nombre>Menor escala</span><div class="barra"><i style="width:66.7%"></i></div><strong data-vig-cifra>2/3</strong></div>
+                  <div class="fila"><span data-vig-nombre>Mayor escala</span><div class="barra"><i class="cero" style="width:3%"></i></div><strong data-vig-cifra>0/2</strong></div>
+                </div>
+                <dl class="kpis">
+                  <div>
+                    <dt>derechos de Piura con la fecha vencida</dt>
+                    <dd>157 de 209</dd>
+                  </div>
+                  <div>
+                    <dt>hectáreas con la fecha vencida</dt>
+                    <dd>9 038 ha</dd>
+                  </div>
+                  <div>
+                    <dt>de concha cosechó Piura en 2024, la mayor del país</dt>
+                    <dd>28 709 t</dd>
+                  </div>
+                </dl>
+                <p class="fuente">Fuente: PRODUCE, Catastro Acuícola Nacional (corte: 22/12/2026). Cambia de vista cada 5 segundos; toca una para verla.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -349,8 +422,8 @@
     <!-- CINTA -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Excel</span><span>Power BI</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Márgenes</span><span>Inflación</span><span>SMV</span><span>INEI</span><span>BCRP</span>
-        <span>Excel</span><span>Power BI</span><span>Python</span><span>Estados financieros</span><span>Ratios</span><span>Márgenes</span><span>Inflación</span><span>SMV</span><span>INEI</span><span>BCRP</span>
+        <span>Excel</span><span>Power BI</span><span>Python</span><span>SQL</span><span>Estados financieros</span><span>Ratios</span><span>Inflación</span><span>Control de vigencias</span><span>SMV</span><span>INEI</span><span>BCRP</span><span>PRODUCE</span>
+        <span>Excel</span><span>Power BI</span><span>Python</span><span>SQL</span><span>Estados financieros</span><span>Ratios</span><span>Inflación</span><span>Control de vigencias</span><span>SMV</span><span>INEI</span><span>BCRP</span><span>PRODUCE</span>
       </div>
     </div>
 
@@ -362,7 +435,7 @@
           <h2>Del dato oficial a una decisión.</h2>
         </div>
         <ol class="steps">
-          <li class="step reveal"><div class="step-top"><span class="step-num">1</span><img src="img/boleta.svg" alt="" loading="lazy"></div><h3>Fuente oficial</h3><p>Parto de datos públicos y oficiales: estados financieros auditados de la SMV, precios del INEI y cifras del BCRP.</p></li>
+          <li class="step reveal"><div class="step-top"><span class="step-num">1</span><img src="img/boleta.svg" alt="" loading="lazy"></div><h3>Fuente oficial</h3><p>Parto de datos públicos y oficiales: estados financieros auditados de la SMV, precios del INEI, cifras del BCRP y registros de PRODUCE.</p></li>
           <li class="step reveal"><div class="step-top"><span class="step-num">2</span><img src="img/calculadora.svg" alt="" loading="lazy"></div><h3>Limpieza</h3><p>Ordeno las cuentas, reviso que cuadren y dejo todo listo para analizar.</p></li>
           <li class="step reveal"><div class="step-top"><span class="step-num">3</span><img src="img/estadistica.svg" alt="" loading="lazy"></div><h3>Análisis</h3><p>Calculo indicadores, comparo periodos y busco qué explica los cambios.</p></li>
           <li class="step reveal"><div class="step-top"><span class="step-num">4</span><img src="img/escudo-del-peru.svg" alt="" loading="lazy"></div><h3>Conclusión</h3><p>Resumo el hallazgo en pocas líneas y en un gráfico que se entiende solo.</p></li>
@@ -394,6 +467,14 @@
               <span>Proyecto 02</span>
               <a href="https://estadisticas.bcrp.gob.pe/estadisticas/series/" target="_blank" rel="noopener">Ver sitio ↗</a>
             </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3h7l3 3v11H5zM8 9h4M8 12h4"/></svg></span>
+              <b>PRODUCE</b>
+              <span>Catastro Acuícola Nacional: derechos de concha de abanico y cosecha</span>
+              <span>Corte: diciembre de 2026</span>
+              <span>Proyecto 03</span>
+              <a href="https://catastroacuicola.produce.gob.pe/web/" target="_blank" rel="noopener">Ver sitio ↗</a>
+            </li>
           </ul>
         </div>
       </div>
@@ -411,7 +492,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M8 8v8"/></svg></span>
             <h3>Excel</h3>
             <p>Modelos financieros, ratios, tablas dinámicas y reportes listos para gerencia.</p>
-            <p class="tool-uso"><b>En mis proyectos</b>Libros con fórmulas: 9 hojas en el 01, con una de controles de cuadre, y 8 hojas en el 02.</p>
+            <p class="tool-uso"><b>En mis proyectos</b>Libros con fórmulas y hojas de controles de cuadre: 9 hojas en el 01, 8 en el 02 y 8 en el 03.</p>
           </div>
           <div class="tool reveal">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
@@ -423,7 +504,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></span>
             <h3>Python</h3>
             <p>Descarga y limpieza automática de datos para no repetir trabajo manual.</p>
-            <p class="tool-uso"><b>En mis proyectos</b>Descargué los estados financieros de la SMV (01) y uní más de 100 boletines del INEI (02).</p>
+            <p class="tool-uso"><b>En mis proyectos</b>Descargué los estados financieros de la SMV (01), uní más de 100 boletines del INEI (02) y automaticé la descarga del catastro de PRODUCE con consultas SQL (03).</p>
           </div>
         </div>
       </div>
@@ -440,7 +521,7 @@
           <dl class="about-list">
             <div><dt>Formación</dt><dd>Administración (en proceso)</dd></div>
             <div><dt>Enfoque</dt><dd>Contabilidad · Finanzas</dd></div>
-            <div><dt>Herramientas</dt><dd>Excel avanzado · Power BI · Python</dd></div>
+            <div><dt>Herramientas</dt><dd>Excel avanzado · Power BI · Python · SQL</dd></div>
             <div><dt>Modalidad</dt><dd>Remoto o híbrido</dd></div>
           </dl>
         </div>

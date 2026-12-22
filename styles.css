@@ -199,6 +199,7 @@ h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; font-size: cl
 .tile { position: relative; }
 .tile-red { --tile: var(--red); }
 .tile-pink { --tile: var(--pink); }
+.tile-blue { --tile: var(--blue); }
 /* Tarjetas anchas: texto a la izquierda, gráfico interactivo a la derecha */
 .tile-wide { grid-column: 1 / -1; }
 .tile-wide .tile-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: stretch; }
@@ -730,6 +731,12 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 [data-emp] .barra i { transition: width .8s var(--ease), background-color .3s; }
 .barra i.neg { background: var(--red); }
 .kpis .perdida dd { color: #c4372a; }
+/* Cuadro de la tarjeta 03: barras rojas = parte con la vigencia vencida */
+.panel-vig .fila { grid-template-columns: 150px minmax(0, 1fr) 64px; }
+.panel-vig .barra i { background: var(--red); transition: width .8s var(--ease); }
+.panel-vig .barra i.cero { background: var(--green); }
+.panel-vig .grupo h4, .panel-vig .fila span { transition: opacity .25s var(--ease); }
+.panel-vig.cambia .grupo h4, .panel-vig.cambia .fila span { opacity: 0; }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 /* En el HTML la descripción (dt) va antes que la cifra (dd); aquí la cifra se muestra arriba */
 .kpis div { display: flex; flex-direction: column; padding: 12px; border-radius: 10px; background: var(--beige); }
@@ -786,6 +793,7 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .modal-head h3 { font-size: 1rem; }
   .modal-frame { margin: 0 12px; width: calc(100% - 24px); }
   .fila { grid-template-columns: 66px minmax(0, 1fr) 56px; }
+  .panel-vig .fila { grid-template-columns: 124px minmax(0, 1fr) 58px; font-size: .84rem; }
   .fuentes { padding: 18px; }
 }
 @media (max-width: 560px) {
