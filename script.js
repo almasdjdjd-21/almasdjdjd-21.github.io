@@ -159,54 +159,21 @@ if (emp) {
   botones.forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.anio))));
 }
 
-// Cuadro de la tarjeta 03: alterna región, mes y El Niño (datos: MIDAGRI - SIEA, anuarios 2019-2023,
-// ver proyecto "Mango de Piura"). Cada fila: [nombre, valor para la barra, texto, en rojo]
+// Cuadro de la tarjeta 03: alterna mapa (dónde), calendario (cuándo) y pictogramas (El Niño).
+// Los gráficos son fijos en el HTML (datos: MIDAGRI - SIEA 2019-2023, ver "Mango de Piura/scripts/p05_graficos_web.py")
 const mango = document.querySelector("[data-mango]");
 if (mango) {
-  const vistas = {
-    region: {
-      titulo: "Producción 2019-2023 por región (% del Perú)",
-      filas: [["Piura", 69.6, "69,6 %"], ["Lambayeque", 12.6, "12,6 %"], ["Áncash", 8.0, "8,0 %"],
-        ["Cajamarca", 2.3, "2,3 %"], ["Ica", 1.6, "1,6 %"]],
-    },
-    mes: {
-      titulo: "Piura: % de la cosecha de cada mes (2019-2023)",
-      filas: [["Enero", 46.0, "46 %"], ["Diciembre", 27.6, "28 %"], ["Febrero", 13.2, "13 %"],
-        ["Noviembre", 6.2, "6 %"], ["Octubre", 3.1, "3 %"]],
-    },
-    nino: {
-      titulo: "Piura: cosecha de octubre a diciembre (miles de t)",
-      filas: [["2019", 136.9, "137"], ["2020", 113.5, "114"], ["2021", 144.3, "144"], ["2022", 163.2, "163"],
-        ["2023 · El Niño", 36.3, "36", true]],
-    },
-  };
-  const orden = Object.keys(vistas);
   const PASO = 5000;
   const botones = [...mango.querySelectorAll("[data-vista]")];
-  const filas = [...mango.querySelectorAll(".fila")];
-  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = "region";
+  const paneles = [...mango.querySelectorAll("[data-panel]")];
+  const orden = botones.map((b) => b.dataset.vista);
+  let actual = orden[0];
 
-  const pintar = (nombre) => {
-    const v = vistas[nombre];
-    const max = Math.max(...v.filas.map((f) => f[1]));
-    mango.querySelector("[data-mango-titulo]").textContent = v.titulo;
-    filas.forEach((fila, i) => {
-      const [etq, valor, texto, rojo] = v.filas[i];
-      const barra = fila.querySelector(".barra i");
-      fila.querySelector("[data-mango-nombre]").textContent = etq;
-      fila.querySelector("[data-mango-cifra]").textContent = texto;
-      barra.style.width = Math.max(2, (valor / max) * 100) + "%";
-      barra.classList.toggle("rojo", Boolean(rojo));
-    });
-  };
   const mostrar = (nombre) => {
     if (nombre === actual) return;
     actual = nombre;
     botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === nombre)));
-    if (quieto) { pintar(nombre); return; }
-    mango.classList.add("cambia");             // los nombres se apagan un momento mientras cambian
-    setTimeout(() => { pintar(nombre); mango.classList.remove("cambia"); }, 250);
+    paneles.forEach((p) => p.classList.toggle("activa", p.dataset.panel === nombre));
   };
   const marcarAvance = (andando) => {
     botones.forEach((b) => b.classList.remove("corre"));

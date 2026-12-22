@@ -732,12 +732,32 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 [data-emp] .barra i { transition: width .8s var(--ease), background-color .3s; }
 .barra i.neg { background: var(--red); }
 .kpis .perdida dd { color: #c4372a; }
-/* Cuadro de la tarjeta 03: barras rojas = parte con la vigencia vencida */
-.panel-mango .fila { grid-template-columns: 150px minmax(0, 1fr) 64px; }
-.panel-mango .barra i { background: var(--green); transition: width .8s var(--ease); }
-.panel-mango .barra i.rojo { background: var(--red); }
-.panel-mango .grupo h4, .panel-mango .fila span { transition: opacity .25s var(--ease); }
-.panel-mango.cambia .grupo h4, .panel-mango.cambia .fila span { opacity: 0; }
+/* Cuadro de la tarjeta 03: tres gráficos apilados (mapa, calendario de calor, pictogramas) que se turnan */
+.vistas { display: grid; }
+.vista { grid-area: 1 / 1; display: grid; align-content: start; gap: 10px; margin: 0; opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility .45s; }
+.vista.activa { opacity: 1; visibility: visible; }
+.vista figcaption { font-size: .9rem; font-weight: 500; }
+.vista .nota { font-size: .84rem; color: var(--muted); }
+.vista .nota b { color: #3d8f1f; }
+.vista .nota b.txt-rojo { color: #c4372a; }
+.mapa { display: flex; align-items: center; gap: 18px; }
+.mapa img { flex: 0 1 auto; width: auto; max-width: 62%; height: auto; max-height: 300px; }
+.ranking { display: grid; gap: 8px; flex: 1; font-size: .9rem; }
+.ranking li { display: flex; align-items: center; gap: 8px; }
+.ranking b { margin-left: auto; }
+.pto { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.calor { display: grid; grid-template-columns: 40px repeat(12, minmax(0, 1fr)); gap: 3px; }
+.calor span { display: grid; place-items: center; min-height: 34px; border-radius: 5px; font-size: .74rem; font-weight: 600; }
+.calor .cab { min-height: 0; font-weight: 500; color: var(--muted); }
+.calor .osc { color: #fff; }
+.pics { display: grid; gap: 8px; }
+.pic { display: grid; grid-template-columns: 128px minmax(0, 1fr) 86px; gap: 8px; align-items: center; font-size: .88rem; }
+.pic div { display: flex; gap: 4px; }
+.pic b, .pic span { text-align: right; white-space: nowrap; }
+.pic span { text-align: left; }
+.mg { width: 24px; height: 30px; fill: var(--yellow); flex: none; }
+.mg.rojo { fill: var(--red); }
+.oculto { position: absolute; }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 /* En el HTML la descripción (dt) va antes que la cifra (dd); aquí la cifra se muestra arriba */
 .kpis div { display: flex; flex-direction: column; padding: 12px; border-radius: 10px; background: var(--beige); }
@@ -794,7 +814,15 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .modal-head h3 { font-size: 1rem; }
   .modal-frame { margin: 0 12px; width: calc(100% - 24px); }
   .fila { grid-template-columns: 66px minmax(0, 1fr) 56px; }
-  .panel-mango .fila { grid-template-columns: 124px minmax(0, 1fr) 58px; font-size: .84rem; }
+  .calor { grid-template-columns: 34px repeat(12, minmax(0, 1fr)); gap: 2px; }
+  .calor span { min-height: 26px; font-size: .62rem; }
+  .pic { grid-template-columns: 70px minmax(0, 1fr) 62px; gap: 6px; font-size: .74rem; }
+  .pic span { white-space: normal; }
+  .pic div { gap: 2px; }
+  .mg { width: 13px; height: 17px; }
+  .mapa { flex-direction: column; align-items: stretch; gap: 10px; }
+  .mapa img { max-width: 100%; max-height: 270px; align-self: center; }
+  .ranking { font-size: .8rem; gap: 6px; }
   .fuentes { padding: 18px; }
 }
 @media (max-width: 560px) {
