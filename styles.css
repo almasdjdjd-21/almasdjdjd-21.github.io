@@ -236,7 +236,6 @@ h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; font-size: cl
 }
 .tile-inner { position: relative; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 32px; }
 .tile-top { display: flex; justify-content: space-between; align-items: center; margin: 0; }
-.status { font-size: .82rem; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--charcoal); background: var(--white); }
 .tile-area { font-size: .9rem; }
 .tile-q { font-size: 1.02rem; line-height: 1.5; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
