@@ -451,6 +451,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .about-list dt { color: var(--muted); }
 .about-list dd { text-align: right; }
+.cv-btn { margin-top: 24px; }
 #sobre-mi { padding-bottom: 150px; } /* deja espacio a los personajes que se asoman sobre Contacto */
 
 /* ---------- Contacto ---------- */
@@ -462,7 +463,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .contact-inner { text-align: center; }
 .contact h2 { font-size: clamp(1.7rem, 1.3rem + 2vw, 3rem); }
-.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; text-align: left; }
+.contact-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; text-align: left; }
 .contact-item {
   display: flex;
   flex-direction: column;
