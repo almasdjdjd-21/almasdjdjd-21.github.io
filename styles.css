@@ -439,7 +439,8 @@ html:has(.modal[open]) { overflow: hidden; }
   border: var(--linea); border-radius: 16px; background: var(--pink); box-shadow: var(--sombra);
 }
 .about-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-.about-copy > .eyebrow, .about-copy > h2 { align-self: center; text-align: center; }
+.about-eyebrow { grid-column: 1 / -1; justify-self: center; margin-bottom: 0; }
+.about { row-gap: 28px; }
 .about-copy > p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.6; width: 100%; text-align: justify; hyphens: auto; }
 .about-list { width: 100%; display: grid; border-top: 1px solid var(--beige-line); }
 .about-list div {
