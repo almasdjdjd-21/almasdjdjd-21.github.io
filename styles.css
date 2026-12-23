@@ -594,6 +594,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 
 /* ---------- Vista previa del tablero al pasar el mouse ---------- */
+.tile-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
 .tile-cta { position: relative; align-self: flex-start; }
 .tile-cta .tile-btn { position: relative; z-index: 2; }
 .peek {
