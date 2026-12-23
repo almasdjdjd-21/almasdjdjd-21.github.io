@@ -40,6 +40,10 @@ if ("IntersectionObserver" in window) {
     el.style.transitionDelay = `${(i % 4) * 80}ms`;
     io.observe(el);
   });
+  // Por si el navegador no avisa del scroll: a los 2,5 s se muestra todo lo que ya está en pantalla
+  setTimeout(() => items.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visible");
+  }), 2500);
 } else {
   items.forEach((el) => el.classList.add("visible"));
 }
@@ -280,7 +284,8 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   const frame = dlg.querySelector("iframe[data-src]");
   const cargar = () => {
     if (!frame || frame.src) return;
-    frame.addEventListener("load", () => dlg.querySelector(".modal-frame").classList.add("listo"), { once: true });
+    // Power BI avisa "load" antes de dibujar los gráficos: la vista previa se queda 5 s más
+    frame.addEventListener("load", () => setTimeout(() => dlg.querySelector(".modal-frame").classList.add("listo"), 5000), { once: true });
     frame.src = frame.dataset.src;
   };
   // Empieza a cargar un momento antes del clic, solo si el mouse o el dedo llega al botón
@@ -310,7 +315,7 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
     recargar.addEventListener("click", () => {
       const caja = dlg.querySelector(".modal-frame");
       caja.classList.remove("listo");
-      frame.addEventListener("load", () => caja.classList.add("listo"), { once: true });
+      frame.addEventListener("load", () => setTimeout(() => caja.classList.add("listo"), 5000), { once: true });
       frame.removeAttribute("src");
       setTimeout(() => { frame.src = frame.dataset.src; }, 50);
     });
