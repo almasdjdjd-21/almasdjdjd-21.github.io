@@ -155,7 +155,7 @@ h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: cl
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .fx.fx-claro { --fondo: var(--white); --texto: var(--charcoal); }
 /* Personajes: debajo del texto en celular, a la derecha en computadora */
-.hero-personajes { position: relative; z-index: 2; width: min(100%, 560px); height: auto; margin-top: 36px; }
+.hero-personajes { position: relative; z-index: 2; width: min(78%, 420px); height: auto; margin-top: 32px; }
 @media (min-width: 1001px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -642,7 +642,7 @@ html:has(.modal[open]) { overflow: hidden; }
 @media (min-width: 1001px) {
   .hero { padding-top: 110px; padding-bottom: 0; min-height: min(100svh, 720px); }
   .hero-content { padding-bottom: 60px; }
-  .hero-personajes { align-self: end; width: 108%; max-width: 760px; margin: 0 -4% -8px 0; }
+  .hero-personajes { align-self: end; justify-self: end; width: 78%; max-width: 520px; margin: 0 0 -8px 0; }
   .tile-inversa .tile-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .tile-inversa .tl-texto { order: 2; }
 }
