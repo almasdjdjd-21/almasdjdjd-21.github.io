@@ -462,7 +462,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .contact-inner { text-align: center; }
 .contact h2 { font-size: clamp(1.7rem, 1.3rem + 2vw, 3rem); }
-.contact-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; text-align: left; }
+.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; text-align: left; }
 .contact-item {
   display: flex;
   flex-direction: column;

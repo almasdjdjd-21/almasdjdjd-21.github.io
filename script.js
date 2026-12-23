@@ -323,21 +323,6 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 });
 
-// Copiar correo
-const copyBtn = document.querySelector("[data-copy]");
-if (copyBtn) {
-  const label = copyBtn.querySelector("[data-copy-label]");
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(copyBtn.dataset.copy);
-      label.textContent = "¡Copiado!";
-    } catch {
-      label.textContent = copyBtn.dataset.copy;
-    }
-    setTimeout(() => (label.textContent = "Copiar correo"), 2000);
-  });
-}
-
 // Menú: marca la sección donde está el visitante
 window.addEventListener("load", () => {
   const enlaces = [...document.querySelectorAll(".nav .fx:not(.logo)")];
