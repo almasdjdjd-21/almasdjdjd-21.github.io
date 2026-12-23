@@ -441,17 +441,23 @@ html:has(.modal[open]) { overflow: hidden; }
 .about-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .about-eyebrow { grid-column: 1 / -1; justify-self: center; margin-bottom: 0; }
 .about { row-gap: 28px; }
-.about-copy > p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.6; width: 100%; text-align: justify; hyphens: auto; }
-.about-list { width: 100%; display: grid; border-top: 1px solid var(--beige-line); }
+.about-copy > p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.6; max-width: 38em; }
+.about-list { width: 100%; display: grid; }
 .about-list div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
   gap: 16px;
   padding: 14px 0;
   border-bottom: 1px solid var(--beige-line);
 }
 .about-list dt { color: var(--muted); }
-.about-list dd { text-align: right; }
+.about-list dd { text-align: left; }
+.about-list small { display: block; font-size: .9em; }
+.about-list .about-destacado { padding: 16px; border: var(--linea); border-radius: 12px; background: var(--green); }
+.about-list .about-destacado dt { color: inherit; font-weight: 600; }
+@media (max-width: 560px) {
+  .about-list div { grid-template-columns: 1fr; gap: 2px; }
+}
 .cv-btn { margin-top: 24px; }
 #sobre-mi { padding-bottom: 150px; } /* deja espacio a los personajes que se asoman sobre Contacto */
 
