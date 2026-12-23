@@ -616,6 +616,8 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .peek img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--beige-dark); }
 .peek figcaption { font-size: .78rem; padding: 8px 4px 2px; opacity: .85; }
+/* en la tarjeta con el texto a la derecha, la vista previa se abre hacia la izquierda para no salirse de la pantalla */
+.tile-inversa .peek { left: auto; right: 0; transform-origin: bottom right; transform: translateY(12px) rotate(2deg) scale(.94); }
 .tile-cta:hover .peek, .tile-cta:focus-within .peek { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 @media (hover: none), (max-width: 700px) {
   .peek { display: none; }
