@@ -846,3 +846,19 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .hero-cta .fx { width: 240px; }
   .hero-cta .fx-text { margin-inline: auto; padding-right: 22px; }
 }
+
+/* ---------- Proyecto 03 en construcción ---------- */
+.en-curso {
+  font-size: .78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  background: var(--charcoal); color: var(--yellow, #F5E211);
+}
+.ciclo { display: grid; gap: 8px; counter-reset: none; }
+.ciclo li {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 10px; background: var(--beige); font-size: .95rem;
+}
+.ciclo li b {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--charcoal); color: var(--white); font-size: .82rem;
+}
+.ciclo li:last-child { background: var(--green, #8ED462); }
