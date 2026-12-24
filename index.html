@@ -314,8 +314,19 @@
                   <ul class="tags">
                     <li>Excel</li>
                     <li>Python</li>
+                    <li>Power BI</li>
                   </ul>
                   <div class="tile-acciones">
+                    <div class="tile-cta">
+                      <button class="fx fx-grande tile-btn" type="button" data-open="modal-tablero-03">
+                        <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
+                        <span class="fx-text"><span>Ver tablero</span><span aria-hidden="true">Explorar</span></span>
+                      </button>
+                      <figure class="peek" aria-hidden="true">
+                        <img src="img/tablero-ciclo-03.webp" alt="" width="720" height="405" loading="lazy">
+                        <figcaption>Vista previa del tablero</figcaption>
+                      </figure>
+                    </div>
                     <div class="tile-cta">
                       <button class="fx fx-grande tile-btn" type="button" data-open="modal-libro-03">
                         <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3h9l3 3v11H4zM7 8h6M7 11h6M7 14h4"/></svg></span>
@@ -402,6 +413,35 @@
       <p class="modal-foot">
         Precios del INEI y sueldo mínimo del BCRP, de 1990 a mayo de 2026. Usa las pestañas de abajo para recorrer las 5 páginas.
         <span class="modal-ayuda">¿No carga? <button type="button" data-recargar>Recargar tablero</button> o ábrelo en <a href="https://app.powerbi.com/view?r=eyJrIjoiYTlhMmU0NjMtNDUyMi00MzlmLTg2ZDQtNjg4N2VjODUzOTYwIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">pantalla completa ↗</a></span>
+        <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
+      </p>
+    </dialog>
+
+    <!-- TABLERO DEL PROYECTO 03 -->
+    <dialog class="modal" id="modal-tablero-03" aria-labelledby="modal-tablero-03-titulo">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Proyecto 03 · Power BI</p>
+          <h3 id="modal-tablero-03-titulo">Ciclo contable de una pyme</h3>
+        </div>
+        <a class="modal-full" href="https://app.powerbi.com/view?r=eyJrIjoiZDM5MGMyMjEtZjdlNi00YTU0LWEzYzUtMjgyZTdlZGU2M2FmIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">Pantalla completa ↗</a>
+        <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <ol class="paginas" aria-label="Páginas del tablero">
+        <li>Resultado del mes</li>
+        <li>Libro diario</li>
+        <li>Kardex</li>
+        <li>Banco e IGV</li>
+        <li>Controles</li>
+      </ol>
+      <div class="modal-frame" style="--previa:url(img/tablero-ciclo-03.webp)">
+        <p class="modal-loading" aria-hidden="true"><span class="spinner"></span>Cargando tablero de Power BI…</p>
+        <iframe title="Tablero Power BI: Ciclo contable de una pyme" allowfullscreen
+          data-src="https://app.powerbi.com/view?r=eyJrIjoiZDM5MGMyMjEtZjdlNi00YTU0LWEzYzUtMjgyZTdlZGU2M2FmIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9"></iframe>
+      </div>
+      <p class="modal-foot">
+        Enero 2026 de una distribuidora (empresa ficticia), con tasas de SUNAT, EsSalud y ONP. Usa las pestañas de abajo para recorrer las 5 páginas.
+        <span class="modal-ayuda">¿No carga? <button type="button" data-recargar>Recargar tablero</button> o ábrelo en <a href="https://app.powerbi.com/view?r=eyJrIjoiZDM5MGMyMjEtZjdlNi00YTU0LWEzYzUtMjgyZTdlZGU2M2FmIiwidCI6ImI0YTQwNTQ1LTc3NzktNGIzOC1hZmY3LTFmMTczOGY4MDg0MCIsImMiOjR9" target="_blank" rel="noopener">pantalla completa ↗</a></span>
         <span class="modal-aviso">En celular se ve pequeño: ábrelo en pantalla completa o en una computadora.</span>
       </p>
     </dialog>
@@ -499,7 +539,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16V8"/></svg></span>
             <h3>Power BI</h3>
             <p>Dashboards con medidas DAX para seguir indicadores sin rehacer el reporte.</p>
-            <p class="tool-uso"><b>En mis proyectos</b>Dos tableros publicados en la web: 7 páginas en el 01 y 5 en el 02.</p>
+            <p class="tool-uso"><b>En mis proyectos</b>Tres tableros publicados en la web: 7 páginas en el 01, 5 en el 02 y 5 en el 03.</p>
           </div>
           <div class="tool reveal">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></span>
