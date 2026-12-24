@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -76,9 +76,21 @@
       <div class="hero-content">
         <h1 class="entra">De la calidad<br>a los números.</h1>
         <p class="hero-lead entra">Soy Emir Martinez Sanchez, administrador formado en SENATI. Vengo del área de Calidad y ahora llevo ese orden a la contabilidad, la logística y los indicadores de gestión.</p>
+        <p class="hero-dispo entra"><span class="punto" aria-hidden="true"></span><b>Disponible</b><span class="sep" aria-hidden="true">·</span><span>Sechura, Piura · Remoto, híbrido o presencial</span></p>
       </div>
       <!-- Personajes (SVG con animación propia) -->
-      <img class="hero-personajes" src="img/personajes.svg" width="680" height="460" alt="Personajes animados: una calculadora, una bodega, el escudo del Perú, una boleta, unas monedas y un gráfico de estadística">
+      <div class="libro entra" role="img" aria-label="Asiento contable de una compra de mercadería: Mercaderías 1 000,00 y IGV 180,00 al debe; Facturas por pagar 1 180,00 al haber. El debe y el haber cuadran.">
+        <div class="libro-barra" aria-hidden="true"><i></i><i></i><i></i><b>libro_diario.xlsx</b></div>
+        <div class="libro-tit" aria-hidden="true"><b>Asiento 001</b><span>Compra de mercadería · Factura F001-245</span></div>
+        <div class="libro-tabla" aria-hidden="true">
+          <div class="lf lf-cab"><span>Cuenta</span><span>Debe</span><span>Haber</span></div>
+          <div class="lf fila" style="--d:.6s"><span><code>601</code> Mercaderías</span><span>1 000,00</span><span></span></div>
+          <div class="lf fila" style="--d:1.4s"><span><code>40111</code> IGV · Cuenta propia</span><span>180,00</span><span></span></div>
+          <div class="lf fila" style="--d:2.2s"><span><code>4212</code> Facturas por pagar</span><span></span><span>1 180,00</span></div>
+          <div class="lf lf-total fila" style="--d:3s"><span>Totales</span><span>1 180,00</span><span>1 180,00</span></div>
+        </div>
+        <p class="libro-ok fila" style="--d:3.8s" aria-hidden="true"><span>✓</span> Cuadra: el debe es igual al haber</p>
+      </div>
     </section>
 
     <!-- PROYECTOS -->
@@ -402,10 +414,10 @@
           <h2>Del dato oficial a una decisión.</h2>
         </div>
         <ol class="steps">
-          <li class="step reveal"><div class="step-top"><span class="step-num">1</span><img src="img/boleta.svg" alt="" loading="lazy"></div><h3>Fuente oficial</h3><p>Parto de datos públicos y oficiales: estados financieros auditados de la SMV, precios del INEI y cifras del BCRP.</p></li>
-          <li class="step reveal"><div class="step-top"><span class="step-num">2</span><img src="img/calculadora.svg" alt="" loading="lazy"></div><h3>Limpieza</h3><p>Ordeno las cuentas, reviso que cuadren y dejo todo listo para analizar.</p></li>
-          <li class="step reveal"><div class="step-top"><span class="step-num">3</span><img src="img/estadistica.svg" alt="" loading="lazy"></div><h3>Análisis</h3><p>Calculo indicadores, comparo periodos y busco qué explica los cambios.</p></li>
-          <li class="step reveal"><div class="step-top"><span class="step-num">4</span><img src="img/escudo-del-peru.svg" alt="" loading="lazy"></div><h3>Conclusión</h3><p>Resumo el hallazgo en pocas líneas y en un gráfico que se entiende solo.</p></li>
+          <li class="step reveal"><div class="step-top"><span class="step-num">1</span><svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10M25 30h16M25 38h16M25 46h10"/></svg></div><h3>Fuente oficial</h3><p>Parto de datos públicos y oficiales: estados financieros auditados de la SMV, precios del INEI y cifras del BCRP.</p></li>
+          <li class="step reveal"><div class="step-top"><span class="step-num">2</span><svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="44" rx="4"/><path d="M22 22l5 5 10-10M22 36h20M22 44h14"/></svg></div><h3>Limpieza</h3><p>Ordeno las cuentas, reviso que cuadren y dejo todo listo para analizar.</p></li>
+          <li class="step reveal"><div class="step-top"><span class="step-num">3</span><svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52h40M18 52V36M28 52V24M38 52V30M48 52V14"/></svg></div><h3>Análisis</h3><p>Calculo indicadores, comparo periodos y busco qué explica los cambios.</p></li>
+          <li class="step reveal"><div class="step-top"><span class="step-num">4</span><svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/></svg></div><h3>Conclusión</h3><p>Resumo el hallazgo en pocas líneas y en un gráfico que se entiende solo.</p></li>
         </ol>
         <div class="fuentes reveal">
           <h3>Fuentes de información</h3>
@@ -493,7 +505,6 @@
 
     <!-- CONTACTO -->
     <section class="contact" id="contacto">
-      <div class="amigos" aria-hidden="true"><img src="img/bodega.svg" alt=""><img src="img/monedas.svg" alt=""></div>
       <div class="wrap contact-inner">
         <h2 class="reveal">¿Buscas a alguien para tu área administrativa, contable o de logística?<br>Conversemos.</h2>
         <div class="contact-links reveal">

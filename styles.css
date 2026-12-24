@@ -394,7 +394,7 @@ html:has(.modal[open]) { overflow: hidden; }
   height: 172px; margin: -22px -22px 6px; padding-top: 18px;
   border-bottom: var(--linea); border-radius: 14px 14px 0 0; background: var(--etapa);
 }
-.step-top img { height: 148px; width: auto; }
+.step-ico { width: 88px; height: 88px; fill: none; stroke: var(--charcoal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 26px; }
 .step:nth-child(1) { --etapa: var(--green); }
 .step:nth-child(2) { --etapa: var(--yellow); }
 .step:nth-child(3) { --etapa: var(--pink); }
@@ -457,7 +457,6 @@ html:has(.modal[open]) { overflow: hidden; }
   .about-list div { grid-template-columns: 1fr; gap: 2px; }
 }
 .cv-btn { margin-top: 24px; }
-#sobre-mi { padding-bottom: 150px; } /* deja espacio a los personajes que se asoman sobre Contacto */
 
 /* ---------- Contacto ---------- */
 .contact {
@@ -817,7 +816,6 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .tool + .tool { border-left: 0; border-top: var(--linea); }
   .amigos { top: -88px; }
   .amigos img { height: 96px; }
-  #sobre-mi { padding-bottom: 120px; }
   .modal-full { padding: 9px 10px; font-size: .76rem; white-space: normal; }
   .modal-head { gap: 8px; padding: 12px; }
   .modal-head h3 { font-size: 1rem; }
@@ -860,3 +858,50 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   border-radius: 50%; background: var(--charcoal); color: var(--white); font-size: .82rem;
 }
 .ciclo li:last-child { background: var(--green, #8ED462); }
+
+/* ---------- Portada: libro diario que se escribe solo ---------- */
+.hero-dispo {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+  padding: 8px 16px; border: var(--linea); border-radius: 999px; background: var(--white); font-size: .92rem;
+}
+.hero-dispo .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--charcoal); }
+.libro {
+  position: relative; z-index: 2; width: min(100%, 540px); margin-top: 32px;
+  border: var(--linea); border-radius: 14px; background: var(--white); box-shadow: 6px 6px 0 var(--charcoal);
+  overflow: hidden; font-size: .95rem;
+}
+.libro-barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--charcoal); color: var(--beige); }
+.libro-barra i { width: 11px; height: 11px; border-radius: 50%; background: #ff705d; }
+.libro-barra i:nth-child(2) { background: var(--yellow); }
+.libro-barra i:nth-child(3) { background: var(--green); }
+.libro-barra b { margin-left: 8px; font-weight: 500; font-size: .82rem; opacity: .85; }
+.libro-tit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 18px 10px; }
+.libro-tit span { color: var(--muted); font-size: .82rem; }
+.libro-tabla { font-variant-numeric: tabular-nums; }
+.lf { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem 7.5rem; gap: 10px; align-items: baseline; padding: 10px 18px; border-bottom: 1px solid var(--beige-line); }
+.lf span + span { text-align: right; white-space: nowrap; }
+.lf-cab { font-size: .78rem; font-weight: 600; color: var(--muted); border-top: 1px solid var(--beige-line); background: var(--beige); }
+.lf code { display: inline-block; min-width: 3.6em; font: inherit; font-weight: 700; }
+.lf-total { font-weight: 700; border-top: 2px solid var(--charcoal); border-bottom: 0; }
+.libro-ok { display: flex; align-items: center; gap: 10px; margin: 14px 18px 18px; padding: 10px 14px; border-radius: 10px; background: var(--green); font-weight: 600; }
+.libro-ok span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--charcoal); color: var(--green); font-size: .8rem; }
+.libro .fila { animation: escribe 11s var(--ease) infinite both; animation-delay: var(--d); }
+@keyframes escribe {
+  0% { opacity: 0; transform: translateX(-10px); }
+  6%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .libro .fila { animation: none; } }
+@media (min-width: 1001px) {
+  .libro { align-self: center; justify-self: end; margin: 0 0 60px; }
+}
+@media (max-width: 560px) {
+  .libro { font-size: .82rem; }
+  .lf { grid-template-columns: minmax(0, 1fr) 4.8rem 4.8rem; gap: 6px; padding: 9px 10px; }
+  .lf code { display: block; }
+  .hero-dispo { border-radius: 16px; justify-content: center; text-align: center; }
+  .hero-dispo .sep { display: none; }
+  .hero-dispo > span:last-child { flex-basis: 100%; }
+  .libro-tit { padding: 12px 10px 8px; }
+  .libro-ok { margin: 12px 10px 14px; }
+}
