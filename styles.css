@@ -942,3 +942,71 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 @media (max-width: 560px) {
   .hero-lead { font-size: .95rem; letter-spacing: -.02em; }
 }
+
+/* ---------- MARTSA 2.0: portada, experiencia, proyectos, competencias, método ---------- */
+.hero-tag { margin-bottom: 4px; }
+.section-sub { margin-top: 12px; max-width: 46em; color: var(--muted); }
+
+/* Experiencia laboral: tarjeta ancha debajo de la foto y la presentación */
+.exp {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0;
+  border: var(--linea); border-radius: 16px; background: var(--white); box-shadow: var(--sombra); overflow: hidden;
+}
+.exp-empresa { padding: 26px; background: var(--yellow); border-right: var(--linea); }
+.exp-tareas { padding: 26px; }
+.exp-k { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.exp-empresa .exp-k { color: var(--charcoal); }
+.exp h3 { font-size: 1.35rem; }
+.exp-lugar { margin-top: 4px; }
+.exp-etapas { margin-top: 20px; display: grid; gap: 12px; list-style: none; padding: 0; }
+.exp-etapas li { display: grid; gap: 2px; padding: 12px 14px; border: var(--linea); border-radius: 10px; background: var(--white); }
+.exp-etapas span { font-size: .88rem; color: var(--muted); }
+.exp-tareas ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; list-style: none; padding: 0; }
+.exp-tareas li { position: relative; padding-left: 22px; font-size: .95rem; line-height: 1.45; }
+.exp-tareas li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--charcoal); }
+@media (max-width: 860px) {
+  .exp { grid-template-columns: 1fr; }
+  .exp-empresa { border-right: 0; border-bottom: var(--linea); }
+  .exp-tareas ul { grid-template-columns: 1fr; }
+}
+
+/* Proyectos: tipo de dato y descarga del Excel */
+.tile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tile-tipo { display: inline-block; padding: 3px 10px; border: 2px solid var(--charcoal); border-radius: 999px; font-size: .76rem; font-weight: 600; background: var(--white); }
+.tile-tipo.tipo-sim { background: var(--charcoal); color: var(--beige); }
+.tile-descarga { order: 3; flex-basis: 100%; align-self: center; font-size: .88rem; font-weight: 600; color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
+.tile-descarga:hover { text-decoration-thickness: 2px; }
+
+/* Competencias en 6 grupos */
+.comps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.comp { padding: 22px; border: var(--linea); border-radius: 16px; background: var(--beige); box-shadow: 4px 4px 0 var(--charcoal); }
+.comp h3 { margin-bottom: 12px; padding-bottom: 10px; border-bottom: var(--linea); }
+.comp:nth-child(6n+1) h3 { border-color: var(--green); }
+.comp ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.comp-ev li { display: flex; justify-content: space-between; gap: 10px; font-size: .92rem; }
+.comp-ev small { flex-shrink: 0; padding: 1px 8px; border-radius: 999px; background: var(--charcoal); color: var(--beige); font-size: .72rem; align-self: flex-start; }
+.comp-k { margin: 14px 0 6px; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.comp-des li { font-size: .88rem; color: var(--muted); padding-left: 16px; position: relative; }
+.comp-des li::before { content: "○"; position: absolute; left: 0; font-size: .75em; top: .2em; }
+.comp-nota { margin-top: 14px; font-size: .82rem; color: var(--muted); }
+.tools-tit { margin: clamp(36px, 4vw, 52px) 0 18px; font-size: 1.3rem; }
+@media (max-width: 1000px) { .comps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .comps { grid-template-columns: 1fr; } }
+
+/* Método en 7 pasos */
+.steps-7 { grid-template-columns: repeat(4, 1fr); }
+.steps-7 .step-top { height: 150px; }
+.steps-7 .step-top img { height: 124px; max-width: 100%; object-fit: contain; }
+.step:nth-child(5) { --etapa: var(--green); }
+.step:nth-child(6) { --etapa: var(--yellow); }
+.step:nth-child(7) { --etapa: var(--pink); }
+@media (max-width: 1000px) { .steps-7 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps-7 { grid-template-columns: 1fr; } }
+
+/* Contacto con 4 opciones */
+.contact-links { grid-template-columns: repeat(4, 1fr); }
+.contact-item:nth-child(4):hover { background: var(--blue); color: var(--charcoal); }
+@media (max-width: 1000px) { .contact-links { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .contact-links { grid-template-columns: 1fr; } }
+.lf-txt { font-style: normal; }
+@media (max-width: 560px) { .lf-txt { display: none; } }
