@@ -441,7 +441,7 @@ html:has(.modal[open]) { overflow: hidden; }
 .about-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .about-eyebrow { grid-column: 1 / -1; justify-self: center; margin-bottom: 0; }
 .about { row-gap: 28px; }
-.about-copy > p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.6; width: 100%; text-align: justify; hyphens: auto; }
+.about-copy > p:not(.eyebrow) { font-size: 1.08rem; line-height: 1.6; width: 100%; text-align: justify; hyphens: manual; }
 .about-list { width: 100%; display: grid; }
 .about-list div {
   display: grid;
