@@ -150,7 +150,7 @@ ul, ol { list-style: none; }
   gap: 28px;
 }
 h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; font-size: clamp(2.1rem, 11vw, 5.4rem); }
-.hero-lead { max-width: 36em; text-wrap: pretty; font-size: clamp(1.05rem, 1rem + .25vw, 1.25rem); line-height: 1.55; }
+.hero-lead { max-width: 36em; text-align: justify; hyphens: manual; font-size: clamp(1.05rem, 1rem + .25vw, 1.25rem); line-height: 1.55; }
 /* Botones de la portada */
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .fx.fx-claro { --fondo: var(--white); --texto: var(--charcoal); }
@@ -937,4 +937,8 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .lt-tabs { padding: 10px 12px; }
   .lt-cuerpo { padding: 12px; }
   .ciclo li em { display: none; }
+}
+/* Celular: la primera línea de la presentación entra completa al justificar */
+@media (max-width: 560px) {
+  .hero-lead { font-size: .95rem; letter-spacing: -.02em; }
 }
