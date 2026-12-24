@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -142,8 +142,8 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">Proyectos</p>
-          <h2>Tres casos prácticos.</h2>
-          <p class="section-sub">Dos con datos públicos reales y uno simulado. Cada caso muestra el problema, lo que hice, el resultado y para qué le sirve a una empresa.</p>
+          <h2>Cuatro casos prácticos.</h2>
+          <p class="section-sub">Dos con datos públicos reales y dos simulados. Cada caso muestra el problema, lo que hice, el resultado y para qué le sirve a una empresa.</p>
         </div>
 
         <div class="tiles">
@@ -416,6 +416,77 @@
               </div>
             </div>
           </article>
+          <article class="tile tile-wide tile-blue tile-inversa">
+            <div class="tile-bg" aria-hidden="true"></div>
+            <div class="tile-inner">
+              <div class="tl-texto">
+                <div class="tile-top">
+                  <p class="tile-area"><b>04</b> Administración y operaciones</p>
+                  <span class="tile-tipo tipo-sim">Simulación · empresa ficticia</span>
+                </div>
+                <h3>Sistema de gestión administrativa y operativa</h3>
+                <p class="cifra">103,5 %</p>
+                <p class="tile-q">del presupuesto de gastos se usó en el trimestre: la empresa ganó S/ 9 777, pero gastó más de lo previsto los tres meses.</p>
+                <ul class="caso">
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 7.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.1-1.5 2.4M10 16v.1"/></svg></span>
+                    <p><strong>Pregunta</strong>¿Cómo ordenar en un solo lugar las tareas, compras, almacén, producción y gastos de una empresa, para saber qué falta y quién responde?</p>
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 6h12M4 14h12M8 4v4M13 12v4"/></svg></span>
+                    <p><strong>Qué hice</strong>Construí un sistema web con 8 módulos para una agroindustria de mango de Piura: tareas con responsable y vencimiento, compras de la solicitud a la recepción, kárdex con alertas de stock mínimo, órdenes de producción que descuentan insumos por receta y reportes en Excel o PDF.</p>
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>
+                    <p><strong>Resultado</strong>9 indicadores con su fórmula a la vista y 61 de 61 cifras comprobadas. Muestra que solo el 66,7 % de las tareas se cerró a tiempo y que la producción cumple en cantidad (95,1 %) pero no en fecha (71,4 %).</p>
+                  </li>
+                  <li>
+                    <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 9l7-5 7 5v8H3zM8 17v-5h4v5"/></svg></span>
+                    <p><strong>Para qué le sirve a una empresa</strong>Que cada pendiente tenga dueño y fecha, que una compra recibida se vea a la vez en almacén y en finanzas, y que el cierre del mes tenga la lista de lo que falta.</p>
+                  </li>
+                </ul>
+                <div class="pie">
+                  <ul class="tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                  </ul>
+                  <div class="tile-acciones">
+                    <a class="tile-descarga" href="https://github.com/almasdjdjd-21/sistema-gestion-administrativa" target="_blank" rel="noopener">Ver el código y la documentación ↗</a>
+                    <div class="tile-cta">
+                      <a class="fx fx-grande tile-btn" href="proyectos/sistema-gestion/" target="_blank" rel="noopener">
+                        <span class="fx-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M7 8v8"/></svg></span>
+                        <span class="fx-text"><span>Abrir el sistema</span><span aria-hidden="true">Probar</span></span>
+                      </a>
+                      <figure class="peek" aria-hidden="true">
+                        <img src="img/sistema-04.webp" alt="" width="720" height="405" loading="lazy">
+                        <figcaption>Vista previa del sistema</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-ciclo">
+                <header>
+                  <h4>Una compra, de principio a fin</h4>
+                  <p>Enero a marzo 2026 · Mango Norte S.A.C.</p>
+                </header>
+                <ol class="ciclo">
+                  <li><b>1</b>Solicitud del área<em>38 en el trimestre</em></li>
+                  <li><b>2</b>Aprobación de Compras<em>aprobar o rechazar</em></li>
+                  <li><b>3</b>Orden de compra<em>34 emitidas</em></li>
+                  <li><b>4</b>Entrada al almacén<em>kárdex al día</em></li>
+                  <li><b>5</b>Gasto en finanzas<em>presupuesto vs real</em></li>
+                  <li><b>6</b>Factura archivada<em>lista para el cierre</em></li>
+                </ol>
+                <a class="panel-captura" href="proyectos/sistema-gestion/" target="_blank" rel="noopener">
+                  <img src="img/sistema-04.webp" alt="Panel general del sistema: ingresos, gastos, resultado, alertas al corte y gráfico por mes" width="720" height="405" loading="lazy">
+                </a>
+                <p class="fuente">Proyecto demostrativo: la empresa y los datos son ficticios y simulados. Los cambios que hagas en el sistema se guardan solo en tu navegador.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -601,7 +672,8 @@
             <ul class="comp-ev">
               <li>Elaboración de informes<small>Trabajo</small></li>
               <li>Gestión documentaria<small>Trabajo</small></li>
-              <li>Organización de información<small>Trabajo</small></li>
+              <li>Organización de información<small>Trabajo · 04</small></li>
+              <li>Control de tareas y vencimientos<small>04</small></li>
               <li>Digitación y data entry<small>Trabajo</small></li>
             </ul>
             <p class="comp-k">En desarrollo</p>
@@ -612,8 +684,9 @@
           <div class="comp reveal">
             <h3>Operaciones</h3>
             <ul class="comp-ev">
-              <li>Seguimiento de actividades<small>Trabajo</small></li>
-              <li>Registro de operaciones<small>Trabajo · 03</small></li>
+              <li>Seguimiento de actividades<small>Trabajo · 04</small></li>
+              <li>Registro de operaciones<small>Trabajo · 03 · 04</small></li>
+              <li>Indicadores de producción<small>04</small></li>
               <li>Organización de información operativa<small>Trabajo</small></li>
             </ul>
             <p class="comp-k">En desarrollo</p>
@@ -624,8 +697,9 @@
           <div class="comp reveal">
             <h3>Logística</h3>
             <ul class="comp-ev">
-              <li>Kardex básico<small>03</small></li>
-              <li>Seguimiento de entradas y salidas<small>03</small></li>
+              <li>Kardex básico<small>03 · 04</small></li>
+              <li>Seguimiento de entradas y salidas<small>03 · 04</small></li>
+              <li>Flujo de compras y stock mínimo<small>04</small></li>
             </ul>
             <p class="comp-k">En desarrollo</p>
             <ul class="comp-des">
@@ -646,7 +720,8 @@
             <h3>Finanzas</h3>
             <ul class="comp-ev">
               <li>Análisis financiero e indicadores<small>01</small></li>
-              <li>Reportes financieros<small>03</small></li>
+              <li>Reportes financieros<small>03 · 04</small></li>
+              <li>Presupuesto vs real<small>04</small></li>
               <li>Control de costos<small>03</small></li>
             </ul>
             <p class="comp-k">En desarrollo</p>
@@ -659,18 +734,18 @@
             <ul class="comp-ev">
               <li>Excel<small>Trabajo · 01 · 02 · 03</small></li>
               <li>Power BI<small>01 · 02 · 03</small></li>
-              <li>Python<small>01 · 02 · 03</small></li>
+              <li>Python<small>01 · 02 · 03 · 04</small></li>
+              <li>HTML, CSS y JavaScript<small>04</small></li>
             </ul>
             <p class="comp-k">En desarrollo</p>
             <ul class="comp-des">
               <li>SQL</li>
               <li>Google Sheets</li>
-              <li>HTML y CSS</li>
               <li>Automatización</li>
             </ul>
           </div>
         </div>
-        <p class="comp-nota"><b>Trabajo</b> = Acuícola Chulliyachi · <b>01, 02, 03</b> = proyectos de esta página</p>
+        <p class="comp-nota"><b>Trabajo</b> = Acuícola Chulliyachi · <b>01 a 04</b> = proyectos de esta página</p>
         <h3 class="tools-tit reveal">Herramientas que uso y para qué</h3>
         <div class="tools">
           <div class="tool reveal">
@@ -689,7 +764,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg></span>
             <h3>Python</h3>
             <p>Automatizar y procesar datos para no repetir trabajo manual.</p>
-            <p class="tool-uso"><b>Dónde la usé</b>Descargué los estados financieros de la SMV (01), uní más de 100 boletines del INEI (02) y armé el mes contable completo con sus controles (03).</p>
+            <p class="tool-uso"><b>Dónde la usé</b>Descargué los estados financieros de la SMV (01), uní más de 100 boletines del INEI (02) armé el mes contable completo con sus controles (03) y generé los datos simulados del sistema de gestión, comprobando que la web calcule igual (04).</p>
           </div>
         </div>
       </div>

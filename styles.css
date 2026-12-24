@@ -1010,3 +1010,8 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 @media (max-width: 560px) { .contact-links { grid-template-columns: 1fr; } }
 .lf-txt { font-style: normal; }
 @media (max-width: 560px) { .lf-txt { display: none; } }
+
+/* Proyecto 04: captura del sistema dentro del panel */
+.panel-captura { display: block; margin-top: 16px; border: 2px solid var(--charcoal); border-radius: var(--r-sm); overflow: hidden; box-shadow: 4px 4px 0 var(--charcoal); transition: transform .3s var(--ease); }
+.panel-captura:hover { transform: translate(-2px, -2px); }
+.panel-captura img { display: block; width: 100%; height: auto; }

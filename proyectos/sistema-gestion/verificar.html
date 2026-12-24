@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificación de cálculos y reglas · Sistema de Gestión (demo)</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #f5f1e4; color: #2c2e2a; margin: 24px; font-size: 13px; }
+    h1 { font-size: 18px; }
+    .ok { color: #2a7d0c; font-weight: 700; }
+    .mal { color: #b4231a; font-weight: 700; }
+    li { margin: 3px 0; }
+    pre { background: #fff; border: 2px solid #2c2e2a; padding: 10px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Verificación del sistema (datos simulados)</h1>
+  <p>Esta página no usa ni cambia los datos guardados en tu navegador: trabaja con una copia de los datos de ejemplo.</p>
+  <h2>1. Indicadores calculados por la web</h2>
+  <pre id="kpis"></pre>
+  <h2>2. Pruebas de reglas del negocio</h2>
+  <ul id="pruebas"></ul>
+  <p id="resumen"></p>
+
+  <script>window.MODO_PRUEBA = true;</script>
+  <script src="js/datos.js"></script>
+  <script src="js/calculos.js"></script>
+  <script src="js/estado.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const C = window.Calc, E = window.Estado, A = E.Acciones;
+
+    // 1) Indicadores con los datos originales (se comparan con data/kpis_esperados.json)
+    const D0 = window.DATOS_SEMILLA;
+    const res = {};
+    for (const p in C.PERIODOS) res[p] = C.kpis(D0, C.PERIODOS[p][0], C.PERIODOS[p][1]);
+    res.al_corte = C.alCorte(D0);
+    document.getElementById("kpis").textContent = JSON.stringify(res);
+
+    // 2) Pruebas: cada una debe pasar (o debe fallar con error, si se espera un rechazo)
+    const pruebas = [];
+    function prueba(nombre, fn) {
+      E.restablecer();
+      try { const r = fn(); pruebas.push([nombre, r === true, r === true ? "" : String(r)]); }
+      catch (e) { pruebas.push([nombre, false, "Error inesperado: " + e.message]); }
+    }
+    function debeFallar(fn) {
+      const antes = JSON.stringify(E.D);
+      try { fn(); return "No lanzó error"; }
+      catch (e) { return JSON.stringify(E.D) === antes ? true : "Lanzó error pero cambió datos"; }
+    }
+    const stock = (p, f) => C.stockA(E.D, f || "2026-04-30")[p];
+
+    prueba("Salida mayor al stock se rechaza y no cambia nada", () => debeFallar(() =>
+      A.movimientoManual({ producto: "PT02", tipo: "Salida", cantidad: 99999, fecha: "2026-03-31", motivo: "Prueba de salida" })));
+
+    prueba("Salida válida descuenta el stock", () => {
+      const antes = stock("PT01");
+      A.movimientoManual({ producto: "PT01", tipo: "Salida", cantidad: 10, fecha: "2026-03-31", motivo: "Muestra para cliente" });
+      return Math.abs(stock("PT01") - (antes - 10)) < 1e-9 || "Stock esperado " + (antes - 10) + ", obtenido " + stock("PT01");
+    });
+
+    prueba("Recibir OC crea entrada, gasto y factura", () => {
+      const o = E.D.ordenes_compra.find(x => x.estado === "Emitida");
+      const s0 = stock(o.producto), m0 = E.D.movimientos.length, d0 = E.D.documentos.length;
+      A.recibirOC({ orden: o.id, fecha: "2026-03-31", factura: "F009-777" });
+      const ok = Math.abs(stock(o.producto) - (s0 + o.cantidad)) < 1e-9 && E.D.movimientos.length === m0 + 1 &&
+        E.D.documentos.length === d0 + 1 && E.buscar("ordenes_compra", o.id).estado === "Recibida";
+      return ok || "No se crearon los tres registros";
+    });
+
+    prueba("Recibir dos veces la misma OC se rechaza", () => {
+      const o = E.D.ordenes_compra.find(x => x.estado === "Emitida");
+      A.recibirOC({ orden: o.id, fecha: "2026-03-31", factura: "F009-778" });
+      return debeFallar(() => A.recibirOC({ orden: o.id, fecha: "2026-03-31", factura: "F009-779" }));
+    });
+
+    prueba("Factura con formato incorrecto se rechaza", () => {
+      const o = E.D.ordenes_compra.find(x => x.estado === "Emitida");
+      return debeFallar(() => A.recibirOC({ orden: o.id, fecha: "2026-03-31", factura: "sin numero" }));
+    });
+
+    prueba("Generar OC desde solicitud pendiente se rechaza", () => {
+      const s = E.D.solicitudes.find(x => x.estado === "Pendiente");
+      return debeFallar(() => A.generarOC({ solicitud: s.id, proveedor: "PR01", fecha: "2026-03-31", fecha_prevista: "2026-04-03", precio_unit: 1 }));
+    });
+
+    prueba("Flujo completo: solicitud → aprobación → OC → recepción", () => {
+      const s = A.nuevaSolicitud({ producto: "MP06", cantidad: 200, fecha: "2026-03-31", solicitante: "T06", motivo: "Reposición de cajas" });
+      A.decidirSolicitud(s.id, true);
+      const o = A.generarOC({ solicitud: s.id, proveedor: "PR04", fecha: "2026-03-31", fecha_prevista: "2026-04-02", precio_unit: 1.8 });
+      const s0 = stock("MP06");
+      A.recibirOC({ orden: o.id, fecha: "2026-04-02", factura: "F002-500" });
+      return (E.buscar("solicitudes", s.id).estado === "Atendida" && o.total === 360 && stock("MP06") === s0 + 200) || "El flujo no terminó como se esperaba";
+    });
+
+    prueba("Producción sin insumos suficientes se rechaza y no cambia nada", () => {
+      const o = E.D.produccion.find(x => x.estado !== "Terminada");
+      return debeFallar(() => A.registrarProduccion({ orden: o.id, cantidad_producida: Math.floor(o.cantidad_programada * 1.1), horas_hombre: 40, fecha_real: "2026-01-01" }));
+    });
+
+    prueba("Producción válida descuenta insumos según receta", () => {
+      const o = E.D.produccion.find(x => x.estado !== "Terminada" && x.producto === "PT01") || E.D.produccion.find(x => x.estado !== "Terminada");
+      const nec = C.necesidadInsumos(E.D, o.producto, 100);
+      const antes = nec.map(n => stock(n.insumo)), pt0 = stock(o.producto);
+      A.registrarProduccion({ orden: o.id, cantidad_producida: 100, horas_hombre: 6, fecha_real: "2026-04-01" });
+      const insOk = nec.every((n, i) => Math.abs(stock(n.insumo) - (antes[i] - n.cantidad)) < 1e-6);
+      return (insOk && stock(o.producto) === pt0 + 100) || "Los insumos o el producto no cuadran";
+    });
+
+    prueba("Tarea con vencimiento antes del inicio se rechaza", () => debeFallar(() =>
+      A.nuevaTarea({ titulo: "Tarea de prueba", responsable: "T02", fecha_inicio: "2026-03-20", fecha_vencimiento: "2026-03-10" })));
+
+    prueba("Completar una tarea vencida cuenta como fuera de plazo", () => {
+      const t = E.D.tareas.find(x => x.estado !== "Completada" && x.fecha_vencimiento < "2026-03-31");
+      const antes = C.kpis(E.D, "2026-01-01", "2026-03-31").tareas_a_tiempo;
+      A.cambiarEstadoTarea(t.id, "Completada", "2026-03-31");
+      return C.kpis(E.D, "2026-01-01", "2026-03-31").tareas_a_tiempo === antes || "Se contó como a tiempo";
+    });
+
+    prueba("Gasto con categoría de ingreso se rechaza", () => debeFallar(() =>
+      A.nuevoMovimiento({ tipo: "Gasto", categoria: "C01", fecha: "2026-03-15", monto: 100, descripcion: "Prueba de categoría" })));
+
+    prueba("Monto negativo se rechaza", () => debeFallar(() =>
+      A.nuevoMovimiento({ tipo: "Gasto", categoria: "C09", fecha: "2026-03-15", monto: -50, descripcion: "Prueba de monto" })));
+
+    prueba("Fecha fuera del periodo de la demo se rechaza", () => debeFallar(() =>
+      A.nuevoMovimiento({ tipo: "Gasto", categoria: "C09", fecha: "2027-01-01", monto: 50, descripcion: "Prueba de fecha" })));
+
+    prueba("Un gasto nuevo cambia el resultado en el mismo monto", () => {
+      const r0 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado;
+      A.nuevoMovimiento({ tipo: "Gasto", categoria: "C09", fecha: "2026-03-20", monto: 250.5, descripcion: "Útiles de oficina", documento: "B001-55" });
+      const r1 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado;
+      return Math.abs(r0 - 250.5 - r1) < 0.005 || "Resultado esperado " + (r0 - 250.5) + ", obtenido " + r1;
+    });
+
+    prueba("Documento duplicado se rechaza", () => {
+      const d = E.D.documentos[0];
+      return debeFallar(() => A.nuevoDocumento({ tipo: d.tipo, numero: d.numero, fecha: "2026-03-10", responsable: "T02", descripcion: "Duplicado de prueba" }));
+    });
+
+    prueba("Control de cierre detecta el gasto sin comprobante de marzo", () => {
+      const c = C.controlesCierre(E.D, "2026-03-01", "2026-03-31")[0];
+      return (!c.ok && c.items.length === 1) || "Se esperaba 1 movimiento sin comprobante";
+    });
+
+    const ul = document.getElementById("pruebas");
+    let fallas = 0;
+    for (const [n, ok, det] of pruebas) {
+      if (!ok) fallas++;
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="' + (ok ? "ok" : "mal") + '">' + (ok ? "OK" : "FALLA") + "</span> " + n + (det ? " · " + det : "");
+      ul.appendChild(li);
+    }
+    document.getElementById("resumen").innerHTML = "<b id='total-pruebas' data-total='" + pruebas.length + "' data-fallas='" + fallas + "'>" +
+      (pruebas.length - fallas) + " de " + pruebas.length + " pruebas correctas</b>";
+  })();
+  </script>
+</body>
+</html>
