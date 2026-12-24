@@ -905,3 +905,36 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
   .libro-tit { padding: 12px 10px 8px; }
   .libro-ok { margin: 12px 10px 14px; }
 }
+
+/* ---------- Proyecto 03: pasos con cifra y ventana del libro ---------- */
+.ciclo li em { margin-left: auto; font-style: normal; font-size: .8rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ciclo li:last-child em { color: var(--charcoal); }
+.modal-libro { width: min(1100px, 100% - 24px); }
+.lt-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-bottom: var(--linea); background: var(--beige); }
+.lt-tabs button {
+  font: inherit; font-size: .85rem; padding: 7px 14px; border: 2px solid var(--charcoal); border-radius: 999px;
+  background: var(--white); color: var(--charcoal); cursor: pointer;
+}
+.lt-tabs button[aria-selected="true"] { background: var(--charcoal); color: var(--green); }
+.lt-cuerpo { max-height: min(62vh, 640px); overflow: auto; padding: 20px; }
+.lt-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+.lt-tabla { overflow-x: auto; border: var(--linea); border-radius: 12px; background: var(--white); }
+.lt-tabla table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.lt-tabla th { position: sticky; top: 0; background: var(--charcoal); color: var(--white); font-weight: 600; text-align: left; padding: 9px 12px; }
+.lt-tabla td { padding: 7px 12px; border-bottom: 1px solid var(--beige-line); vertical-align: top; }
+.lt-tabla td:not(:first-child), .lt-tabla th:not(:first-child) { text-align: right; white-space: nowrap; }
+.lt-tabla tr.sub td { background: var(--beige); }
+.lt-tabla tfoot td { font-weight: 700; background: var(--green); border-bottom: 0; }
+.lt-tabla code { font: inherit; font-weight: 700; margin-right: 4px; }
+.lt-diario td:nth-child(3), .lt-diario td:nth-child(4), .lt-diario th:nth-child(3), .lt-diario th:nth-child(4) { text-align: left; white-space: normal; }
+.lt-diario td:nth-child(3) { min-width: 220px; }
+.lt-diario tr.nuevo td { border-top: 2px solid var(--beige-line); }
+.lt-nota { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+.lt-controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.lt-controles li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: var(--linea); border-radius: 12px; background: var(--white); }
+.lt-controles span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--green); font-weight: 700; }
+@media (max-width: 560px) {
+  .lt-tabs { padding: 10px 12px; }
+  .lt-cuerpo { padding: 12px; }
+  .ciclo li em { display: none; }
+}

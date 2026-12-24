@@ -337,3 +337,15 @@ window.addEventListener("load", () => {
   window.addEventListener("scroll", marcar, { passive: true });
   marcar();
 });
+
+// Pestañas de la ventana "Ver el libro" (proyecto 03)
+document.querySelectorAll("[data-tabs]").forEach((barra) => {
+  const botones = [...barra.querySelectorAll("[data-tab]")];
+  botones.forEach((b) => b.addEventListener("click", () => {
+    botones.forEach((x) => {
+      const activo = x === b;
+      x.setAttribute("aria-selected", activo);
+      document.getElementById(x.dataset.tab).hidden = !activo;
+    });
+  }));
+});
