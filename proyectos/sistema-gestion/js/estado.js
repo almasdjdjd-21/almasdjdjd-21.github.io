@@ -87,6 +87,8 @@
 
   function validarFecha(f, nombre) {
     exigir(/^\d{4}-\d{2}-\d{2}$/.test(f || ""), "La " + nombre + " no es válida.");
+    const d = new Date(f + "T00:00:00Z");
+    exigir(!isNaN(d) && d.toISOString().slice(0, 10) === f, "La " + nombre + " no existe en el calendario.");
     exigir(f >= FECHA_MIN && f <= FECHA_MAX, "La " + nombre + " debe estar entre el 01/01/2026 y el 30/04/2026 (periodo de la demostración).");
   }
 
@@ -111,6 +113,116 @@
     const m = { id: nuevoId("movimientos", "MV", 4), fecha, tipo, categoria: cat, descripcion, monto: window.Calc.redondear(monto, 2), documento: documento || "" };
     D.movimientos.push(m);
     return m;
+  }
+
+  function validarMovimiento(v) {
+    exigir(v.tipo === "Ingreso" || v.tipo === "Gasto", "Elige si es ingreso o gasto.");
+    const c = categoria(v.categoria);
+    exigir(c, "Elige una categoría.");
+    exigir(c.tipo === v.tipo, "La categoría " + c.nombre + " es de tipo " + c.tipo + ", no " + v.tipo + ".");
+    validarFecha(v.fecha, "fecha");
+    validarPositivo(v.monto, "El monto");
+    exigir(v.monto <= 100000, "El monto supera S/ 100,000. Revisa la cifra.");
+    exigir(v.descripcion && v.descripcion.trim().length >= 5, "La descripción debe tener al menos 5 caracteres.");
+  }
+
+  // ---------------------------------------------------------------
+  // Importar movimientos desde un CSV (Excel → Guardar como → CSV)
+  // ---------------------------------------------------------------
+  const MAX_FILAS_CSV = 500;
+
+  function normalizar(x) {
+    return String(x == null ? "" : x).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+  }
+
+  /** Separa un CSV en filas y celdas (respeta comillas). */
+  function leerCSV(texto) {
+    texto = String(texto).replace(/^\ufeff/, "");
+    const primera = texto.split(/\r?\n/)[0] || "";
+    const sep = primera.includes(";") ? ";" : primera.includes("\t") ? "\t" : ",";
+    const filas = [];
+    let fila = [], celda = "", comillas = false;
+    for (let i = 0; i < texto.length; i++) {
+      const ch = texto[i];
+      if (comillas) {
+        if (ch === '"' && texto[i + 1] === '"') { celda += '"'; i++; }
+        else if (ch === '"') comillas = false;
+        else celda += ch;
+      } else if (ch === '"') comillas = true;
+      else if (ch === sep) { fila.push(celda); celda = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && texto[i + 1] === "\n") i++;
+        fila.push(celda); filas.push(fila); fila = []; celda = "";
+      } else celda += ch;
+    }
+    if (celda !== "" || fila.length) { fila.push(celda); filas.push(fila); }
+    return filas.filter(f => f.some(c => c.trim() !== ""));
+  }
+
+  /** Acepta 1234.56 · 1234,56 · 1,234.56 · 1.234,56 · S/ 1 234,56 */
+  function leerMonto(x) {
+    let s = String(x).replace(/s\/|\s|\u00a0/gi, "");
+    if (!/^-?[\d.,]+$/.test(s)) return NaN;
+    const p = s.lastIndexOf("."), c = s.lastIndexOf(",");
+    if (p >= 0 && c >= 0) s = p > c ? s.replace(/,/g, "") : s.replace(/\./g, "").replace(",", ".");
+    else if (c >= 0) s = (s.match(/,/g).length > 1) ? s.replace(/,/g, "") : s.replace(",", ".");
+    else if (p >= 0 && s.match(/\./g).length > 1) s = s.replace(/\./g, "");
+    return Number(s);
+  }
+
+  /** Acepta 2026-03-15 o 15/03/2026 (también 15-03-2026). */
+  function leerFecha(x) {
+    const s = String(x).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    return m ? m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0") : s;
+  }
+
+  const COLUMNAS_CSV = { fecha: "fecha", tipo: "tipo", categoria: "categoria", descripcion: "descripcion", monto: "monto",
+    "monto (s/)": "monto", "monto (s/, sin igv)": "monto", comprobante: "documento", documento: "documento" };
+
+  /** Revisa el archivo completo sin guardar nada. Devuelve las filas listas o lanza un error con la lista de problemas. */
+  function prepararMovimientos(texto) {
+    const filas = leerCSV(texto);
+    exigir(filas.length >= 2, "El archivo está vacío o solo tiene encabezados.");
+    exigir(filas.length - 1 <= MAX_FILAS_CSV, "El archivo tiene " + (filas.length - 1) + " filas; el máximo por carga es " + MAX_FILAS_CSV + ".");
+    const pos = {};
+    filas[0].forEach((h, i) => { const k = COLUMNAS_CSV[normalizar(h)]; if (k && pos[k] == null) pos[k] = i; });
+    const faltan = ["fecha", "tipo", "categoria", "descripcion", "monto"].filter(k => pos[k] == null);
+    exigir(!faltan.length, "Faltan columnas: " + faltan.join(", ") + ". Descarga la plantilla para ver el formato.");
+    const yaExiste = new Set(window.Calc.movs(D).map(m => [m.fecha, m.tipo, m.categoria, m.monto, normalizar(m.descripcion)].join("|")));
+    const vistos = new Set(), listas = [], errores = [];
+    filas.slice(1).forEach((f, i) => {
+      const n = i + 2, cel = k => (pos[k] == null ? "" : (f[pos[k]] || "").trim());
+      const tipoTxt = normalizar(cel("tipo"));
+      const catTxt = normalizar(cel("categoria"));
+      const cat = D.categorias.find(c => normalizar(c.id) === catTxt || normalizar(c.nombre) === catTxt);
+      const v = {
+        fecha: leerFecha(cel("fecha")),
+        tipo: tipoTxt === "ingreso" ? "Ingreso" : tipoTxt === "gasto" ? "Gasto" : cel("tipo"),
+        categoria: cat ? cat.id : "",
+        descripcion: cel("descripcion"),
+        monto: window.Calc.redondear(leerMonto(cel("monto")), 2),
+        documento: cel("documento"),
+      };
+      try {
+        exigir(cat || !catTxt, "La categoría «" + cel("categoria") + "» no existe.");
+        validarMovimiento(v);
+        const clave = [v.fecha, v.tipo, v.categoria, v.monto, normalizar(v.descripcion)].join("|");
+        exigir(!yaExiste.has(clave), "Ya está registrado en el sistema (misma fecha, tipo, categoría, monto y descripción).");
+        exigir(!vistos.has(clave), "Está repetida dentro del archivo.");
+        vistos.add(clave);
+        listas.push(v);
+      } catch (e) { errores.push([n, e.message]); }
+    });
+    if (errores.length) {
+      const err = new Error(errores.length + (errores.length === 1 ? " fila tiene" : " filas tienen") + " problemas. No se registró nada.");
+      err.filas = errores;
+      throw err;
+    }
+    const suma = t => window.Calc.redondear(listas.filter(v => v.tipo === t).reduce((a, v) => a + v.monto, 0), 2);
+    return { filas: listas, ingresos: listas.filter(v => v.tipo === "Ingreso").length, gastos: listas.filter(v => v.tipo === "Gasto").length,
+      monto_ingresos: suma("Ingreso"), monto_gastos: suma("Gasto") };
   }
 
   /** Ejecuta un cambio "todo o nada": si falla, se deshace. */
@@ -200,17 +312,19 @@
     // --- Finanzas ---
     nuevoMovimiento(v) {
       return transaccion(() => {
-        exigir(v.tipo === "Ingreso" || v.tipo === "Gasto", "Elige si es ingreso o gasto.");
-        const c = categoria(v.categoria);
-        exigir(c, "Elige una categoría.");
-        exigir(c.tipo === v.tipo, "La categoría " + c.nombre + " es de tipo " + c.tipo + ", no " + v.tipo + ".");
-        validarFecha(v.fecha, "fecha");
-        validarPositivo(v.monto, "El monto");
-        exigir(v.monto <= 100000, "El monto supera S/ 100,000. Revisa la cifra.");
-        exigir(v.descripcion && v.descripcion.trim().length >= 5, "La descripción debe tener al menos 5 caracteres.");
+        validarMovimiento(v);
         const m = movFinanciero(v.fecha, v.tipo, v.categoria, v.descripcion.trim(), v.monto, (v.documento || "").trim());
         anotar("Nuevo " + v.tipo.toLowerCase(), m.id + " · S/ " + m.monto);
         return m;
+      });
+    },
+
+    importarMovimientos(texto) {
+      return transaccion(() => {
+        const r = prepararMovimientos(texto);
+        r.ids = r.filas.map(v => movFinanciero(v.fecha, v.tipo, v.categoria, v.descripcion.trim(), v.monto, (v.documento || "").trim()).id);
+        anotar("Importación de movimientos", r.ids.length + " movimientos (" + r.ids[0] + " a " + r.ids[r.ids.length - 1] + ") · ingresos S/ " + r.monto_ingresos + " · gastos S/ " + r.monto_gastos);
+        return r;
       });
     },
 
@@ -481,7 +595,7 @@
     get D() { return D; },
     get persistente() { return persistente; },
     FECHA_MIN, FECHA_MAX,
-    guardar, restablecer, exportar, importar, buscar, producto, trabajador, proveedor, categoria, disponible,
+    guardar, restablecer, exportar, importar, prepararMovimientos, buscar, producto, trabajador, proveedor, categoria, disponible,
     Acciones,
   };
 })();

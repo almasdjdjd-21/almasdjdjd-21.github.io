@@ -211,6 +211,36 @@
       return (r1 === true && r2 === true) || r1 + " · " + r2;
     });
 
+    // Importar movimientos desde un CSV de Excel (separador ";", decimales con coma, fechas dd/mm/aaaa)
+    const CSV_OK = "\ufeffFecha;Tipo;Categoría;Descripción;Comprobante;Monto\r\n" +
+      "28/03/2026;Gasto;Mantenimiento;Cambio de faja transportadora;F002-00418;850,50\r\n" +
+      "29/03/2026;gasto;ENERGIA ELECTRICA;Recibo de luz adicional;;\"1.200,00\"\r\n" +
+      "2026-03-30;Ingreso;C01;\"Venta a cliente; mayorista\";F001-00977;4200\r\n";
+
+    prueba("Importar un CSV registra todas las filas y cambia el resultado en lo correcto", () => {
+      const r0 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado, n0 = E.D.movimientos.length;
+      const x = A.importarMovimientos(CSV_OK);
+      const r1 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado;
+      const luz = E.D.movimientos.find(m => m.descripcion === "Recibo de luz adicional");
+      return (x.ids.length === 3 && E.D.movimientos.length === n0 + 3 && C.redondear(r1 - r0, 2) === 2149.5 &&
+        luz.categoria === "C04" && luz.monto === 1200 && luz.documento === "") || "Diferencia " + C.redondear(r1 - r0, 2);
+    });
+
+    prueba("Un CSV con una fila mala no registra ninguna y dice qué fila es", () => {
+      const malo = CSV_OK + "31/03/2026;Gasto;Ventas;Categoría que es de ingreso;;100\r\n32/13/2026;Gasto;Planilla;Fecha imposible;;50\r\n";
+      let filas = null;
+      const r = debeFallar(() => { try { A.importarMovimientos(malo); } catch (e) { filas = e.filas; throw e; } });
+      return (r === true && filas && filas.length === 2 && filas[0][0] === 5 && filas[1][0] === 6) || r + " · " + JSON.stringify(filas);
+    });
+
+    prueba("Importar dos veces el mismo archivo se rechaza (evita duplicados)", () => {
+      A.importarMovimientos(CSV_OK);
+      return debeFallar(() => A.importarMovimientos(CSV_OK));
+    });
+
+    prueba("Un CSV sin las columnas obligatorias se rechaza", () =>
+      debeFallar(() => A.importarMovimientos("Fecha,Monto\n2026-03-28,100\n")));
+
     const ul = document.getElementById("pruebas");
     let fallas = 0;
     for (const [n, ok, det] of pruebas) {

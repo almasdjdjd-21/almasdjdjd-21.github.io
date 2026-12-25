@@ -22,7 +22,9 @@ window.Modulos.finanzas = {
 
     if (tabs.activa === "movimientos") {
       html += '<section class="bloque"><header><div><h2>Ingresos y gastos · ' + U.esc(ctx.nombre) + '</h2><p class="sub">Cada movimiento con su categoría y comprobante.</p></div>' +
-        '<div class="acciones"><button class="btn" id="csv-mov">↓ CSV</button><button class="btn btn-primario" id="nuevo-mov">+ Nuevo movimiento</button></div></header><div id="t-mov"></div></section>';
+        '<div class="acciones"><button class="btn" id="csv-mov">↓ CSV</button><button class="btn" id="plantilla-mov" title="Formato para preparar los movimientos en Excel">↓ Plantilla</button>' +
+        '<button class="btn" id="importar-mov" title="Cargar varios movimientos desde un CSV guardado en Excel">↑ Importar CSV</button><input type="file" id="archivo-mov" accept=".csv,text/csv" hidden>' +
+        '<button class="btn btn-primario" id="nuevo-mov">+ Nuevo movimiento</button></div></header><div id="t-mov"></div></section>';
       cont.innerHTML = html;
       const filas = () => D.movimientos.filter(m => C.en(m.fecha, ini, fin)).map(m => Object.assign({}, m, { vigencia: m.anulado ? "Anulado" : "Vigente" })).sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.id < b.id ? 1 : -1));
       const t = U.tabla(cont.querySelector("#t-mov"), {
@@ -64,6 +66,38 @@ window.Modulos.finanzas = {
       cont.querySelector("#csv-mov").addEventListener("click", () => U.csv("movimientos_" + ctx.periodo + ".csv",
         ["Código", "Fecha", "Tipo", "Categoría", "Descripción", "Comprobante", "Monto", "Estado", "Motivo de anulación"],
         t.filtradas().map(m => [m.id, m.fecha, m.tipo, U.nombreCat(m.categoria), m.descripcion, m.documento, m.monto, m.vigencia, m.motivo_anulacion || ""])));
+      // Plantilla e importación desde Excel (CSV): se revisa todo antes de guardar
+      cont.querySelector("#plantilla-mov").addEventListener("click", () => U.csv("plantilla_movimientos.csv",
+        ["Fecha", "Tipo", "Categoría", "Descripción", "Comprobante", "Monto"],
+        [["2026-03-28", "Gasto", "Mantenimiento", "Cambio de faja transportadora", "F002-00418", 850.5],
+          ["2026-03-29", "Ingreso", "Ventas", "Venta a cliente mayorista", "F001-00977", 4200]]));
+      const archivo = cont.querySelector("#archivo-mov");
+      cont.querySelector("#importar-mov").addEventListener("click", () => { archivo.value = ""; archivo.click(); });
+      archivo.addEventListener("change", () => {
+        const f = archivo.files[0];
+        if (!f) return;
+        const lector = new FileReader();
+        lector.onload = () => {
+          // Excel guarda el CSV en UTF-8 o en ANSI (Windows-1252): se prueban los dos
+          let texto;
+          try { texto = new TextDecoder("utf-8", { fatal: true }).decode(lector.result); }
+          catch (e) { texto = new TextDecoder("windows-1252").decode(lector.result); }
+          let r;
+          try { r = E.prepararMovimientos(texto); }
+          catch (err) {
+            if (!err.filas) { U.aviso(err.message, true); return; }
+            U.detalle("No se importó el archivo", err.filas.slice(0, 12).map(([n, m]) => ["Fila " + n, U.esc(m)]),
+              '<p class="nota">' + U.esc(err.message) + (err.filas.length > 12 ? " Se muestran las primeras 12." : "") + " Corrige el archivo en Excel y vuelve a cargarlo.</p>");
+            return;
+          }
+          U.confirmar("Importar movimientos",
+            "El archivo «" + U.esc(f.name) + "» está correcto. Se registrarán <b>" + r.filas.length + "</b> movimientos:<br>" +
+            r.ingresos + " ingresos por " + U.soles(r.monto_ingresos) + " y " + r.gastos + " gastos por " + U.soles(r.monto_gastos) + ".",
+            () => { const x = E.Acciones.importarMovimientos(texto); return x.ids.length + " movimientos importados (" + x.ids[0] + " a " + x.ids[x.ids.length - 1] + ")."; },
+            "Sí, importar");
+        };
+        lector.readAsArrayBuffer(f);
+      });
       cont.querySelector("#nuevo-mov").addEventListener("click", () => U.formulario({
         titulo: "Nuevo movimiento", boton: "Registrar",
         intro: "Las compras de materia prima se registran solas al recibir una orden de compra (módulo Compras).",
