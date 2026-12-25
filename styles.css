@@ -456,7 +456,7 @@ html:has(.modal[open]) { overflow: hidden; }
 @media (max-width: 560px) {
   .about-list div { grid-template-columns: 1fr; gap: 2px; }
 }
-.cv-btn { margin-top: 24px; }
+.cv-btn { grid-column: 1 / -1; justify-self: center; }
 
 /* ---------- Contacto ---------- */
 .contact {
