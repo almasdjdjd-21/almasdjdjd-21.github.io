@@ -13,7 +13,7 @@ window.Modulos.operaciones = {
     const U = window.UI, C = window.Calc, E = window.Estado;
     const tabs = U.pestanas("operaciones", [["ordenes", "Órdenes de producción"], ["cumplimiento", "Cumplimiento por producto"], ["recetas", "Recetas"]]);
     const k = C.kpis(D, ini, fin);
-    const abiertas = D.produccion.filter(o => o.estado !== "Terminada");
+    const abiertas = D.produccion.filter(o => o.estado !== "Terminada" && o.estado !== "Anulada");
     const retrasadas = abiertas.filter(o => o.fecha_programada < corte);
 
     let html = '<div class="kpis">' +
@@ -33,15 +33,15 @@ window.Modulos.operaciones = {
         const ref = o.fecha_real || corte;
         const r = dias(o.fecha_programada, ref);
         return Object.assign({}, o, {
-          retraso: r > 0 && (o.fecha_real || o.fecha_programada < corte) ? r : 0,
+          retraso: o.estado !== "Anulada" && r > 0 && (o.fecha_real || o.fecha_programada < corte) ? r : 0,
           cumplimiento: o.estado === "Terminada" ? C.redondear(o.cantidad_producida / o.cantidad_programada * 100, 1) : null,
-          situacion: o.estado === "Terminada" ? (o.fecha_real <= o.fecha_programada ? "A tiempo" : "Fuera de plazo") : (o.fecha_programada < corte ? "Retrasada" : "En plazo"),
+          situacion: o.estado === "Anulada" ? "Anulada" : o.estado === "Terminada" ? (o.fecha_real <= o.fecha_programada ? "A tiempo" : "Fuera de plazo") : (o.fecha_programada < corte ? "Retrasada" : "En plazo"),
         });
       });
       const t = U.tabla(cont.querySelector("#t-op"), {
         filas,
         filtros: [
-          { c: "estado", t: "Estado", opciones: ["Programada", "En proceso", "Terminada"].map(x => [x, x]) },
+          { c: "estado", t: "Estado", opciones: ["Programada", "En proceso", "Terminada", "Anulada"].map(x => [x, x]) },
           { c: "producto", t: "Producto", opciones: D.productos.filter(p => p.tipo === "PT").map(p => [p.id, p.nombre]) },
           { c: "situacion", t: "Situación", opciones: ["Retrasada", "En plazo", "A tiempo", "Fuera de plazo"].map(x => [x, x]) },
         ],
@@ -57,8 +57,10 @@ window.Modulos.operaciones = {
           // Estado y situación en la misma celda para que la tabla quepa en pantalla
           { c: "estado", t: "Estado", v: f => U.tag(f.estado) + (f.situacion === "Retrasada" || f.situacion === "Fuera de plazo" ? "<br>" + U.tag(f.situacion) : "") },
           { c: "acc", t: "Acción", v: f => f.estado === "Terminada" ? "" :
+            f.estado === "Anulada" ? '<button class="btn btn-chico" data-ver="' + f.id + '">Ver motivo</button>' :
             (f.estado === "Programada" ? '<button class="btn btn-chico" data-iniciar="' + f.id + '">Iniciar</button> ' : "") +
-            '<button class="btn btn-chico btn-primario" data-registrar="' + f.id + '">Registrar</button>' },
+            '<button class="btn btn-chico btn-primario" data-registrar="' + f.id + '">Registrar</button> ' +
+            '<button class="btn btn-chico" data-anular="' + f.id + '">Anular</button>' },
         ],
         alClic: e => {
           const d = e.target.dataset;
@@ -67,6 +69,15 @@ window.Modulos.operaciones = {
             catch (err) { U.aviso(err.message, true); }
           }
           if (d.registrar) registrar(E.buscar("produccion", d.registrar));
+          if (d.ver) {
+            const x = E.buscar("produccion", d.ver);
+            U.detalle("Orden " + x.id + " anulada", [["Producto", U.esc(U.nombreProd(x.producto))], ["Programado", U.num(x.cantidad_programada)], ["Motivo", U.esc(x.motivo_anulacion || "")]]);
+          }
+          if (d.anular) {
+            const x = E.buscar("produccion", d.anular);
+            U.anular("Anular " + x.id, U.esc(U.nombreProd(x.producto)) + " · " + U.num(x.cantidad_programada) + " unidades para el " + U.fecha(x.fecha_programada) + ".<br>No se descuenta ningún insumo.",
+              motivo => E.Acciones.anularOrdenProduccion(x.id, motivo), r => r.id + " anulada.");
+          }
         },
       });
 

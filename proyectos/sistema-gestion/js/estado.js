@@ -380,7 +380,100 @@
         return o;
       });
     },
+
+    // --- Corregir o anular (nunca se borra: queda el registro y el motivo) ---
+    editarTarea(id, v) {
+      return transaccion(() => {
+        const t = buscar("tareas", id);
+        exigir(t, "No se encontró la tarea.");
+        exigir(t.estado !== "Completada", "Una tarea completada ya no se edita.");
+        exigir(v.titulo && v.titulo.trim().length >= 5, "El título debe tener al menos 5 caracteres.");
+        exigir(trabajador(v.responsable), "Elige un responsable.");
+        exigir(["Alta", "Media", "Baja"].indexOf(v.prioridad) >= 0, "Elige la prioridad.");
+        validarFecha(v.fecha_vencimiento, "fecha de vencimiento");
+        exigir(v.fecha_vencimiento >= t.fecha_inicio, "El vencimiento no puede ser antes del inicio (" + t.fecha_inicio + ").");
+        const cambios = [];
+        if (t.titulo !== v.titulo.trim()) cambios.push("título");
+        if (t.responsable !== v.responsable) cambios.push("responsable");
+        if (t.prioridad !== v.prioridad) cambios.push("prioridad");
+        if (t.fecha_vencimiento !== v.fecha_vencimiento) cambios.push("vencimiento " + t.fecha_vencimiento + " → " + v.fecha_vencimiento);
+        exigir(cambios.length > 0, "No cambiaste ningún dato.");
+        t.titulo = v.titulo.trim();
+        t.responsable = v.responsable;
+        t.area = trabajador(v.responsable).area;
+        t.prioridad = v.prioridad;
+        t.fecha_vencimiento = v.fecha_vencimiento;
+        anotar("Tarea editada", t.id + " · " + cambios.join(", "));
+        return t;
+      });
+    },
+
+    anularMovimiento(id, motivo) {
+      return transaccion(() => {
+        const m = buscar("movimientos", id);
+        exigir(m, "No se encontró el movimiento.");
+        exigir(!m.anulado, "Este movimiento ya está anulado.");
+        exigir(!/OC-\d+/.test(m.descripcion), "Este gasto viene de recibir una orden de compra: no se anula por separado, porque el almacén ya registró la entrada.");
+        exigir(motivo && motivo.trim().length >= 5, "Explica el motivo de la anulación (mínimo 5 caracteres).");
+        m.anulado = true;
+        m.motivo_anulacion = motivo.trim();
+        anotar("Movimiento anulado", m.id + " · S/ " + m.monto + " · " + m.motivo_anulacion);
+        return m;
+      });
+    },
+
+    anularOC(id, motivo) {
+      return transaccion(() => {
+        const o = buscar("ordenes_compra", id);
+        exigir(o, "No se encontró la orden de compra.");
+        exigir(o.estado === "Emitida", "Solo se anula una orden emitida que todavía no se recibió.");
+        exigir(motivo && motivo.trim().length >= 5, "Explica el motivo de la anulación (mínimo 5 caracteres).");
+        o.estado = "Anulada";
+        o.motivo_anulacion = motivo.trim();
+        const s = buscar("solicitudes", o.solicitud);
+        if (s && s.estado === "Atendida") s.estado = "Aprobada";
+        anotar("Orden de compra anulada", o.id + " · " + o.motivo_anulacion + (s ? " · la solicitud " + s.id + " vuelve a «Aprobada»" : ""));
+        return o;
+      });
+    },
+
+    anularOrdenProduccion(id, motivo) {
+      return transaccion(() => {
+        const o = buscar("produccion", id);
+        exigir(o, "No se encontró la orden.");
+        exigir(o.estado === "Programada" || o.estado === "En proceso", "Solo se anula una orden que no está terminada.");
+        exigir(motivo && motivo.trim().length >= 5, "Explica el motivo de la anulación (mínimo 5 caracteres).");
+        o.estado = "Anulada";
+        o.motivo_anulacion = motivo.trim();
+        anotar("Orden de producción anulada", o.id + " · " + o.motivo_anulacion);
+        return o;
+      });
+    },
   };
+
+  // ---------------------------------------------------------------
+  // Copia de seguridad: descargar y cargar un archivo .json
+  // ---------------------------------------------------------------
+  const MARCA = "martsa04-sgao";
+
+  function exportar() {
+    return JSON.stringify({ sistema: MARCA, version: 1, exportado: new Date().toISOString(), datos: D }, null, 1);
+  }
+
+  /** Reemplaza los datos por los de una copia. Si el archivo no sirve, no cambia nada. */
+  function importar(texto) {
+    let o;
+    try { o = JSON.parse(texto); } catch (e) { throw new Error("El archivo no es una copia válida (no es JSON)."); }
+    exigir(o && o.sistema === MARCA && o.version === 1 && o.datos, "El archivo no es una copia de este sistema.");
+    for (const tabla of Object.keys(window.DATOS_SEMILLA)) {
+      if (Array.isArray(window.DATOS_SEMILLA[tabla])) exigir(Array.isArray(o.datos[tabla]), "A la copia le falta la tabla «" + tabla + "».");
+    }
+    D = o.datos;
+    D.bitacora = Array.isArray(D.bitacora) ? D.bitacora : [];
+    anotar("Copia cargada", "Archivo exportado el " + new Date(o.exportado).toLocaleString("es-PE"));
+    guardar();
+    return D;
+  }
 
   cargar();
 
@@ -388,7 +481,7 @@
     get D() { return D; },
     get persistente() { return persistente; },
     FECHA_MIN, FECHA_MAX,
-    guardar, restablecer, buscar, producto, trabajador, proveedor, categoria, disponible,
+    guardar, restablecer, exportar, importar, buscar, producto, trabajador, proveedor, categoria, disponible,
     Acciones,
   };
 })();

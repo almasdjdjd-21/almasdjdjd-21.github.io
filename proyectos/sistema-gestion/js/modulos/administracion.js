@@ -51,10 +51,27 @@ window.Modulos.administracion = {
           { c: "fecha_cierre", t: "Cierre", f: "fecha" },
           { c: "acc", t: "Acción", v: f => f.estado === "Completada" ? "" :
             (f.estado === "Pendiente" ? '<button class="btn btn-chico" data-proceso="' + f.id + '">Iniciar</button> ' : "") +
-            '<button class="btn btn-chico" data-completar="' + f.id + '">Completar</button>' },
+            '<button class="btn btn-chico" data-completar="' + f.id + '">Completar</button> ' +
+            '<button class="btn btn-chico" data-editar="' + f.id + '">Editar</button>' },
         ],
         alClic: e => {
-          const idP = e.target.dataset.proceso, idC = e.target.dataset.completar;
+          const idP = e.target.dataset.proceso, idC = e.target.dataset.completar, idE = e.target.dataset.editar;
+          if (idE) {
+            const t = E.buscar("tareas", idE);
+            U.formulario({
+              titulo: "Editar " + t.id, boton: "Guardar cambios",
+              intro: "Inicio: " + U.fecha(t.fecha_inicio) + ". El cambio queda anotado en la bitácora.",
+              campos: [
+                { nombre: "titulo", etiqueta: "Título", requerido: true, ancho: true, valor: t.titulo },
+                { nombre: "responsable", etiqueta: "Responsable", tipo: "select", requerido: true, opciones: U.opcTrabajadores(), valor: t.responsable },
+                { nombre: "prioridad", etiqueta: "Prioridad", tipo: "select", vacio: false, valor: t.prioridad, opciones: [["Alta", "Alta"], ["Media", "Media"], ["Baja", "Baja"]] },
+                { nombre: "fecha_vencimiento", etiqueta: "Vencimiento", tipo: "date", requerido: true, valor: t.fecha_vencimiento, min: t.fecha_inicio, max: E.FECHA_MAX },
+              ],
+              validar: v => (v.titulo && v.titulo.length < 5 ? { titulo: "Mínimo 5 caracteres." } : {}),
+              guardar: v => E.Acciones.editarTarea(t.id, v),
+              exito: r => r.id + " actualizada.",
+            });
+          }
           if (idP) {
             try { E.Acciones.cambiarEstadoTarea(idP, "En proceso"); U.aviso("Tarea en proceso."); window.App.refrescar(); }
             catch (err) { U.aviso(err.message, true); }

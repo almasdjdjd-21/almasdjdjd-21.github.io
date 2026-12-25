@@ -15,7 +15,7 @@ window.Modulos.compras = {
     const cuenta = est => D.solicitudes.filter(s => s.estado === est).length;
     const emitidas = D.ordenes_compra.filter(o => o.estado === "Emitida");
     const retrasadas = emitidas.filter(o => o.fecha_prevista < corte);
-    const delPeriodo = D.ordenes_compra.filter(o => C.en(o.fecha, ini, fin));
+    const delPeriodo = D.ordenes_compra.filter(o => o.estado !== "Anulada" && C.en(o.fecha, ini, fin));
     const recibidasP = delPeriodo.filter(o => o.estado === "Recibida");
     const aTiempo = recibidasP.filter(o => o.fecha_recepcion <= o.fecha_prevista);
 
@@ -104,12 +104,12 @@ window.Modulos.compras = {
         '<div class="acciones"><button class="btn" id="csv-oc">↓ CSV</button></div></header><div id="t-oc"></div></section>';
       cont.innerHTML = html;
       const filas = () => D.ordenes_compra.slice().sort((a, b) => (a.id < b.id ? 1 : -1)).map(o => Object.assign({}, o, {
-        seguimiento: o.estado === "Emitida" ? (o.fecha_prevista < corte ? "Retrasada" : "En plazo") : (o.fecha_recepcion <= o.fecha_prevista ? "A tiempo" : "Llegó tarde"),
+        seguimiento: o.estado === "Anulada" ? "Anulada" : o.estado === "Emitida" ? (o.fecha_prevista < corte ? "Retrasada" : "En plazo") : (o.fecha_recepcion <= o.fecha_prevista ? "A tiempo" : "Llegó tarde"),
       }));
       const t = U.tabla(cont.querySelector("#t-oc"), {
         filas,
         filtros: [
-          { c: "estado", t: "Estado", opciones: [["Emitida", "Emitida"], ["Recibida", "Recibida"]] },
+          { c: "estado", t: "Estado", opciones: [["Emitida", "Emitida"], ["Recibida", "Recibida"], ["Anulada", "Anulada"]] },
           { c: "seguimiento", t: "Seguimiento", opciones: ["Retrasada", "En plazo", "A tiempo", "Llegó tarde"].map(x => [x, x]) },
           { c: "proveedor", t: "Proveedor", opciones: D.proveedores.map(p => [p.id, p.razon_social]) },
         ],
@@ -121,10 +121,24 @@ window.Modulos.compras = {
           { c: "fecha_prevista", t: "Prevista", f: "fecha" }, { c: "fecha_recepcion", t: "Recibida", f: "fecha" },
           { c: "estado", t: "Estado", f: "tag" },
           { c: "seguimiento", t: "Seguimiento", f: "tag" },
-          { c: "acc", t: "Acción", v: f => f.estado === "Emitida" ? '<button class="btn btn-chico btn-primario" data-recibir="' + f.id + '">Recibir</button>' : "" },
+          { c: "acc", t: "Acción", v: f => f.estado === "Emitida"
+            ? '<button class="btn btn-chico btn-primario" data-recibir="' + f.id + '">Recibir</button> <button class="btn btn-chico" data-anular="' + f.id + '">Anular</button>'
+            : f.estado === "Anulada" ? '<button class="btn btn-chico" data-ver="' + f.id + '">Ver motivo</button>' : "" },
         ],
         alClic: e => {
-          const id = e.target.dataset.recibir;
+          const d = e.target.dataset;
+          if (d.ver) {
+            const x = E.buscar("ordenes_compra", d.ver);
+            U.detalle("Orden " + x.id + " anulada", [["Proveedor", U.esc(U.nombreProv(x.proveedor))], ["Total", U.soles(x.total)], ["Motivo", U.esc(x.motivo_anulacion || "")]]);
+            return;
+          }
+          if (d.anular) {
+            const x = E.buscar("ordenes_compra", d.anular);
+            U.anular("Anular " + x.id, U.esc(U.nombreProv(x.proveedor)) + " · " + U.soles(x.total) + ".<br>La solicitud " + U.esc(x.solicitud) + " vuelve a «Aprobada» para que puedas emitir otra orden.",
+              motivo => E.Acciones.anularOC(x.id, motivo), r => r.id + " anulada.");
+            return;
+          }
+          const id = d.recibir;
           if (!id) return;
           const o = E.buscar("ordenes_compra", id), p = E.producto(o.producto);
           U.formulario({
@@ -149,7 +163,7 @@ window.Modulos.compras = {
 
     // Proveedores
     const filas = D.proveedores.map(p => {
-      const ocs = D.ordenes_compra.filter(o => o.proveedor === p.id);
+      const ocs = D.ordenes_compra.filter(o => o.proveedor === p.id && o.estado !== "Anulada");
       const rec = ocs.filter(o => o.estado === "Recibida");
       const tiempo = rec.filter(o => o.fecha_recepcion <= o.fecha_prevista);
       return Object.assign({}, p, {

@@ -150,6 +150,8 @@ a { color: inherit; }
 .btn-chico { padding: 3px 8px; font-size: 12px; border-width: 1.5px; }
 .btn-claro { background: transparent; color: var(--beige); border-color: var(--beige-line); width: 100%; }
 .btn-claro:hover { background: rgba(255,255,255,.08); }
+.copia { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.copia .btn-claro { padding-left: 4px; padding-right: 4px; font-size: 11.5px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- Tablas ---------- */
@@ -279,6 +281,7 @@ tfoot td { font-weight: 700; background: var(--beige-dark); }
   .lateral-pie { display: flex; gap: 10px; align-items: center; }
   .lateral-pie p { margin: 0; flex: 1; }
   .lateral-pie .btn-claro { width: auto; flex: 0 0 auto; font-size: 11.5px; }
+  .copia { display: flex; margin: 0; }
   .principal { padding: 16px 14px 24px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .barra h1 { font-size: 21px; }

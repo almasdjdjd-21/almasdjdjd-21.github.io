@@ -22,7 +22,7 @@
 
   /** Color de la etiqueta según el estado. */
   const COLORES = {
-    "Completada": "verde", "Terminada": "verde", "Recibida": "verde", "Atendida": "verde", "Archivado": "gris", "Normal": "verde", "Cumple": "verde",
+    "Completada": "verde", "Terminada": "verde", "Recibida": "verde", "Atendida": "verde", "Archivado": "gris", "Anulada": "gris", "Anulado": "gris", "Normal": "verde", "Cumple": "verde",
     "En proceso": "azul", "Emitida": "azul", "Aprobada": "azul", "Registrado": "azul", "Cerca del mínimo": "amarillo",
     "Pendiente": "amarillo", "Programada": "amarillo", "En revisión": "rosa", "Bajo mínimo": "rojo",
     "Rechazada": "rojo", "Vencida": "rojo", "Retrasada": "rojo", "Agotado": "rojo", "No cumple": "rojo",
@@ -188,6 +188,17 @@
     abrirModal(titulo, '<dl class="detalle">' + pares.map(p => "<dt>" + esc(p[0]) + "</dt><dd>" + p[1] + "</dd>").join("") + "</dl>" + (extra || ""));
   }
 
+  /** Anular un registro: pide el motivo, que queda guardado en el registro y en la bitácora. */
+  function anular(titulo, intro, accion, exito) {
+    formulario({
+      titulo, boton: "Anular", intro: intro + "<br>El registro no se borra: queda marcado como anulado, con el motivo.",
+      campos: [{ nombre: "motivo", etiqueta: "Motivo de la anulación", tipo: "textarea", requerido: true, ancho: true, placeholder: "Ej.: se registró dos veces" }],
+      validar: v => (v.motivo && v.motivo.trim().length < 5 ? { motivo: "Mínimo 5 caracteres." } : {}),
+      guardar: v => accion(v.motivo),
+      exito,
+    });
+  }
+
   /** Confirmación simple. */
   function confirmar(titulo, texto, alAceptar, boton) {
     const cuerpo = abrirModal(titulo, '<p style="margin:0 0 16px;line-height:1.55">' + texto + '</p><div class="form-pie">' +
@@ -346,7 +357,7 @@
 
   window.UI = {
     esc, soles, num, pct, fecha, tag, avance, kpi, aviso,
-    abrirModal, cerrarModal, formulario, detalle, confirmar, tabla, barras, csv, pestanas,
+    abrirModal, cerrarModal, formulario, detalle, confirmar, anular, tabla, barras, csv, pestanas,
     opcTrabajadores, nombreTrab, nombreProd, nombreProv, nombreCat,
   };
 })();

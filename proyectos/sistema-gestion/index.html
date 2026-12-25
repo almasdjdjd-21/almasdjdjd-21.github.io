@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=2">
 </head>
 <body>
   <!-- Aviso fijo: el sistema es una demostración con datos simulados -->
@@ -39,6 +39,11 @@
 
       <div class="lateral-pie">
         <p>Los cambios se guardan <b>solo en este navegador</b> (localStorage). No es una base de datos compartida.</p>
+        <div class="copia">
+          <button type="button" class="btn btn-claro" id="btn-exportar" title="Descarga un archivo con todos tus cambios">↓ Guardar copia</button>
+          <button type="button" class="btn btn-claro" id="btn-importar" title="Carga un archivo de copia guardado antes">↑ Cargar copia</button>
+          <input type="file" id="archivo-copia" accept=".json,application/json" hidden>
+        </div>
         <button type="button" class="btn btn-claro" id="btn-restablecer">Restablecer datos de ejemplo</button>
       </div>
     </aside>
@@ -83,18 +88,18 @@
   <div class="aviso-toast" id="toast" role="status" hidden></div>
 
   <!-- Scripts clásicos (sin módulos ES) para que funcione abriendo el archivo directamente -->
-  <script src="js/datos.js"></script>
-  <script src="js/calculos.js"></script>
-  <script src="js/estado.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/modulos/panel.js"></script>
-  <script src="js/modulos/administracion.js"></script>
-  <script src="js/modulos/finanzas.js"></script>
-  <script src="js/modulos/compras.js"></script>
-  <script src="js/modulos/almacen.js"></script>
-  <script src="js/modulos/operaciones.js"></script>
-  <script src="js/modulos/indicadores.js"></script>
-  <script src="js/modulos/reportes.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/datos.js?v=2"></script>
+  <script src="js/calculos.js?v=2"></script>
+  <script src="js/estado.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/modulos/panel.js?v=2"></script>
+  <script src="js/modulos/administracion.js?v=2"></script>
+  <script src="js/modulos/finanzas.js?v=2"></script>
+  <script src="js/modulos/compras.js?v=2"></script>
+  <script src="js/modulos/almacen.js?v=2"></script>
+  <script src="js/modulos/operaciones.js?v=2"></script>
+  <script src="js/modulos/indicadores.js?v=2"></script>
+  <script src="js/modulos/reportes.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ window.Modulos.panel = {
     const k = C.kpis(D, ini, fin);
     const a = C.alCorte(D, corte);
     const ex = C.existencias(D, corte);
-    const sinDoc = D.movimientos.filter(m => !m.documento && C.en(m.fecha, ini, fin)).length;
+    const sinDoc = C.movs(D).filter(m => !m.documento && C.en(m.fecha, ini, fin)).length;
 
     const kpis =
       U.kpi("Ingresos", U.soles(k.ingresos), ctx.nombre) +

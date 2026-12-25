@@ -145,6 +145,72 @@
       return (!c.ok && c.items.length === 1) || "Se esperaba 1 movimiento sin comprobante";
     });
 
+    // --- Corregir, anular y copia de seguridad ---
+    prueba("Anular un gasto devuelve el resultado a su valor anterior", () => {
+      const r0 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado;
+      const m = A.nuevoMovimiento({ tipo: "Gasto", categoria: "C09", fecha: "2026-03-20", monto: 400, descripcion: "Gasto duplicado", documento: "B001-90" });
+      A.anularMovimiento(m.id, "Se registró dos veces");
+      const r1 = C.kpis(E.D, "2026-03-01", "2026-03-31").resultado;
+      return (Math.abs(r0 - r1) < 0.005 && E.buscar("movimientos", m.id).anulado === true) || "Resultado esperado " + r0 + ", obtenido " + r1;
+    });
+
+    prueba("Anular el gasto de una compra recibida se rechaza", () => {
+      const m = E.D.movimientos.find(x => /OC-\d+/.test(x.descripcion));
+      return debeFallar(() => A.anularMovimiento(m.id, "Prueba de anulación"));
+    });
+
+    prueba("Anular sin motivo se rechaza", () => {
+      const m = E.D.movimientos.find(x => !/OC-\d+/.test(x.descripcion));
+      return debeFallar(() => A.anularMovimiento(m.id, "no"));
+    });
+
+    prueba("Anular una OC emitida libera la solicitud y permite otra OC", () => {
+      const o = E.D.ordenes_compra.find(x => x.estado === "Emitida");
+      const p0 = C.alCorte(E.D, "2026-03-31").oc_pendientes;
+      A.anularOC(o.id, "Proveedor sin stock");
+      const s = E.buscar("solicitudes", o.solicitud);
+      const p1 = C.alCorte(E.D, "2026-03-31").oc_pendientes;
+      const o2 = A.generarOC({ solicitud: s.id, proveedor: "PR01", fecha: "2026-03-31", fecha_prevista: "2026-04-05", precio_unit: E.producto(o.producto).costo_unit });
+      return (E.buscar("ordenes_compra", o.id).estado === "Anulada" && p1 === p0 - 1 && o2.estado === "Emitida") || "La anulación no funcionó como se esperaba";
+    });
+
+    prueba("Anular una OC ya recibida se rechaza", () => {
+      const o = E.D.ordenes_compra.find(x => x.estado === "Recibida");
+      return debeFallar(() => A.anularOC(o.id, "Prueba de anulación"));
+    });
+
+    prueba("Anular una orden de producción no mueve el almacén y deja de contar como retrasada", () => {
+      const o = E.D.produccion.find(x => x.estado !== "Terminada" && x.fecha_programada < "2026-03-31");
+      const r0 = C.alCorte(E.D, "2026-03-31").ordenes_retrasadas, ma0 = E.D.movimientos_almacen.length;
+      A.anularOrdenProduccion(o.id, "Pedido cancelado por el cliente");
+      const r1 = C.alCorte(E.D, "2026-03-31").ordenes_retrasadas;
+      return (r1 === r0 - 1 && E.D.movimientos_almacen.length === ma0) || "Retrasadas " + r0 + " → " + r1;
+    });
+
+    prueba("Editar una tarea cambia sus datos; una completada no se edita", () => {
+      const t = E.D.tareas.find(x => x.estado !== "Completada");
+      A.editarTarea(t.id, { titulo: t.titulo, responsable: t.responsable, prioridad: "Alta", fecha_vencimiento: "2026-04-30" });
+      const ok = E.buscar("tareas", t.id).fecha_vencimiento === "2026-04-30" && E.buscar("tareas", t.id).prioridad === "Alta";
+      const c = E.D.tareas.find(x => x.estado === "Completada");
+      const r = debeFallar(() => A.editarTarea(c.id, { titulo: c.titulo, responsable: c.responsable, prioridad: "Alta", fecha_vencimiento: "2026-04-30" }));
+      return (ok && r === true) || "Edición: " + ok + " · completada: " + r;
+    });
+
+    prueba("Guardar copia y cargarla recupera los cambios", () => {
+      const m = A.nuevoMovimiento({ tipo: "Gasto", categoria: "C09", fecha: "2026-03-20", monto: 123.45, descripcion: "Gasto para la copia", documento: "B001-91" });
+      const copia = E.exportar();
+      E.restablecer();
+      const sinCambio = !E.buscar("movimientos", m.id);
+      E.importar(copia);
+      return (sinCambio && E.buscar("movimientos", m.id) && E.buscar("movimientos", m.id).monto === 123.45) || "La copia no recuperó el movimiento";
+    });
+
+    prueba("Un archivo que no es copia se rechaza sin cambiar nada", () => {
+      const r1 = debeFallar(() => E.importar("esto no es json"));
+      const r2 = debeFallar(() => E.importar(JSON.stringify({ sistema: "otro", version: 1, datos: {} })));
+      return (r1 === true && r2 === true) || r1 + " · " + r2;
+    });
+
     const ul = document.getElementById("pruebas");
     let fallas = 0;
     for (const [n, ok, det] of pruebas) {

@@ -51,6 +51,27 @@
         "Se borrarán los cambios que hiciste en este navegador y se cargarán otra vez los datos simulados originales. ¿Continuar?",
         () => { window.Estado.restablecer(); return "Datos de ejemplo restablecidos."; }, "Sí, restablecer");
     });
+    // Copia de seguridad en un archivo .json (para no perder los cambios o pasarlos a otra computadora)
+    document.getElementById("btn-exportar").addEventListener("click", () => {
+      const blob = new Blob([window.Estado.exportar()], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "copia_sistema_gestion_" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      window.UI.aviso("Copia descargada. Guárdala para cargarla después.");
+    });
+    const archivo = document.getElementById("archivo-copia");
+    document.getElementById("btn-importar").addEventListener("click", () => { archivo.value = ""; archivo.click(); });
+    archivo.addEventListener("change", () => {
+      const f = archivo.files[0];
+      if (!f) return;
+      const lector = new FileReader();
+      lector.onload = () => window.UI.confirmar("Cargar copia",
+        "Los datos actuales de este navegador se reemplazarán por los del archivo «" + window.UI.esc(f.name) + "». ¿Continuar?",
+        () => { window.Estado.importar(String(lector.result)); return "Copia cargada."; }, "Sí, cargar");
+      lector.readAsText(f);
+    });
     if (!window.Estado.persistente) {
       window.UI.aviso("Este navegador no permite guardar datos: los cambios se perderán al cerrar la página.", true);
     }

@@ -76,12 +76,15 @@
     return n;
   }
 
+  /** Movimientos financieros vigentes: los anulados no cuentan en ningún cálculo. */
+  function movs(D) { return D.movimientos.filter(m => !m.anulado); }
+
   /** Indicadores de un periodo. Devuelve los mismos campos que kpis_esperados.json. */
   function kpis(D, ini, fin) {
     const P = indiceProductos(D);
     const nmes = mesesEnPeriodo(ini, fin);
-    const ing = sumar(D.movimientos.filter(x => x.tipo === "Ingreso" && en(x.fecha, ini, fin)), x => x.monto);
-    const gas = sumar(D.movimientos.filter(x => x.tipo === "Gasto" && en(x.fecha, ini, fin)), x => x.monto);
+    const ing = sumar(movs(D).filter(x => x.tipo === "Ingreso" && en(x.fecha, ini, fin)), x => x.monto);
+    const gas = sumar(movs(D).filter(x => x.tipo === "Gasto" && en(x.fecha, ini, fin)), x => x.monto);
     const pres = sumar(D.categorias.filter(c => c.tipo === "Gasto"), c => c.presupuesto_mensual) * nmes;
 
     // Cumplimiento: tareas que vencen en el periodo y se cerraron a tiempo
@@ -130,7 +133,7 @@
       oc_pendientes: D.ordenes_compra.filter(o => o.estado === "Emitida").length,
       oc_retrasadas: D.ordenes_compra.filter(o => o.estado === "Emitida" && o.fecha_prevista < corte).length,
       solicitudes_pendientes: D.solicitudes.filter(s => s.estado === "Pendiente").length,
-      ordenes_retrasadas: D.produccion.filter(o => o.estado !== "Terminada" && o.fecha_programada < corte).length,
+      ordenes_retrasadas: D.produccion.filter(o => o.estado !== "Terminada" && o.estado !== "Anulada" && o.fecha_programada < corte).length,
     };
   }
 
@@ -138,7 +141,7 @@
   function presupuestoPorCategoria(D, ini, fin) {
     const nmes = mesesEnPeriodo(ini, fin);
     return D.categorias.map(c => {
-      const real = sumar(D.movimientos.filter(m => m.categoria === c.id && en(m.fecha, ini, fin)), m => m.monto);
+      const real = sumar(movs(D).filter(m => m.categoria === c.id && en(m.fecha, ini, fin)), m => m.monto);
       const pres = c.presupuesto_mensual * nmes;
       return {
         id: c.id, nombre: c.nombre, tipo: c.tipo,
@@ -153,8 +156,8 @@
   function resumenMensual(D) {
     return ["2026-01", "2026-02", "2026-03"].map(k => {
       const [ini, fin] = PERIODOS[k];
-      const ing = sumar(D.movimientos.filter(m => m.tipo === "Ingreso" && en(m.fecha, ini, fin)), m => m.monto);
-      const gas = sumar(D.movimientos.filter(m => m.tipo === "Gasto" && en(m.fecha, ini, fin)), m => m.monto);
+      const ing = sumar(movs(D).filter(m => m.tipo === "Ingreso" && en(m.fecha, ini, fin)), m => m.monto);
+      const gas = sumar(movs(D).filter(m => m.tipo === "Gasto" && en(m.fecha, ini, fin)), m => m.monto);
       return {
         periodo: k, nombre: NOMBRE_PERIODO[k],
         ingresos: redondear(ing, 2), gastos: redondear(gas, 2), resultado: redondear(ing - gas, 2),
@@ -202,10 +205,10 @@
 
   /** Controles de preparación del cierre del periodo. */
   function controlesCierre(D, ini, fin) {
-    const sinDoc = D.movimientos.filter(m => en(m.fecha, ini, fin) && !m.documento);
+    const sinDoc = movs(D).filter(m => en(m.fecha, ini, fin) && !m.documento);
     // El gasto de una compra lleva el número de la OC en su descripción ("... · OC-0001")
     const ocSinGasto = D.ordenes_compra.filter(o => o.estado === "Recibida" && en(o.fecha_recepcion, ini, fin) &&
-      !D.movimientos.some(m => m.tipo === "Gasto" && m.descripcion.indexOf(o.id) >= 0));
+      !movs(D).some(m => m.tipo === "Gasto" && m.descripcion.indexOf(o.id) >= 0));
     const docsRevision = D.documentos.filter(d => en(d.fecha, ini, fin) && d.estado === "En revisión");
     const tareasFin = D.tareas.filter(t => t.area === "Finanzas" && en(t.fecha_vencimiento, ini, fin) && t.estado !== "Completada");
     const ocAbiertas = D.ordenes_compra.filter(o => o.estado === "Emitida" && o.fecha <= fin);
@@ -220,7 +223,7 @@
     ];
   }
 
-  window.Calc = {
+  window.Calc = { movs,
     FECHA_CORTE, PERIODOS, NOMBRE_PERIODO,
     redondear, en, sumar, diaAnterior, stockA, valorPT, mesesEnPeriodo,
     kpis, alCorte, presupuestoPorCategoria, resumenMensual, existencias, kardex,

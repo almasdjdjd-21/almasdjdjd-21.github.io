@@ -35,7 +35,7 @@ window.Modulos.reportes = {
         titulo: "Reporte financiero", resumen: [
           ["Ingresos", U.soles(k.ingresos)], ["Gastos", U.soles(k.gastos)], ["Resultado", U.soles(k.resultado)],
           ["Ejecución del presupuesto de gastos", U.pct(k.ejecucion_presupuesto)],
-          ["Movimientos sin comprobante", D.movimientos.filter(m => C.en(m.fecha, ini, fin) && !m.documento).length]],
+          ["Movimientos sin comprobante", C.movs(D).filter(m => C.en(m.fecha, ini, fin) && !m.documento).length]],
         cols: [{ c: "nombre", t: "Categoría" }, { c: "tipo", t: "Tipo", f: "tag" }, { c: "presupuesto", t: "Presupuesto", f: "soles" }, { c: "real", t: "Real", f: "soles" }, { c: "diferencia", t: "Diferencia", f: "soles" }, { c: "ejecucion", t: "Ejecución", f: "pct" }],
         filas, csv: ["Categoría", "Tipo", "Presupuesto", "Real", "Diferencia", "Ejecución %"], fila: f => [f.nombre, f.tipo, f.presupuesto, f.real, f.diferencia, f.ejecucion],
       };

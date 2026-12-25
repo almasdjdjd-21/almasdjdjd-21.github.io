@@ -15,7 +15,7 @@ window.Modulos.finanzas = {
 
     let html = '<div class="kpis">' +
       U.kpi("Ingresos", U.soles(k.ingresos), ctx.nombre) +
-      U.kpi("Gastos", U.soles(k.gastos), D.movimientos.filter(m => m.tipo === "Gasto" && C.en(m.fecha, ini, fin)).length + " movimientos") +
+      U.kpi("Gastos", U.soles(k.gastos), C.movs(D).filter(m => m.tipo === "Gasto" && C.en(m.fecha, ini, fin)).length + " movimientos") +
       U.kpi("Resultado", U.soles(k.resultado), "Ingresos − gastos", k.resultado >= 0 ? "bien" : "mal") +
       U.kpi("Ejecución del presupuesto", U.pct(k.ejecucion_presupuesto), "Gastos / " + U.soles(k.presupuesto_gastos), k.ejecucion_presupuesto <= 100 ? "bien" : "mal") +
       "</div>" + tabs.html;
@@ -24,28 +24,46 @@ window.Modulos.finanzas = {
       html += '<section class="bloque"><header><div><h2>Ingresos y gastos · ' + U.esc(ctx.nombre) + '</h2><p class="sub">Cada movimiento con su categoría y comprobante.</p></div>' +
         '<div class="acciones"><button class="btn" id="csv-mov">↓ CSV</button><button class="btn btn-primario" id="nuevo-mov">+ Nuevo movimiento</button></div></header><div id="t-mov"></div></section>';
       cont.innerHTML = html;
-      const filas = () => D.movimientos.filter(m => C.en(m.fecha, ini, fin)).slice().sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.id < b.id ? 1 : -1));
+      const filas = () => D.movimientos.filter(m => C.en(m.fecha, ini, fin)).map(m => Object.assign({}, m, { vigencia: m.anulado ? "Anulado" : "Vigente" })).sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.id < b.id ? 1 : -1));
       const t = U.tabla(cont.querySelector("#t-mov"), {
         filas,
         filtros: [
           { c: "tipo", t: "Tipo", opciones: [["Ingreso", "Ingreso"], ["Gasto", "Gasto"]] },
           { c: "categoria", t: "Categoría", opciones: D.categorias.map(c => [c.id, c.nombre]) },
+          { c: "vigencia", t: "Estado", opciones: [["Vigente", "Vigentes"], ["Anulado", "Anulados"]] },
         ],
         cols: [
           { c: "id", t: "Código" }, { c: "fecha", t: "Fecha", f: "fecha" }, { c: "tipo", t: "Tipo", f: "tag" },
           { c: "categoria", t: "Categoría", v: f => U.esc(U.nombreCat(f.categoria)), texto: f => U.nombreCat(f.categoria) },
           { c: "descripcion", t: "Descripción", f: "txt" },
           { c: "documento", t: "Comprobante", v: f => f.documento ? U.esc(f.documento) : U.tag("Pendiente") },
-          { c: "monto", t: "Monto", f: "soles", v: f => U.soles(f.tipo === "Gasto" ? -f.monto : f.monto) },
+          { c: "monto", t: "Monto", f: "soles", v: f => f.anulado
+            ? '<s title="Anulado: no cuenta">' + U.soles(f.tipo === "Gasto" ? -f.monto : f.monto) + "</s>"
+            : U.soles(f.tipo === "Gasto" ? -f.monto : f.monto) },
+          { c: "acc", t: "Acción", v: f => f.anulado
+            ? U.tag("Anulado") + '<br><button class="btn btn-chico" data-ver="' + f.id + '">Ver motivo</button>'
+            : /OC-\d+/.test(f.descripcion) ? "" : '<button class="btn btn-chico" data-anular="' + f.id + '">Anular</button>' },
         ],
         total: filas => {
-          const s = filas.reduce((a, m) => a + (m.tipo === "Ingreso" ? m.monto : -m.monto), 0);
-          return '<tr><td colspan="6">Neto de lo mostrado (ingresos − gastos)</td><td class="num">' + U.soles(C.redondear(s, 2)) + "</td></tr>";
+          const s = filas.filter(m => !m.anulado).reduce((a, m) => a + (m.tipo === "Ingreso" ? m.monto : -m.monto), 0);
+          return '<tr><td colspan="6">Neto de lo mostrado (ingresos − gastos, sin anulados)</td><td class="num">' + U.soles(C.redondear(s, 2)) + "</td><td></td></tr>";
+        },
+        alClic: e => {
+          const d = e.target.dataset;
+          if (d.ver) {
+            const m = E.buscar("movimientos", d.ver);
+            U.detalle("Movimiento " + m.id + " anulado", [["Descripción", U.esc(m.descripcion)], ["Monto", U.soles(m.monto)], ["Motivo", U.esc(m.motivo_anulacion || "")]]);
+          }
+          if (d.anular) {
+            const m = E.buscar("movimientos", d.anular);
+            U.anular("Anular " + m.id, U.esc(m.tipo) + " de " + U.soles(m.monto) + " · " + U.esc(m.descripcion) + ".<br>Dejará de contar en los indicadores, el presupuesto y el cierre.",
+              motivo => E.Acciones.anularMovimiento(m.id, motivo), r => r.id + " anulado.");
+          }
         },
       });
       cont.querySelector("#csv-mov").addEventListener("click", () => U.csv("movimientos_" + ctx.periodo + ".csv",
-        ["Código", "Fecha", "Tipo", "Categoría", "Descripción", "Comprobante", "Monto"],
-        t.filtradas().map(m => [m.id, m.fecha, m.tipo, U.nombreCat(m.categoria), m.descripcion, m.documento, m.monto])));
+        ["Código", "Fecha", "Tipo", "Categoría", "Descripción", "Comprobante", "Monto", "Estado", "Motivo de anulación"],
+        t.filtradas().map(m => [m.id, m.fecha, m.tipo, U.nombreCat(m.categoria), m.descripcion, m.documento, m.monto, m.vigencia, m.motivo_anulacion || ""])));
       cont.querySelector("#nuevo-mov").addEventListener("click", () => U.formulario({
         titulo: "Nuevo movimiento", boton: "Registrar",
         intro: "Las compras de materia prima se registran solas al recibir una orden de compra (módulo Compras).",
@@ -104,7 +122,7 @@ window.Modulos.finanzas = {
         const fila = { nombre: c.nombre, tipo: c.tipo };
         meses.forEach(m => {
           const [a, b] = C.PERIODOS[m.periodo];
-          fila[m.periodo] = C.redondear(C.sumar(D.movimientos.filter(x => x.categoria === c.id && C.en(x.fecha, a, b)), x => x.monto), 2);
+          fila[m.periodo] = C.redondear(C.sumar(C.movs(D).filter(x => x.categoria === c.id && C.en(x.fecha, a, b)), x => x.monto), 2);
         });
         fila.total = C.redondear(meses.reduce((s, m) => s + fila[m.periodo], 0), 2);
         return fila;
