@@ -1040,3 +1040,6 @@ h2 { line-height: 1.02; }
 small { font-size: var(--letra-5); }
 /* Herramientas y proyectos: textos justificados (en celular, a la izquierda) */
 @media (min-width: 601px) { .tool p, .tool .tool-uso, .caso p, .tile-q, .panel .fuente { text-align: justify; hyphens: manual; } }
+/* Portada más baja: el verde termina poco después de la tarjeta */
+@media (min-width: 1001px) { .hero { min-height: 0; padding-top: 112px; padding-bottom: 52px; } .hero .libro { margin-bottom: 0; } }
+@media (max-width: 1000px) { .hero { min-height: 0; } }
