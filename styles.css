@@ -1038,3 +1038,5 @@ h1 { font-size: var(--letra-1); line-height: .98; }
 h2 { line-height: 1.02; }
 .fx-text { font-size: var(--letra-4); }
 small { font-size: var(--letra-5); }
+/* Herramientas: textos justificados (en celular, a la izquierda) */
+@media (min-width: 601px) { .tool p, .tool .tool-uso { text-align: justify; hyphens: manual; } }
