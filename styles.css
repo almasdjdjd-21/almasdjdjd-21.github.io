@@ -457,6 +457,9 @@ html:has(.modal[open]) { overflow: hidden; }
   .about-list div { grid-template-columns: 1fr; gap: 2px; }
 }
 .cv-btn { grid-column: 1 / -1; justify-self: center; }
+/* Menos espacio vacío entre el botón del CV y Proyectos */
+#sobre-mi { padding-bottom: clamp(24px, 3vw, 40px); }
+#proyectos { padding-top: clamp(24px, 3vw, 40px); }
 
 /* ---------- Contacto ---------- */
 .contact {
