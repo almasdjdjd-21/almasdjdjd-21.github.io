@@ -176,7 +176,7 @@ h1 { font-weight: 700; letter-spacing: 0; line-height: 1.06; font-size: clamp(2.
 /* ---------- Secciones ---------- */
 .section { padding: clamp(60px, 7vw, 96px) 0; }
 .section-white { background: var(--white); }
-.section-head { max-width: 1000px; margin-bottom: clamp(28px, 3vw, 40px); }
+.section-head { max-width: none; margin-bottom: clamp(28px, 3vw, 40px); }
 .eyebrow {
   display: inline-block;
   font-size: .85rem;
@@ -950,7 +950,7 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 
 /* ---------- MARTSA 2.0: portada, experiencia, proyectos, competencias, método ---------- */
 .hero-tag { margin-bottom: 4px; }
-.section-sub { margin-top: 12px; max-width: 46em; color: var(--muted); }
+.section-sub { margin-top: 12px; max-width: none; color: var(--muted); }
 
 /* Experiencia laboral: tarjeta ancha debajo de la foto y la presentación */
 .exp {
@@ -967,7 +967,7 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .exp-etapas li { display: grid; gap: 2px; padding: 12px 14px; border: var(--linea); border-radius: 10px; background: var(--white); }
 .exp-etapas span { font-size: .88rem; color: var(--muted); }
 .exp-tareas ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; list-style: none; padding: 0; }
-.exp-tareas li { position: relative; padding-left: 22px; font-size: .95rem; line-height: 1.45; }
+.exp-tareas li { text-align: justify; hyphens: manual; position: relative; padding-left: 22px; font-size: .95rem; line-height: 1.45; }
 .exp-tareas li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--charcoal); }
 @media (max-width: 860px) {
   .exp { grid-template-columns: 1fr; }
@@ -1023,7 +1023,7 @@ h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
 
 /* En celular el texto justificado deja huecos grandes entre palabras: se alinea a la izquierda */
 @media (max-width: 600px) {
-  .hero-lead, .step p, .about-copy > p:not(.eyebrow) { text-align: left; }
+  .hero-lead, .step p, .exp-tareas li, .about-copy > p:not(.eyebrow) { text-align: left; }
 }
 
 /* ---------- Letra condensada en títulos y botones ---------- */
