@@ -241,6 +241,10 @@ if (tl) {
   [1990, 2000, 2010, 2020].forEach((a) => {
     el("text", { class: "tl-eje", x: x(a), y: 212 }).textContent = a;
   });
+  // Los años del eje se ven siempre del mismo tamaño, aunque el gráfico se encoja
+  const ajustarEje = () => svg.clientWidth && svg.style.setProperty("--escala", svg.viewBox.baseVal.width / svg.clientWidth);
+  ajustarEje();
+  new ResizeObserver(ajustarEje).observe(svg);
   const lectura = tl.querySelector(".tl-lectura");
   const puntos = eventos.map(([anio, titulo, nota], i) => {
     const h = horas[anio];
