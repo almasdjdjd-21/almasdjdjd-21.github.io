@@ -1047,3 +1047,7 @@ small { font-size: var(--letra-5); }
 /* Portada más baja: el verde termina poco después de la tarjeta */
 @media (min-width: 1001px) { .hero { min-height: 0; padding-top: 112px; padding-bottom: 52px; } .hero .libro { margin-bottom: 0; } }
 @media (max-width: 1000px) { .hero { min-height: 0; } }
+/* Nada puede ser más ancho que la pantalla: evita que la página se corra a un lado en celular */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+@media (max-width: 1000px) { .tile, .tile-inner, .tile-inner > * { min-width: 0; max-width: 100%; } .tile-top { flex-wrap: wrap; gap: 8px; } }
