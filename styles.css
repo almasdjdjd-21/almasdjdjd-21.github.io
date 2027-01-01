@@ -1045,3 +1045,35 @@ small { font-size: var(--letra-5); }
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
 @media (max-width: 1000px) { .tile, .tile-inner, .tile-inner > * { min-width: 0; max-width: 100%; } .tile-top { flex-wrap: wrap; gap: 8px; } }
+/* ---------- Tablet: mismo diseño que en laptop, con medidas más compactas ---------- */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; padding: 96px 16px 40px; }
+  .hero-content { text-align: left; align-items: flex-start; justify-self: start; gap: 18px; padding-bottom: 0; }
+  .hero h1 { line-height: 1.02; }
+  .hero-lead { text-align: left; }
+  .hero .libro { margin: 0; align-self: center; justify-self: end; }
+  .lf { grid-template-columns: minmax(0, 1fr) 4.8rem 4.8rem; gap: 6px; padding: 9px 12px; }
+
+  .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px 28px; }
+  .about-photo { max-width: none; }
+  .about-copy { gap: 12px; }
+  .about-copy > p:not(.eyebrow) { text-align: left; }
+  .about-list div { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 10px 0; }
+  .exp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .exp-empresa { border-right: var(--linea); border-bottom: 0; }
+  .exp-tareas li { text-align: left; }
+
+  .tools { grid-template-columns: repeat(3, 1fr); }
+  .tool p, .tool .tool-uso, .caso p, .tile-q, .panel .fuente, .step p { text-align: left; }
+
+  .tile-wide .tile-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .tile-inversa .tl-texto { order: 2; }
+  .kpis { grid-template-columns: 1fr; gap: 8px; }
+  .kpis div { flex-direction: row; align-items: baseline; gap: 10px; }
+
+  .steps, .steps-7 { grid-template-columns: repeat(4, 1fr); }
+  .fuentes li { grid-template-columns: 36px 70px minmax(0, 1fr) 120px 84px auto; gap: 12px; padding: 10px 0; }
+  .fuentes li b, .fuentes li a, .fuentes li span:nth-of-type(n+2) { grid-column: auto; }
+  .contact-links { grid-template-columns: auto repeat(3, minmax(0, 1fr)); }
+  .contact-item { padding: 16px; }
+}
