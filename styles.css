@@ -466,9 +466,9 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .cv-btn { grid-column: 1 / -1; justify-self: center; }
 /* Menos espacio vacío entre el botón del CV y Proyectos */
-#sobre-mi { padding-top: clamp(30px, 3.5vw, 48px); padding-bottom: clamp(18px, 2vw, 28px); }
-#proyectos { padding-top: clamp(18px, 2vw, 28px); padding-bottom: clamp(32px, 3.6vw, 50px); }
-/* Menos espacio alrededor de la cinta negra y entre Método y Competencias */
+#sobre-mi { padding-top: clamp(30px, 3.5vw, 48px); padding-bottom: clamp(32px, 3.6vw, 50px); }
+#proyectos { padding-top: clamp(32px, 3.6vw, 50px); padding-bottom: clamp(32px, 3.6vw, 50px); }
+/* Menos espacio alrededor de la cinta negra y entre secciones */
 #metodo { padding-block: clamp(32px, 3.6vw, 50px); }
 #competencias { padding-block: clamp(32px, 3.6vw, 50px); }
 #contacto { padding-top: clamp(36px, 4.2vw, 56px); padding-bottom: clamp(24px, 3vw, 40px); }
