@@ -992,17 +992,17 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
 .tile-descarga { order: 3; flex-basis: 100%; align-self: center; font-size: var(--letra-5); font-weight: 600; color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
 .tile-descarga:hover { text-decoration-thickness: 2px; }
 
-/* Competencias en 4 grupos, sin repetir; lo que está en desarrollo va en una sola franja */
+/* Competencias en 4 grupos, sin repetir */
 .comps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .comp { display: flex; flex-direction: column; padding: 22px; border: var(--linea); border-radius: 16px; background: var(--beige); box-shadow: 4px 4px 0 var(--charcoal); }
 .comp h3 { margin-bottom: 12px; padding-bottom: 10px; border-bottom: var(--linea); }
 .comp ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .comp-ev li { font-size: var(--letra-5); }
-.comp-extra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 20px; padding: 14px 22px; border: 2px dashed var(--charcoal); border-radius: 16px; font-size: var(--letra-5); }
-.comp-extra b { margin-right: 10px; }
+.tools-mas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 16px 26px; border-top: var(--linea); font-size: var(--letra-5); }
+.tools-mas b { margin-right: 10px; }
 .tools-tit { margin: clamp(36px, 4vw, 52px) 0 18px; font-size: var(--letra-3); }
 @media (max-width: 1000px) { .comps { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .comps { grid-template-columns: 1fr; } .comp-extra b { display: block; } }
+@media (max-width: 560px) { .comps { grid-template-columns: 1fr; } .tools-mas b { display: block; } }
 
 /* Método en 7 pasos */
 .steps-7 { grid-template-columns: repeat(4, 1fr); }
