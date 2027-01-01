@@ -4,3 +4,6 @@ NOTAS_DEL_SITIO.txt
 .claude/
 Thumbs.db
 desktop.ini
+
+# Los Excel con datos son privados: no se publican
+descargas/*.xlsx
