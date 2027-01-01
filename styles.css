@@ -22,6 +22,11 @@
   --letra-5: .9rem;                                /* tablas, etiquetas y notas */
   --font: "Instrument Sans", "Arial Narrow", Arial, sans-serif;
   --linea: 2px solid var(--charcoal);
+  /* Espacios de toda la página: se ajustan solos al ancho de la pantalla. Para apretar o soltar el diseño, cambiar solo estos */
+  --esp-seccion: clamp(26px, 3vw, 42px);   /* arriba y abajo de cada sección */
+  --esp-cabeza: clamp(16px, 1.8vw, 24px);  /* entre el título de la sección y su contenido */
+  --esp-tarjeta: clamp(16px, 1.5vw, 20px); /* borde interior de las tarjetas */
+  --esp-grupo: clamp(10px, 1.1vw, 16px);   /* entre tarjetas */
   --sombra: 5px 5px 0 var(--charcoal);
 }
 
@@ -175,14 +180,12 @@ h1 { font-weight: 700; letter-spacing: 0; line-height: 1.06; font-size: var(--le
   .hero-lead { max-width: 28em; }
   .hero-personajes { width: 100%; max-width: 680px; margin-top: 0; }
   .hero-cta { justify-content: flex-start; }
-  /* la descripción de cada herramienta ocupa lo mismo, así "En mis proyectos" queda alineado */
-  .tool p:not(.tool-uso) { min-height: 4.5em; }
 }
 
 /* ---------- Secciones ---------- */
-.section { padding: clamp(60px, 7vw, 96px) 0; }
+.section { padding-block: var(--esp-seccion); }
 .section-white { background: var(--white); }
-.section-head { max-width: none; margin-bottom: clamp(28px, 3vw, 40px); }
+.section-head { max-width: none; margin-bottom: var(--esp-cabeza); }
 .eyebrow {
   display: inline-block;
   font-size: var(--letra-5);
@@ -201,7 +204,7 @@ h2 {
 h3 { font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: var(--letra-3); }
 
 /* ---------- Tarjetas de proyecto ---------- */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-grupo); }
 .tile { position: relative; }
 .tile-red { --tile: var(--red); }
 .tile-pink { --tile: var(--pink); }
@@ -209,7 +212,7 @@ h3 { font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: var(--le
 .tile-yellow { --tile: var(--yellow); }
 /* Tarjetas anchas: texto a la izquierda, gráfico interactivo a la derecha */
 .tile-wide { grid-column: 1 / -1; }
-.tile-wide .tile-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: stretch; }
+.tile-wide .tile-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: calc(var(--esp-tarjeta) + 6px); align-items: stretch; }
 .tl-texto { display: flex; flex-direction: column; gap: 12px; }
 .tl-lectura { display: flex; align-items: center; gap: 14px; min-height: 58px; }
 .tl-anio { font-weight: 700; min-width: 2.3em; font-size: var(--letra-2); line-height: 1; letter-spacing: 0; font-variant-numeric: normal; }
@@ -242,7 +245,7 @@ h3 { font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: var(--le
   box-shadow: var(--sombra);
   transition: transform .9s var(--bounce);
 }
-.tile-inner { position: relative; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 32px; }
+.tile-inner { position: relative; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: calc(var(--esp-tarjeta) + 4px); }
 .tile-top { display: flex; justify-content: space-between; align-items: center; margin: 0; }
 .tile-area { font-size: var(--letra-5); }
 .tile-q { font-size: var(--letra-4); line-height: 1.5; }
@@ -391,15 +394,15 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 
 /* ---------- Método ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-grupo); }
 .step {
-  display: flex; flex-direction: column; gap: 12px; padding: 22px;
+  display: flex; flex-direction: column; gap: 10px; padding: var(--esp-tarjeta);
   border: var(--linea); border-radius: 16px; background: var(--white); box-shadow: 4px 4px 0 var(--charcoal);
 }
 /* Franja de color con el personaje de cada paso */
 .step-top {
   position: relative; display: flex; justify-content: center; align-items: flex-end;
-  height: 172px; margin: -22px -22px 6px; padding-top: 18px;
+  height: 172px; margin: calc(var(--esp-tarjeta) * -1) calc(var(--esp-tarjeta) * -1) 4px; padding-top: 18px;
   border-bottom: var(--linea); border-radius: 14px 14px 0 0; background: var(--etapa);
 }
 .step-top img { height: 148px; width: auto; }
@@ -429,17 +432,20 @@ html:has(.modal[open]) { overflow: hidden; }
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; overflow: hidden; /* el fondo oscuro dibuja las líneas entre tarjetas */
   border: var(--linea); border-radius: 16px; background: var(--charcoal); box-shadow: var(--sombra);
 }
-.tool { display: flex; flex-direction: column; gap: 12px; padding: 26px; background: var(--white); }
+/* Ícono y título en la misma fila; subgrid alinea los textos de cada fila sin reservar alturas fijas */
+.tool { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: start; padding: var(--esp-tarjeta); background: var(--white); }
+.tool > p { grid-column: 1 / -1; }
+.tool h3 { align-self: center; }
 .tool p { color: var(--muted); }
 /* Ícono de color por herramienta y lo que hice con ella en cada proyecto */
-.tool .ico { margin-bottom: 6px; border: 2px solid var(--charcoal); color: var(--charcoal); }
+.tool .ico { margin: 0; border: 2px solid var(--charcoal); color: var(--charcoal); }
 .tool:nth-child(1) .ico { background: var(--green); }
 .tool:nth-child(2) .ico { background: var(--yellow); }
 .tool:nth-child(3) .ico { background: var(--blue); }
 .tool:nth-child(4) .ico { background: var(--pink); }
 .tool:nth-child(5) .ico { background: var(--green); }
 .tool:nth-child(6) .ico { background: var(--yellow); }
-.tool .tool-uso { margin-top: 4px; padding-top: 14px; border-top: 1.5px dashed var(--beige-line); color: var(--charcoal); font-size: var(--letra-5); }
+.tool .tool-uso { margin-top: 0; padding-top: 10px; border-top: 1.5px dashed var(--beige-line); color: var(--charcoal); font-size: var(--letra-5); }
 .tool-uso b { display: block; margin-bottom: 4px; font-size: var(--letra-5); text-transform: uppercase; letter-spacing: .04em; }
 
 /* ---------- Sobre mí ---------- */
@@ -467,13 +473,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .about-list div { grid-template-columns: 1fr; gap: 2px; }
 }
 .cv-btn { grid-column: 1 / -1; justify-self: center; }
-/* Menos espacio vacío entre el botón del CV y Proyectos */
-#sobre-mi { padding-top: clamp(30px, 3.5vw, 48px); padding-bottom: clamp(32px, 3.6vw, 50px); }
-#proyectos { padding-top: clamp(32px, 3.6vw, 50px); padding-bottom: clamp(32px, 3.6vw, 50px); }
-/* Menos espacio alrededor de la cinta negra y entre secciones */
-#metodo { padding-block: clamp(32px, 3.6vw, 50px); }
-#competencias { padding-block: clamp(32px, 3.6vw, 50px); }
-#contacto { padding-top: clamp(36px, 4.2vw, 56px); padding-bottom: clamp(24px, 3vw, 40px); }
+#contacto { padding-block: var(--esp-seccion); }
 
 /* ---------- Contacto ---------- */
 .contact {
@@ -484,7 +484,7 @@ html:has(.modal[open]) { overflow: hidden; }
 }
 .contact-inner { text-align: center; }
 .contact h2 { font-size: var(--letra-2); }
-.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px; text-align: left; }
+.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-grupo); margin-top: var(--esp-cabeza); text-align: left; }
 .contact-item {
   display: flex;
   flex-direction: column;
@@ -805,7 +805,7 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
 }
 .amigos img { height: 128px; width: auto; }
 /* fuentes */
-.fuentes { margin-top: 40px; padding: 26px; border: var(--linea); border-radius: 16px; background: var(--white); box-shadow: var(--sombra); }
+.fuentes { margin-top: var(--esp-cabeza); padding: var(--esp-tarjeta); border: var(--linea); border-radius: 16px; background: var(--white); box-shadow: var(--sombra); }
 .fuentes ul { display: grid; margin-top: 12px; }
 .fuentes li {
   display: grid;
@@ -846,7 +846,6 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
   .mapa { flex-direction: column; align-items: stretch; gap: 10px; }
   .mapa img { max-width: 100%; max-height: 270px; align-self: center; }
   .ranking { font-size: var(--letra-5); gap: 6px; }
-  .fuentes { padding: 18px; }
 }
 @media (max-width: 560px) {
   .kpis { grid-template-columns: 1fr; gap: 8px; }
@@ -864,7 +863,7 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
   font-size: var(--letra-5); font-weight: 700; padding: 4px 12px; border-radius: 999px;
   background: var(--charcoal); color: var(--yellow, #F5E211);
 }
-.ciclo { display: grid; gap: 8px; counter-reset: none; }
+.ciclo { display: grid; gap: 8px; counter-reset: none; flex: 1 1 auto; grid-auto-rows: 1fr; }
 .ciclo li {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   border-radius: 10px; background: var(--beige); font-size: var(--letra-4);
@@ -968,8 +967,8 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0;
   border: var(--linea); border-radius: 16px; background: var(--white); box-shadow: var(--sombra); overflow: hidden;
 }
-.exp-empresa { padding: 26px; background: var(--yellow); border-right: var(--linea); }
-.exp-tareas { padding: 26px; }
+.exp-empresa { padding: var(--esp-tarjeta); background: var(--yellow); border-right: var(--linea); }
+.exp-tareas { padding: var(--esp-tarjeta); }
 .exp-k { font-size: var(--letra-5); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
 .exp-empresa .exp-k { color: var(--charcoal); }
 .exp h3 { font-size: var(--letra-3); }
@@ -994,12 +993,12 @@ h4 { font-size: var(--letra-4); font-weight: 700; line-height: 1.35; }
 .tile-descarga:hover { text-decoration-thickness: 2px; }
 
 /* Competencias en 4 grupos, sin repetir */
-.comps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.comp { display: flex; flex-direction: column; padding: 22px; border: var(--linea); border-radius: 16px; background: var(--beige); box-shadow: 4px 4px 0 var(--charcoal); }
+.comps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-grupo); }
+.comp { display: flex; flex-direction: column; padding: var(--esp-tarjeta); border: var(--linea); border-radius: 16px; background: var(--beige); box-shadow: 4px 4px 0 var(--charcoal); }
 .comp h3 { margin-bottom: 12px; padding-bottom: 10px; border-bottom: var(--linea); }
 .comp ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .comp-ev li { font-size: var(--letra-5); }
-.tools-tit { margin: clamp(36px, 4vw, 52px) 0 18px; font-size: var(--letra-3); }
+.tools-tit { margin: calc(var(--esp-cabeza) + 6px) 0 12px; font-size: var(--letra-3); }
 @media (max-width: 1000px) { .comps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .comps { grid-template-columns: 1fr; } }
 
